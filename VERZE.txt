@@ -1,22 +1,21 @@
-Agrese v politice – verze 2026-11-08.8
+Agrese v politice – verze 2026-11-08.9
 Datum: 8. 11. 2026
 
 Obsah balíčku: index.html (stránka), data.js (hlavní evidence: osoby, případy, aktualizace, verze),
-ngo.js (sekce Neziskovky), skup.js (kategorie Urážky skupin obyvatel – zatím se na webu nezobrazuje),
-x.js (dočasně vypnutá sekce Sociální sítě), images/ (lokální fotky a loga),
-.github/workflows/deploy.yml (automatické nahrání na FTP po pushi).
-Hlavní evidence má 303 případů, Neziskovky 33, Urážky skupin 7.
+ngo.js (sekce Neziskovky), skup.js (Urážky skupin obyvatel – zobrazuje se v profilech osob),
+jine.js (NOVÉ: Další urážky od politiků – zobrazuje se v profilech osob), x.js (dočasně vypnutá sekce Sociální sítě),
+images/ (lokální fotky a loga), .github/workflows/deploy.yml (automatické nahrání na FTP po pushi).
+Hlavní evidence má 303 případů, Neziskovky 33, Urážky skupin 7, Další urážky 0 (kategorie založena).
 
 Změny v této verzi:
-- Nová záložka „Profily“ (index.html): samostatná stránka pro každého politika či novináře
-  s vlastním odkazem (např. index.html#profil/andrej-babis):
-  počty (agrese, šedá zóna, výhrůžky, kolikrát byl terčem, omezení přístupu médií, obhajoby, policie/soud),
-  pořadí mezi útočníky, graf vývoje v čase (nahoru útoky osoby podle intenzity, dolů útoky na ni),
-  intenzita výroků, směry útoků, nejčastější terče, strany napadených politiků, napadená média,
-  kdo útočil na osobu, použité výrazy (klikací), kanály, obhajoby, spory s neziskovkami,
-  všechny výroky s podrobnostmi; přepínač období (5 let / celá evidence), vyhledávání a kopírování odkazu.
-- Rychlý náhled osoby (vysouvací panel) má nové tlačítko „Celý profil →“.
-- data.js: záznam v Posledních aktualizacích, verze .8 (data případů beze změny).
+- Profily: nová samostatná část „Mimo hlavní přehledy“ (všechna období) – urážky skupin obyvatel (skup.js),
+  další urážky lidí a institucí (jine.js), všechny spory s neziskovkami včetně nesledovaných organizací,
+  omezení přístupu médií a případy starší než 5 let. Do čísel a žebříčků se nezapočítává.
+- Profily: slovní mrak urážek ze zvýrazněných částí všech výroků osoby (včetně záznamů mimo hlavní přehledy).
+- Nový soubor jine.js pro jakékoli urážky od politiků mimo novináře, politiky a skupiny obyvatel
+  (občané, demonstranti, umělci, soudci, instituce, zahraniční politici…).
+- Slovník nadávek: tvary „lžou“, „lži“, „lžete“ se nově slučují pod „lhář“ (i v hlavním slovním mraku).
+- data.js: záznam v Posledních aktualizacích, verze .9.
 
-Změněné soubory oproti verzi 2026-11-08.7: index.html, data.js, VERZE.txt.
+Změněné soubory oproti verzi 2026-11-08.8: index.html, data.js, jine.js (nový), VERZE.txt.
 Beze změny: ngo.js, skup.js, x.js, images/.
