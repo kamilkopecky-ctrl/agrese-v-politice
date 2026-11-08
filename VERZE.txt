@@ -1,19 +1,17 @@
-Agrese v politice – verze 2026-11-08.6
+Agrese v politice – verze 2026-11-08.7
 Datum: 8. 11. 2026
 
 Obsah balíčku: index.html (stránka), data.js (hlavní evidence: osoby, případy, aktualizace, verze),
 ngo.js (sekce Neziskovky), skup.js (kategorie Urážky skupin obyvatel – zatím se na webu nezobrazuje),
 x.js (dočasně vypnutá sekce Sociální sítě), images/ (lokální fotky a loga),
 .github/workflows/deploy.yml (automatické nahrání na FTP po pushi).
-Hlavní evidence má 302 případů, Neziskovky 33, Urážky skupin 6.
+Hlavní evidence má 303 případů, Neziskovky 33, Urážky skupin 7.
 
 Změny v této verzi:
-- Urážky skupin (skup.js): nový případ S5 – Alena Pataky (ANO), tehdejší místostarostka Moravské Ostravy
-  a Přívozu, o Romech: „geneticky vybaveni úplně jinak“, „nemají cíl ve svém životě se vzdělávat“ (leden 2025);
-  obhajoba „nedorozumění“ + omluva, rezignovala 6. 1. 2025. Původní S5 (Xaver Veselý) přečíslován na S6.
-- data.js: nová osoba Alena Pataky v rejstříku, doplněno dnešní shrnutí v Posledních aktualizacích, verze .6.
-- Hlavní evidence beze změny (žádný nový doložený případ od předchozího vydání).
+- Hlavní evidence: Jan Lipavský (ODS) → Petr Macinka, „nechutné šovinistické kecy“ (Partie, CNN Prima NEWS, 8. 11. 2026, šedá zóna).
+- Urážky skupin (skup.js): S7 – Petr Macinka o ruských hokejistkách jako „mužatkách“ a o „skvělých feministkách“,
+  hokej podle něj není ženský sport (Partie, 8. 11. 2026); výrok nezmírnil.
+- Doplněno dnešní shrnutí v Posledních aktualizacích, verze .7.
 
-Změněné soubory oproti verzi 2026-11-08.5: data.js, skup.js, VERZE.txt.
-Oproti poslední verzi v repozitáři (2026-11-08.3) navíc přibývá skup.js (nový soubor) a změny data.js z verzí .4 a .5.
+Změněné soubory oproti verzi 2026-11-08.6: data.js, skup.js, VERZE.txt.
 Beze změny: index.html, ngo.js, x.js, images/.
