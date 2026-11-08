@@ -1,4 +1,14 @@
-Verze: 2026-10-28.5
-Datum dat: 2026-10-28
-Zdroj: https://claude.ai/artifact/WynnJwAZxTnVDdbi6wGTZU (verze artefaktu 1793194226-dab0)
-Staženo: 2026-10-28
+Agrese v politice – verze 2026-11-08.3
+Datum: 8. 11. 2026
+
+Obsah balíčku: index.html (stránka), data.js (hlavní evidence: osoby, případy, aktualizace, verze),
+ngo.js (sekce Neziskovky), x.js (dočasně vypnutá sekce Sociální sítě), images/ (lokální fotky a loga).
+Evidence má 299 případů.
+
+Změny v této verzi:
+- Turek → Lipavský: „Neumíte česky, ty věty jsou trošičku složitější“ (Události, komentáře ČT24, 4. 11., šedá zóna).
+- Hřib → Turek / vládní koalice: „Hlídáte mu maximálně záda“, koalice prý chce „ukrást Českou televizi a Český rozhlas“ (Za pět minut dvanáct, TV Nova, 7. 11., šedá zóna).
+- Nová položka v Posledních aktualizacích, verze 2026-11-08.3.
+
+Změněné soubory oproti verzi 2026-11-07.4 (i 2026-11-08.1 a .2): data.js, VERZE.txt.
+Beze změny: index.html, ngo.js, x.js, images/.
