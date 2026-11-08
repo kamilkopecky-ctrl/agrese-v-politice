@@ -1,11 +1,18 @@
-Agrese v politice – verze 2026-11-08.13
+Agrese v politice – verze 2026-11-08.14
 Datum: 8. 11. 2026
 
 Obsah balíčku: index.html (stránka), data.js (hlavní evidence: osoby, případy, aktualizace, verze),
 ngo.js (sekce Neziskovky), skup.js (Urážky skupin obyvatel – zobrazuje se v profilech osob),
 jine.js (Další urážky od politiků – zobrazuje se v profilech osob), x.js (dočasně vypnutá sekce Sociální sítě),
 images/ (lokální fotky a loga), .github/workflows/deploy.yml (automatické nahrání na FTP po pushi).
-Hlavní evidence má 305 případů, Neziskovky 33, Urážky skupin 7, Další urážky 0.
+Hlavní evidence má 323 případů, Neziskovky 33, Urážky skupin 7, Další urážky 1.
+
+Změny ve verzi .14:
+- Zpracována rešerše 18 odkazů: 18 nových případů v hlavní evidenci (Sterzik, Okamura, Černochová,
+  Konečná, Havlíček ×2, Babiš ×3, Výborný, Schillerová, Hlavatý, Zajíčková, Válek, Zahradil ×2, Etzler),
+  1 případ v Dalších urážkách (Sterzik → dárci sbírky pro Ukrajinu).
+- Babiš 11. 12. 2024: doplněno „různí psychopati“ a zdroj Echo24; Macinka (hokejistky): doslovné znění
+  podle Deníku N.
 
 Změny ve verzích .9–.13:
 - Profily: část „Mimo hlavní přehledy“ (urážky skupin, další urážky, všechny spory s neziskovkami,
