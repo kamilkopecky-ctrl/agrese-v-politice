@@ -1526,6 +1526,7 @@ function renderProf(){
      ${extraN?`<div class="pbox"><b>${extraN}</b><span>${plural(extraN,"záznam","záznamy","záznamů")} mimo hlavní přehledy (níže)</span></div>`:""}
    </div>
    ${asA.length||asT.length?`<div class="prof-card"><h4>Vývoj v čase</h4>${profMonths(all,asT)}</div>`:extraN?"":`<p class="note">V období „${per}“ evidence pro tuto osobu nic neobsahuje. Zkuste celou evidenci.</p>`}
+   ${asA.length||asT.length?`<div class="prof-card pmapbox"><div class="row"><h4>Mapa útoků</h4><div class="seg2" role="group" aria-label="Směr mapy">${asA.length?`<button type="button" data-pfpm="out">Na koho ${G("útočil","útočila","útočili")} →</button>`:""}${asT.length?`<button type="button" data-pfpm="in">← Kdo ${G("na něj","na ni","na ně")} útočil</button>`:""}</div></div><svg id="profMapSvg" role="img" aria-label="Mapa útoků"></svg><p class="note">Šipky vedou od útočníka k terči; tloušťka a velikost kroužku = počet útoků, barva = převažující typ. Kliknutím na kroužek otevřete profil dané osoby.</p></div>`:""}
    ${profCloud(cloudSrc,G)}
    <div class="prof-cols">
      ${asA.length?`<div class="prof-card"><h4>Intenzita ${G("jeho","jejích","jejich")} výroků</h4>${trk}<div class="plegend"><span style="--c:var(--l3)">výhrůžka / štvaní ${lv(3)}</span><span style="--c:var(--l2)">ad hominem ${lv(2)}</span><span style="--c:var(--l1)">vulgarita ${lv(1)}</span><span style="--c:var(--grey)">šedá zóna ${gz.length}</span></div>
@@ -1549,6 +1550,9 @@ function renderProf(){
    </div>`:""}
    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${asA.length||asT.length?`<button class="chip" type="button" data-pfmap="${asA.length>=asT.length?"out":"in"}">Mapa útoků</button>`:""}<button class="chip" type="button" data-pftl>Zobrazit v časové ose</button><button class="chip" type="button" data-pfgo="">Vybrat jinou osobu</button></div>
    <p class="note">Profil zahrnuje případy agrese i šedé zóny za období: ${per}. Výroky jsou doložené zdroji uvedenými u každého případu; zařazení odpovídá <a href="#metodologie">metodologii</a>.</p>`;
+  if(asA.length||asT.length){pf.pm=pf.pm&&((pf.pm==="out"&&asA.length)||(pf.pm==="in"&&asT.length))?pf.pm:(asA.length>=asT.length?"out":"in");
+    const mpool=pool.filter(e=>e.tr!=="x"),draw=()=>{box.querySelectorAll("[data-pfpm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pfpm===pf.pm));drawPMap(key,pf.pm,mpool,$("#profMapSvg"))};
+    box.querySelectorAll("[data-pfpm]").forEach(b=>b.onclick=()=>{pf.pm=b.dataset.pfpm;draw()});draw();}
 }
 document.addEventListener("click",ev=>{
   const g=ev.target.closest("[data-pfgo]");if(g){ev.preventDefault();if(!$("#drawer").hidden)closeProfile();openProfPage(g.dataset.pfgo);return}
@@ -1556,14 +1560,15 @@ document.addEventListener("click",ev=>{
   const t=ev.target.closest("[data-pftl]");if(t){st.who=pf.key;st.q="";st.per=pf.per==="all"?"all":"5y";st.tier=st.tier==="a"?"ag":st.tier;setTab("main",true);render();const h=$("#h-tl");if(h)h.scrollIntoView({block:"start"});return}
 },true);
 $("#profPer").addEventListener("change",e=>{pf.per=e.target.value;renderProf()});
+let prt;window.addEventListener("resize",()=>{if(document.body.dataset.tab!=="prof")return;clearTimeout(prt);prt=setTimeout(()=>{if(pf.key&&$("#profMapSvg")){const pool=profPool().filter(e=>e.tr!=="x");drawPMap(pf.key,pf.pm||"out",pool,$("#profMapSvg"))}},200)});
 $("#profQ").addEventListener("change",e=>{const v=e.target.value.trim();const k=E[v]?v:profPeople().find(x=>nrm(x)===nrm(v))||profPeople().find(x=>nrm(x).includes(nrm(v)));if(k)openProfPage(k)});
 $("#profCopy").addEventListener("click",async()=>{const u=location.href.split("#")[0]+"#profil/"+slugN(pf.key);try{await navigator.clipboard.writeText(u);$("#profCopy").textContent="Odkaz zkopírován"}catch(e){$("#profCopy").textContent=u}setTimeout(()=>{$("#profCopy").textContent="Kopírovat odkaz na profil"},2500)});
 document.addEventListener("click",ev=>{
   const m=ev.target.closest("[data-imap]");if(m&&!m.disabled){mp.mode=m.dataset.imap;mp.who=m.dataset.k;mp.sel="";mp.tier="ag";mp.per="5y";mapKey="";setTab("map",true);return}
   const g=ev.target.closest("[data-idxgo]");if(g){const el=$("#idx-"+g.dataset.idxgo);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});}
 });
-function drawPMap(key,mode,pool){
-  const svg=$("#pMapSvg");if(!svg)return;
+function drawPMap(key,mode,pool,svgEl){
+  const svg=svgEl||$("#pMapSvg");if(!svg)return;const P=svg.id||"pm";
   const all=mapRows(pool,key,mode),rows=all.slice(0,18),max=rows.length?rows[0].n:1;
   const W=Math.max(280,svg.clientWidth||480),H=Math.round(W*(rows.length>10?.86:.72)),cx=W/2,cy=H/2,C=30;
   const inner=rows.length>10?rows.slice(0,8):rows,outer=rows.slice(inner.length),Rm=Math.min(W,H)/2;
@@ -1573,12 +1578,12 @@ function drawPMap(key,mode,pool){
   const lab=new Set(rows.slice(0,8).map(r=>r.k));
   const av=(n,x,y,r,id)=>{const e=ent(n),col=e.k==="pol"?(PC[e.p]||"var(--grey)"):"var(--grey)",src=e.img||e.imgUrl,pers=["pol","nov","kom","akt"].includes(e.k)||!!e.img;
     return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"${pers?"":' fill-opacity=".55"'}/>${r>=11?`<text class="ini" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${Math.round(r*.62)}">${esc(initials(n))}</text>`:""}`+(src&&pers&&r>=10?`<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><image class="mimg" href="${esc(src)}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" clip-path="url(#${id})" preserveAspectRatio="xMidYMin slice"/>`:"")};
-  let s=`<defs>${["l1","l2","l3","g"].map(k=>`<marker id="par-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${LVC[k]}"/></marker>`).join("")}</defs>`;
+  let s=`<defs>${["l1","l2","l3","g"].map(k=>`<marker id="${P}-ar-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${LVC[k]}"/></marker>`).join("")}</defs>`;
   rows.forEach(r=>{const k=domLv(r),dx=r.x-cx,dy=r.y-cy,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;const x1=cx+ux*(C+3),y1=cy+uy*(C+3),x2=r.x-ux*(r.r+3),y2=r.y-uy*(r.r+3);
-    s+=mode==="out"?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${LVC[k]}" stroke-width="${(1.3+4*r.n/max).toFixed(1)}" stroke-opacity=".75" stroke-linecap="round" marker-end="url(#par-${k})"/>`:`<line x1="${x2}" y1="${y2}" x2="${x1}" y2="${y1}" stroke="${LVC[k]}" stroke-width="${(1.3+4*r.n/max).toFixed(1)}" stroke-opacity=".75" stroke-linecap="round" marker-end="url(#par-${k})"/>`});
+    s+=mode==="out"?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${LVC[k]}" stroke-width="${(1.3+4*r.n/max).toFixed(1)}" stroke-opacity=".75" stroke-linecap="round" marker-end="url(#${P}-ar-${k})"/>`:`<line x1="${x2}" y1="${y2}" x2="${x1}" y2="${y1}" stroke="${LVC[k]}" stroke-width="${(1.3+4*r.n/max).toFixed(1)}" stroke-opacity=".75" stroke-linecap="round" marker-end="url(#${P}-ar-${k})"/>`});
   rows.forEach((r,i)=>{const k=domLv(r),sa=Math.sin(r.ang);const ly=sa<-.55?r.y-r.r-6:r.y+r.r+13;
-    s+=`<g class="node" tabindex="0" role="button" data-prof="${esc(r.k)}" data-ptype="ent" aria-label="${esc(r.k)}: ${r.n} ${plural(r.n,"útok","útoky","útoků")}"><title>${esc(r.k)}: ${r.n} ${plural(r.n,"útok","útoky","útoků")}</title><circle cx="${r.x}" cy="${r.y}" r="${Math.max(r.r+5,15)}" fill="transparent"/>${av(r.k,r.x,r.y,r.r,"pmc"+i)}<circle class="ring" cx="${r.x}" cy="${r.y}" r="${r.r}" fill="none" stroke="${LVC[k]}" stroke-width="2.5"/>${lab.has(r.k)?`<text class="mlbl" x="${r.x}" y="${ly}" text-anchor="middle">${esc(short(r.k,18))} <tspan class="mcnt">${r.n}×</tspan></text>`:""}</g>`});
-  s+=`${av(key,cx,cy,C,"pmcC")}<circle cx="${cx}" cy="${cy}" r="${C}" fill="none" stroke="var(--fg)" stroke-width="3"/>`;
+    s+=`<g class="node" tabindex="0" role="button" data-prof="${esc(r.k)}" data-ptype="ent" aria-label="${esc(r.k)}: ${r.n} ${plural(r.n,"útok","útoky","útoků")}"><title>${esc(r.k)}: ${r.n} ${plural(r.n,"útok","útoky","útoků")}</title><circle cx="${r.x}" cy="${r.y}" r="${Math.max(r.r+5,15)}" fill="transparent"/>${av(r.k,r.x,r.y,r.r,P+"c"+i)}<circle class="ring" cx="${r.x}" cy="${r.y}" r="${r.r}" fill="none" stroke="${LVC[k]}" stroke-width="2.5"/>${lab.has(r.k)?`<text class="mlbl" x="${r.x}" y="${ly}" text-anchor="middle">${esc(short(r.k,18))} <tspan class="mcnt">${r.n}×</tspan></text>`:""}</g>`});
+  s+=`${av(key,cx,cy,C,P+"cC")}<circle cx="${cx}" cy="${cy}" r="${C}" fill="none" stroke="var(--fg)" stroke-width="3"/>`;
   if(all.length>rows.length)s+=`<text class="mcnt" x="${W-6}" y="${H-6}" text-anchor="end">a dalších ${all.length-rows.length} (viz seznam níže)</text>`;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;svg.querySelectorAll("image.mimg").forEach(im=>im.addEventListener("error",()=>{const a=altPsp(im.getAttribute("href"));if(a&&!im.dataset.alt){im.dataset.alt="1";im.setAttribute("href",a)}else im.remove()}));
 }
@@ -1671,7 +1676,7 @@ document.addEventListener("click",ev=>{
 });
 function closeProfile(){$("#scrim").hidden=true;$("#drawer").hidden=true;if(lastFocus)try{lastFocus.focus()}catch(e){}}
 $("#scrim").addEventListener("click",closeProfile);
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("#drawer").hidden)closeProfile();const g=ev.target.closest&&ev.target.closest("#pMapSvg .node");if(g&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("#drawer").hidden)closeProfile();const g=ev.target.closest&&ev.target.closest("#pMapSvg .node,#profMapSvg .node");if(g&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 
 /* události */
 document.addEventListener("click",ev=>{

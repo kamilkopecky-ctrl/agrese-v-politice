@@ -1,23 +1,21 @@
-Agrese v politice – verze 2026-11-08.10
+Agrese v politice – verze 2026-11-08.11
 Datum: 8. 11. 2026
 
 Obsah balíčku: index.html (stránka), data.js (hlavní evidence: osoby, případy, aktualizace, verze),
 ngo.js (sekce Neziskovky), skup.js (Urážky skupin obyvatel – zobrazuje se v profilech osob),
-jine.js (NOVÉ: Další urážky od politiků – zobrazuje se v profilech osob), x.js (dočasně vypnutá sekce Sociální sítě),
+jine.js (Další urážky od politiků – zobrazuje se v profilech osob), x.js (dočasně vypnutá sekce Sociální sítě),
 images/ (lokální fotky a loga), .github/workflows/deploy.yml (automatické nahrání na FTP po pushi).
-Hlavní evidence má 303 případů, Neziskovky 33, Urážky skupin 7, Další urážky 0 (kategorie založena).
+Hlavní evidence má 304 případů, Neziskovky 33, Urážky skupin 7, Další urážky 0.
 
-Změny v této verzi:
-- Profily: nová samostatná část „Mimo hlavní přehledy“ (všechna období) – urážky skupin obyvatel (skup.js),
-  další urážky lidí a institucí (jine.js), všechny spory s neziskovkami včetně nesledovaných organizací,
-  omezení přístupu médií a případy starší než 5 let. Do čísel a žebříčků se nezapočítává.
-- Profily: slovní mrak urážek ze zvýrazněných částí všech výroků osoby (včetně záznamů mimo hlavní přehledy).
-- Nový soubor jine.js pro jakékoli urážky od politiků mimo novináře, politiky a skupiny obyvatel
-  (občané, demonstranti, umělci, soudci, instituce, zahraniční politici…).
-- Slovník nadávek: tvary „lžou“, „lži“, „lžete“ se nově slučují pod „lhář“ (i v hlavním slovním mraku).
-- Profily, část „Jak se obhajoval“: u každé obhajoby je nově i původní výrok a komu byl určen,
-  kdo a kdy se obhajoval, posouzení a odkaz na případ; české uvozovky.
-- data.js: záznam v Posledních aktualizacích, verze .10.
+Změny ve verzích .9–.11:
+- Profily: část „Mimo hlavní přehledy“ (urážky skupin, další urážky, všechny spory s neziskovkami,
+  omezení přístupu médií, případy starší 5 let), slovní mrak urážek, mapa útoků se šipkami
+  (přepínač „na koho útočil“ / „kdo na něj útočil“), u obhajob i původní výrok.
+- Nový soubor jine.js (Další urážky od politiků – občané, demonstranti, umělci, soudci, instituce…).
+- Hlavní evidence: anonymní komentář z předvolební kampaně „paní Kovářová má být bita a fackována
+  24 hodin denně“ (HN, analýza TrollWall AI pro [y]niciativu o útocích na političky).
+- Urážky skupin: k Macinkovu výroku o „ruských mužatkách“ doplněn komentář Respektu a reakce Malé a Šťastného.
+- Nové fotografie: Petr Holec, Felix Slováček, Barbora Kroužková, Jan Hřebejk (images/).
 
-Změněné soubory oproti verzi 2026-11-08.8: index.html, data.js, jine.js (nový), VERZE.txt (oproti .9 jen index.html, data.js, VERZE.txt).
-Beze změny: ngo.js, skup.js, x.js, images/.
+Změněné soubory oproti verzi 2026-11-08.10: index.html, data.js, skup.js, images/ (4 nové fotky), VERZE.txt.
+Beze změny: ngo.js, jine.js, x.js.
