@@ -1,22 +1,24 @@
-Agrese v politice – verze 2026-11-08.12
+Agrese v politice – verze 2026-11-08.13
 Datum: 8. 11. 2026
 
 Obsah balíčku: index.html (stránka), data.js (hlavní evidence: osoby, případy, aktualizace, verze),
 ngo.js (sekce Neziskovky), skup.js (Urážky skupin obyvatel – zobrazuje se v profilech osob),
 jine.js (Další urážky od politiků – zobrazuje se v profilech osob), x.js (dočasně vypnutá sekce Sociální sítě),
 images/ (lokální fotky a loga), .github/workflows/deploy.yml (automatické nahrání na FTP po pushi).
-Hlavní evidence má 304 případů, Neziskovky 33, Urážky skupin 7, Další urážky 0.
+Hlavní evidence má 305 případů, Neziskovky 33, Urážky skupin 7, Další urážky 0.
 
-Změny ve verzích .9–.12:
+Změny ve verzích .9–.13:
 - Profily: část „Mimo hlavní přehledy“ (urážky skupin, další urážky, všechny spory s neziskovkami,
   omezení přístupu médií, případy starší 5 let), slovní mrak urážek, mapa útoků se šipkami
   (přepínač „na koho útočil“ / „kdo na něj útočil“), u obhajob i původní výrok.
 - Nový soubor jine.js (Další urážky od politiků – občané, demonstranti, umělci, soudci, instituce…).
 - Hlavní evidence: anonymní komentář z předvolební kampaně „paní Kovářová má být bita a fackována
   24 hodin denně“ (HN, analýza TrollWall AI pro [y]niciativu o útocích na političky).
+- Hlavní evidence: zpětně příspěvek Zuzany Majerové (Trikolora, 14. 6. 2025) o koalici Spolu
+  „Spolu chyceni… Spolu pověšeni“ (Echo24; násilné zobrazení).
 - Urážky skupin: k Macinkovu výroku o „ruských mužatkách“ doplněn komentář Respektu a reakce Malé a Šťastného.
 - Nové fotografie: Petr Holec, Felix Slováček, Barbora Kroužková, Jan Hřebejk, Martin Bartkovský, Petr Blažek,
   Kristina Ciroková, Tomáš Etzler (images/).
 
-Změněné soubory oproti verzi 2026-11-08.10: index.html, data.js, skup.js, images/ (8 nových fotek), VERZE.txt (oproti .11 jen data.js, 4 fotky a VERZE.txt).
+Změněné soubory oproti verzi 2026-11-08.10: index.html, data.js, skup.js, images/ (8 nových fotek), VERZE.txt (oproti .12 jen data.js a VERZE.txt).
 Beze změny: ngo.js, jine.js, x.js.
