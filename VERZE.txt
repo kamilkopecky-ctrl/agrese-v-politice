@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-11-08.7
+Agrese v politice – verze 2026-11-08.8
 Datum: 8. 11. 2026
 
 Obsah balíčku: index.html (stránka), data.js (hlavní evidence: osoby, případy, aktualizace, verze),
@@ -8,10 +8,15 @@ x.js (dočasně vypnutá sekce Sociální sítě), images/ (lokální fotky a lo
 Hlavní evidence má 303 případů, Neziskovky 33, Urážky skupin 7.
 
 Změny v této verzi:
-- Hlavní evidence: Jan Lipavský (ODS) → Petr Macinka, „nechutné šovinistické kecy“ (Partie, CNN Prima NEWS, 8. 11. 2026, šedá zóna).
-- Urážky skupin (skup.js): S7 – Petr Macinka o ruských hokejistkách jako „mužatkách“ a o „skvělých feministkách“,
-  hokej podle něj není ženský sport (Partie, 8. 11. 2026); výrok nezmírnil.
-- Doplněno dnešní shrnutí v Posledních aktualizacích, verze .7.
+- Nová záložka „Profily“ (index.html): samostatná stránka pro každého politika či novináře
+  s vlastním odkazem (např. index.html#profil/andrej-babis):
+  počty (agrese, šedá zóna, výhrůžky, kolikrát byl terčem, omezení přístupu médií, obhajoby, policie/soud),
+  pořadí mezi útočníky, graf vývoje v čase (nahoru útoky osoby podle intenzity, dolů útoky na ni),
+  intenzita výroků, směry útoků, nejčastější terče, strany napadených politiků, napadená média,
+  kdo útočil na osobu, použité výrazy (klikací), kanály, obhajoby, spory s neziskovkami,
+  všechny výroky s podrobnostmi; přepínač období (5 let / celá evidence), vyhledávání a kopírování odkazu.
+- Rychlý náhled osoby (vysouvací panel) má nové tlačítko „Celý profil →“.
+- data.js: záznam v Posledních aktualizacích, verze .8 (data případů beze změny).
 
-Změněné soubory oproti verzi 2026-11-08.6: data.js, skup.js, VERZE.txt.
-Beze změny: index.html, ngo.js, x.js, images/.
+Změněné soubory oproti verzi 2026-11-08.7: index.html, data.js, VERZE.txt.
+Beze změny: ngo.js, skup.js, x.js, images/.
