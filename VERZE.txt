@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-11-08.9
+Agrese v politice – verze 2026-11-08.10
 Datum: 8. 11. 2026
 
 Obsah balíčku: index.html (stránka), data.js (hlavní evidence: osoby, případy, aktualizace, verze),
@@ -15,7 +15,9 @@ Změny v této verzi:
 - Nový soubor jine.js pro jakékoli urážky od politiků mimo novináře, politiky a skupiny obyvatel
   (občané, demonstranti, umělci, soudci, instituce, zahraniční politici…).
 - Slovník nadávek: tvary „lžou“, „lži“, „lžete“ se nově slučují pod „lhář“ (i v hlavním slovním mraku).
-- data.js: záznam v Posledních aktualizacích, verze .9.
+- Profily, část „Jak se obhajoval“: u každé obhajoby je nově i původní výrok a komu byl určen,
+  kdo a kdy se obhajoval, posouzení a odkaz na případ; české uvozovky.
+- data.js: záznam v Posledních aktualizacích, verze .10.
 
-Změněné soubory oproti verzi 2026-11-08.8: index.html, data.js, jine.js (nový), VERZE.txt.
+Změněné soubory oproti verzi 2026-11-08.8: index.html, data.js, jine.js (nový), VERZE.txt (oproti .9 jen index.html, data.js, VERZE.txt).
 Beze změny: ngo.js, skup.js, x.js, images/.
