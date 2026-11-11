@@ -1,3 +1,25 @@
+Agrese v politice – verze 2026-11-11.1
+Datum: 11. 11. 2026
+
+Obsah balíčku: index.html (stránka), data.js (hlavní evidence: osoby, případy, aktualizace, verze),
+ngo.js (sekce Neziskovky), skup.js (Urážky skupin obyvatel – zobrazuje se v profilech osob),
+jine.js (Další urážky od politiků – zobrazuje se v profilech osob), x.js (dočasně vypnutá sekce Sociální sítě),
+images/ (lokální fotky a loga), .github/workflows/deploy.yml (automatické nahrání na FTP po pushi).
+Hlavní evidence má 334 případů, Neziskovky 34, Urážky skupin 7, Další urážky 2.
+
+Synchronizace repozitáře s publikovanou verzí 2026-11-11.1 (repozitář byl na verzi 2026-11-08.14).
+Změny ve verzích 2026-11-09 až 2026-11-11.1 (podle přehledu Poslední aktualizace):
+- 9. 11.: ohlasy na Macinkův výrok o „ruských mužatkách“ (Macinka „tradiční hysterie“, Hrdina, Klapka,
+  anonymní komentáře; šedá zóna Nerudová, Ženíšek), zpětně vulgární zpráva poslankyni Šebelové;
+  Babiš → Stanjura: soudní dohra (Nejvyšší soud odmítl dovolání).
+- 10. 11.: Ševčík → Šebelová v pořadu K věci („Lže, jako když tiskne“), Kupka („tupé provokace“),
+  Mocek; omluva Macinky českým hokejistkám (9. 11.).
+- 11. 11.: zpětně Nerudová → Rajchl („proruský šváb bez morálky“); Neziskovky: Minář → Rajchl
+  („ubožák největšího kalibru“); Další urážky: Kocián → památkáři („Je to mafie“, koňská hlava).
+
+Změněné soubory oproti verzi 2026-11-08.14: data.js, ngo.js, skup.js, jine.js, VERZE.txt.
+
+----- Předchozí verze -----
 Agrese v politice – verze 2026-11-08.14
 Datum: 8. 11. 2026
 
