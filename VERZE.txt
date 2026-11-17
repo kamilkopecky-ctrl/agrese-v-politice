@@ -1,20 +1,21 @@
-Agrese v politice – verze 2026-11-16.1
-Datum: 16. 11. 2026
+Agrese v politice – verze 2026-11-17.1
+Datum: 17. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 338 případů, registr osob, aktualizace, verze),
-ngo.js (sekce Neziskovky – 36 případů), skup.js (Urážky skupin obyvatel – 8 případů),
+Obsah: index.html (stránka), data.js (hlavní evidence – 340 případů, registr osob, aktualizace, verze),
+ngo.js (sekce Neziskovky – 37 případů), skup.js (Urážky skupin obyvatel – 8 případů),
 jine.js (Další urážky – 2 případy), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
 
-Změny této verze (rešerše 15.–16. 11. 2026):
-- hlavní evidence: +4 zpětně doplněné případy (z posledních dnů nic nového)
-  * útok sekerou na poslaneckou kancelář Ivana Bartoše v Kutné Hoře (23. 1. 2026; vzkaz a černá růže; podezřelý zadržen)
-  * Alexandr Mitrofanov (Novinky.cz) → vládní koalice a Miroslav Ševčík: „Lůza opět řídí zemi“, „mozkový vehikl“ (22. 10.)
-  * Andrej Babiš → Miroslav Kalousek: „mudruje“, „vypotil zase nesmysl“ (8. 11., šedá zóna)
-  * Michal Hašek → Jan Grolich: „Komik a jeho svět“ (Facebook, šedá zóna)
-- registr osob: Alexandr Mitrofanov, Michal Hašek, útočník na kancelář Ivana Bartoše
-- přidána položka aktualizace 16. 11., verze zvýšena
-- Neziskovky, Urážky skupin, Další urážky: beze změn
+Změny této verze (rešerše 16.–17. 11. 2026, ohlasy demonstrace Letná proti 4:36):
+- hlavní evidence: +2 případy (oba šedá zóna)
+  * Ivan Trojan (herec) → Oto Klempíř, Tomio Okamura, Jaromír Zůna: „slovenská mistryně v ničení kultury“,
+    „S Okamurou do Ruska. Putování za Putinem“ (projev na Letné, 15. 11.)
+  * Michaela Šebelová (STAN) → Andrej Babiš: transparent s čertovskými rohy „Kam čert nemůže, tam nastrčí Bábu“ (Letná, 15. 11.)
+- Neziskovky: +1 případ (N37) – Petr Macinka → Milion chvilek / Mikuláš Minář: „vydělali miliony korun na darech
+  od ‚občanské společnosti‘“ (Facebook, 16. 11., šedá zóna)
+- registr osob: Ivan Trojan, Jaromír Zůna
+- přidána položka aktualizace 17. 11., verze zvýšena
+- Urážky skupin, Další urážky: beze změn
 
-Změněné soubory oproti verzi 2026-11-15.1: data.js, VERZE.txt
-Beze změny: index.html, ngo.js, skup.js, jine.js, x.js, images/
+Změněné soubory oproti verzi 2026-11-16.1: data.js, ngo.js, VERZE.txt
+Beze změny: index.html, skup.js, jine.js, x.js, images/
