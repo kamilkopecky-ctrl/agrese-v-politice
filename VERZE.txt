@@ -1,21 +1,19 @@
-Agrese v politice – verze 2026-11-17.1
-Datum: 17. 11. 2026
+Agrese v politice – verze 2026-11-18.1
+Datum: 18. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 340 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 341 případů, registr osob, aktualizace, verze),
 ngo.js (sekce Neziskovky – 37 případů), skup.js (Urážky skupin obyvatel – 8 případů),
-jine.js (Další urážky – 2 případy), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+jine.js (Další urážky – 3 případy), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
 
-Změny této verze (rešerše 16.–17. 11. 2026, ohlasy demonstrace Letná proti 4:36):
-- hlavní evidence: +2 případy (oba šedá zóna)
-  * Ivan Trojan (herec) → Oto Klempíř, Tomio Okamura, Jaromír Zůna: „slovenská mistryně v ničení kultury“,
-    „S Okamurou do Ruska. Putování za Putinem“ (projev na Letné, 15. 11.)
-  * Michaela Šebelová (STAN) → Andrej Babiš: transparent s čertovskými rohy „Kam čert nemůže, tam nastrčí Bábu“ (Letná, 15. 11.)
-- Neziskovky: +1 případ (N37) – Petr Macinka → Milion chvilek / Mikuláš Minář: „vydělali miliony korun na darech
-  od ‚občanské společnosti‘“ (Facebook, 16. 11., šedá zóna)
-- registr osob: Ivan Trojan, Jaromír Zůna
-- přidána položka aktualizace 17. 11., verze zvýšena
-- Urážky skupin, Další urážky: beze změn
+Změny této verze (rešerše 17.–18. 11. 2026, ohlasy 17. listopadu):
+- hlavní evidence: +1 případ
+  * Filip Turek (Motoristé) → prezident Petr Pavel: aktivisté na Národní třídě „vzývají bývalého elitního
+    komunistu“ (X, 17. 11.; prezidenta jmenovitě neuvádí)
+- Další urážky: +1 případ (J3) – Filip Turek → účastníci oslav 17. listopadu na Národní třídě:
+  „aktivističtí řvouni“, „lepší lidé“, „dadaistické divadlo“ (X, 17. 11.)
+- přidána položka aktualizace 18. 11., verze zvýšena
+- Neziskovky, Urážky skupin: beze změn
 
-Změněné soubory oproti verzi 2026-11-16.1: data.js, ngo.js, VERZE.txt
-Beze změny: index.html, skup.js, jine.js, x.js, images/
+Změněné soubory oproti verzi 2026-11-17.1: data.js, jine.js, VERZE.txt
+Beze změny: index.html, ngo.js, skup.js, x.js, images/
