@@ -1,19 +1,25 @@
-Agrese v politice – verze 2026-11-18.1
-Datum: 18. 11. 2026
+Agrese v politice – verze 2026-11-19.1
+Datum: 19. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 341 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 347 případů, registr osob, aktualizace, verze),
 ngo.js (sekce Neziskovky – 37 případů), skup.js (Urážky skupin obyvatel – 8 případů),
-jine.js (Další urážky – 3 případy), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+jine.js (Další urážky – 4 případy), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
 
-Změny této verze (rešerše 17.–18. 11. 2026, ohlasy 17. listopadu):
-- hlavní evidence: +1 případ
-  * Filip Turek (Motoristé) → prezident Petr Pavel: aktivisté na Národní třídě „vzývají bývalého elitního
-    komunistu“ (X, 17. 11.; prezidenta jmenovitě neuvádí)
-- Další urážky: +1 případ (J3) – Filip Turek → účastníci oslav 17. listopadu na Národní třídě:
-  „aktivističtí řvouni“, „lepší lidé“, „dadaistické divadlo“ (X, 17. 11.)
-- přidána položka aktualizace 18. 11., verze zvýšena
+Změny této verze (rešerše 18.–19. 11. 2026):
+- hlavní evidence: +6 případů
+  * Andrea Hoffmannová (Piráti) → Radek Koten (SPD): „Lhář křičící chyťte lháře. Jste prototypem tohoto rčení.“
+    (debata CNN Prima NEWS, článek 18. 11.)
+  * Jindřich Rajchl → Petr Sokol (ODS): „Vy jste asi hluchej.“ (360°, 11. 11.; šedá zóna)
+  * Štěpán Slovák (ODS) → Miroslav Ševčík (SPD): „pan docent Ševčík je stále prase“ (90' ČT24, 23. 10.; zpětně)
+  * Jan Hrušínský → vládnoucí politici: „estébáci, komunisté, nacisté, kteří dnes vládnou“ (křest speciálu FORUM 24, 13. 11.)
+  * Zdeněk Svěrák → Babiš a Okamura: „obléhání česko-slovensko-japonské“ (Letná, 15. 11.; šedá zóna)
+  * odpůrci Motoristů → Filip Turek: transparent „Nácek nám nebude brát svátek“ (Národní třída, 17. 11. 2025; zpětně)
+- Další urážky: +1 případ (J4) – Filip Turek → herec Ivan Trojan: „mozkový gigant“, „šílenec“ (XTV, 17. 11.)
+- do registru osob přidáni Štěpán Slovák, Petr Sokol, Andrea Hoffmannová, Radek Koten (fotky z psp.cz),
+  Zdeněk Svěrák, Jan Hrušínský a „odpůrci Motoristů na Národní třídě“
+- přidána položka aktualizace 19. 11., verze zvýšena
 - Neziskovky, Urážky skupin: beze změn
 
-Změněné soubory oproti verzi 2026-11-17.1: data.js, jine.js, VERZE.txt
+Změněné soubory oproti verzi 2026-11-18.1: data.js, jine.js, VERZE.txt
 Beze změny: index.html, ngo.js, skup.js, x.js, images/
