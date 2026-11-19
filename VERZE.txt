@@ -1,12 +1,22 @@
-Agrese v politice – verze 2026-11-19.1
+Agrese v politice – verze 2026-11-19.2
 Datum: 19. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 347 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 355 případů, registr osob, aktualizace, verze),
 ngo.js (sekce Neziskovky – 37 případů), skup.js (Urážky skupin obyvatel – 8 případů),
 jine.js (Další urážky – 4 případy), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
 
-Změny této verze (rešerše 18.–19. 11. 2026):
+Změny verze 2026-11-19.2 (na podnět uživatele):
+- hlavní evidence: +8 případů – útoky komentátora Thomase Kulidakise (CNN Prima NEWS, XTV, podcasty)
+  na prezidenta Petra Pavla 2023–2026:
+  * „kariérista a převlékač kabátů“ (XTV, 26. 8. 2026)
+  * „nedůstojný truc člověka“, „ten bývalý komunistický rozvědčík“ (CNN Prima NEWS, červenec 2026)
+  * „úplně se ztrapnili“, „Péťa hrozně chtěl jet také na výlet … vyžerte si to“ (V.O.X. NEWS, 23. 6. 2026)
+  * šedá zóna: „Kdyby měl základní sebeúctu“ (Řek a Chachar), „trošku lepší kladeč věnců“, „utíká k Babišovi
+    jako k vedoucímu školního výletu“, „Kámoš kámošům“ (vyznamenání 2025), „Kdyby stihl dřív dostudovat“ (2023)
+- položka aktualizace 19. 11. rozšířena, verze zvýšena
+
+Změny verze 2026-11-19.1 (rešerše 18.–19. 11. 2026):
 - hlavní evidence: +6 případů
   * Andrea Hoffmannová (Piráti) → Radek Koten (SPD): „Lhář křičící chyťte lháře. Jste prototypem tohoto rčení.“
     (debata CNN Prima NEWS, článek 18. 11.)
@@ -21,5 +31,6 @@ Změny této verze (rešerše 18.–19. 11. 2026):
 - přidána položka aktualizace 19. 11., verze zvýšena
 - Neziskovky, Urážky skupin: beze změn
 
-Změněné soubory oproti verzi 2026-11-18.1: data.js, jine.js, VERZE.txt
+Změněné soubory oproti verzi 2026-11-19.1: data.js, VERZE.txt
+(oproti 2026-11-18.1: data.js, jine.js, VERZE.txt)
 Beze změny: index.html, ngo.js, skup.js, x.js, images/
