@@ -605,7 +605,7 @@ body{background:radial-gradient(900px 420px at 15% -120px,var(--tint),transparen
     <button role="tab" data-tab="idx" aria-selected="false">Rejstřík</button>
     <button role="tab" data-tab="prof" aria-selected="false">Profily</button>
     <button role="tab" data-tab="ngo" aria-selected="false"><span class="tl-long">Neziskovky</span><span class="tl-short">NGO</span></button>
-    <button role="tab" data-tab="eu" aria-selected="false"><span class="tl-long">Útoky na EU</span><span class="tl-short">EU</span></button>
+    <button role="tab" data-tab="eu" aria-selected="false">EU</button>
     <button role="tab" data-tab="hs" aria-selected="false"><span class="tl-long">Hlavy států</span><span class="tl-short">Hlavy</span></button>
     <!-- záložka Sociální sítě je dočasně vypnutá (sběr pokračuje); zapnutí: vrátit tlačítko data-tab="soc" a načítání x.js -->
     <button role="tab" data-tab="news" aria-selected="false"><span class="tl-long">Poslední a</span><span class="tl-short">A</span>ktualizace</button>
@@ -701,7 +701,7 @@ body{background:radial-gradient(900px 420px at 15% -120px,var(--tint),transparen
 
   <section id="eu" aria-labelledby="h-eu">
     <div><div class="eyebrow">Samostatná sekce · nezapočítává se do hlavní evidence</div><h2 id="h-eu">Útoky na Evropskou unii</h2></div>
-    <p class="ngo-sep">Agresivní, urážlivé nebo dehonestující výroky na adresu <b>Evropské unie a jejích institucí</b> – „Bruselu“, Evropské komise, Evropského parlamentu, eurokomisařů a předsedkyně Komise. Platí stejná pravidla jako v hlavní evidenci (vulgarita, ad hominem, přirovnání k diktaturám, výzvy k násilí či štvaní). <b>Věcná, i ostrá kritika politik EU</b> (Green Deal, migrační pakt, požadavek referenda) <b>se nezařazuje.</b> Případy se nesčítají do čísel a žebříčků hlavní evidence; u jednotlivých osob jsou vidět i v profilu.</p>
+    <p class="ngo-sep">Agresivní, urážlivé nebo dehonestující výroky na adresu <b>Evropské unie a jejích institucí</b> – „Bruselu“, Evropské komise, Evropského parlamentu, eurokomisařů a předsedkyně Komise. Platí stejná pravidla jako v hlavní evidenci (vulgarita, ad hominem, přirovnání k diktaturám, výzvy k násilí či štvaní). <b>Věcná, i ostrá kritika politik EU</b> (Green Deal, migrační pakt, požadavek referenda) <b>se nezařazuje.</b> Zahrnuty jsou i odpovídající případy z hlavní evidence (např. útoky na předsedkyni Komise). Případy z této záložky se nesčítají do čísel a žebříčků hlavní evidence; u jednotlivých osob jsou vidět i v profilu.</p>
     <div class="note" id="euPeriod"></div>
     <div class="ngo-ctl">
       <div class="seg2" role="group" aria-label="Typ"><button type="button" data-eutier="a">Jen agrese</button><button type="button" data-eutier="ag">Agrese + šedá zóna</button></div>
@@ -1718,10 +1718,12 @@ function drawPMap(key,mode,pool,svgEl){
 /* útoky na EU */
 const eus={tier:"ag",old:false};
 function renderEu(){
-  const pool=(EUX.D||[]).filter(e=>eus.tier.includes(e.tr)&&(eus.old||e.d>=CUT)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+  const EUT=new Set([...Object.keys(EUX.E||{}),"Ursula von der Leyenová"]);
+  const euAll=[...(EUX.D||[]),...D.filter(e=>e.tr!=="x"&&e.tg.some(t=>EUT.has(t)))];
+  const pool=euAll.filter(e=>eus.tier.includes(e.tr)&&(eus.old||e.d>=CUT)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
   document.querySelectorAll("[data-eutier]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.eutier===eus.tier));
   const sb=(EUX.META&&EUX.META.sber)||[];
-  $("#euPeriod").innerHTML=`Evidováno ${EUX.D.length} ${plural(EUX.D.length,"případ","případy","případů")}, zobrazeno ${pool.length}.${sb.length?` Rešerše: ${sb.map(x=>fmtD(x.d)).join(", ")}.`:""}`;
+  $("#euPeriod").innerHTML=`Evidováno ${euAll.length} ${plural(euAll.length,"případ","případy","případů")}, zobrazeno ${pool.length}.${sb.length?` Rešerše: ${sb.map(x=>fmtD(x.d)).join(", ")}.`:""}`;
   const ra=tally(pool,e=>[e.a]);
   $("#euRankA").innerHTML=barsHTML(ra,{lim:15,sub:k=>partyOf(k)})+(ra.filter(r=>r.n>1).length?`<p class="note">Opakovaně (2 a více případů): ${ra.filter(r=>r.n>1).map(r=>`<b>${esc(r.k)}</b> (${r.n})`).join(", ")}.</p>`:"");
   $("#euRankP").innerHTML=barsHTML(tally(pool,e=>[partyOf(e.a)||"bez strany"]),{lim:10,ptype:"party"});
