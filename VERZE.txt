@@ -1,11 +1,16 @@
-Agrese v politice – verze 2026-11-20.12
+Agrese v politice – verze 2026-11-20.13
 Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 391 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 393 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 13),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.13 (na podnět uživatele):
+- hlavní evidence +2 (FORUM 24, 10. 4. 2026): Radek Vondráček (ANO) → prezident Pavel „dál podkopává transatlantickou
+  vazbu… Otázka je, proč tak činí“ (šedá zóna); TOP 09 → Vondráček „uživil byste se jako stand-up komik“ (šedá zóna)
+- změněné soubory: data.js, VERZE.txt
 
 Změny verze 2026-11-20.12 (na podnět uživatele):
 - oprava: projev Miloše Zemana o „lživé legendě o smíření“ (6. 10. 2026) nebyl útokem na prezidenta Pavla –
