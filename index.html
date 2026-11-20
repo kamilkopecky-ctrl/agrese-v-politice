@@ -105,6 +105,22 @@ input[type=search]{flex:1 1 200px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 
+/* rozbalovací sekce (typologie, nadsázka) – výchozí stav zabaleno */
+details.fold{background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;gap:14px}
+details.fold>summary{list-style:none;cursor:pointer;font-weight:inherit}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2{display:inline-flex;align-items:baseline;gap:10px}
+details.fold>summary h2::after{content:"▸";font-size:.7em;color:var(--muted);transition:transform .15s}
+details.fold[open]>summary h2::after{transform:rotate(90deg)}
+details.fold>summary:hover h2{text-decoration:underline;text-underline-offset:4px}
+details.fold>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.foldhint{font-size:12.5px;color:var(--acc)}
+details.fold[open] .foldhint{display:none}
+details.fold>*+*{margin-top:12px}
+/* datum v časové ose */
+.date .dd{font-size:13px;color:var(--fg);font-weight:600}
+.date .dl{font-size:11.5px}
+
 /* typologie */
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
 .type{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -136,6 +152,11 @@ input[type=search]{flex:1 1 200px}
 .t.gz{border:1px dashed var(--grey);background:transparent}
 .who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:15px}
 .who .arrow{color:var(--muted)}
+/* výrazná šipka útočník → terč */
+.who .arrowdir{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 6px;border-radius:12px;background:var(--l2);color:#1b1305;font-size:17px;font-weight:800;line-height:1;margin:0 4px}
+.item.l1 .who .arrowdir{background:var(--l1);color:#fff}.item.l3 .who .arrowdir{background:var(--l3);color:#fff}
+.item.g .who .arrowdir,.item.x .who .arrowdir{background:var(--grey);color:#fff}
+.arw{font-weight:800;font-size:1.3em;line-height:1;padding:0 .25em;color:var(--l3);vertical-align:-.06em}
 .pwrap{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .av{border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none;border:2px solid var(--line);background:var(--soft)}
 .av.av-local{object-position:50% 50%}
@@ -801,18 +822,18 @@ body{background:radial-gradient(900px 420px at 15% -120px,var(--tint),transparen
     <div class="cloud" id="cloud"></div>
   </section>
 
-  <section class="sec" aria-labelledby="h-typ">
-    <div class="sechead"><h2 id="h-typ">Typologie nadávek a útoků</h2></div>
+  <section class="sec" aria-labelledby="h-typ"><details class="fold">
+    <summary class="sechead"><h2 id="h-typ">Typologie nadávek a útoků</h2><span class="foldhint">rozbalit</span></summary>
     <p class="note">Každý výrok může spadat do více typů. Zařazení je odvozené z doslovného výroku a popisu. Kliknutím na typ vyfiltrujete časovou osu.</p>
     <div class="types" id="types"></div>
-  </section>
+  </details></section>
 
-  <section class="sec panel" aria-labelledby="h-ex">
-    <div class="sechead"><h2 id="h-ex">„Byla to jen nadsázka“</h2><span class="count" id="exCount"></span></div>
+  <section class="sec panel" aria-labelledby="h-ex"><details class="fold">
+    <summary class="sechead"><h2 id="h-ex">„Byla to jen nadsázka“</h2><span class="count" id="exCount"></span><span class="foldhint">rozbalit</span></summary>
     <p class="note">Jak se autoři útoků hájí, když se jich na výrok někdo zeptá nebo když skončí u soudu. Vlevo je útok, uprostřed doslovná obhajoba, vpravo jak výrok posoudil soud, policie nebo jiná instituce, pokud ho posuzovala. Zahrnuje i šedou zónu a starší případy.</p>
     <div class="extypes" id="exTypes"></div>
     <div class="exlist" id="exList"></div>
-  </section>
+  </details></section>
 
   <section class="sec" aria-labelledby="h-tl">
     <div class="sechead"><h2 id="h-tl">Časová osa</h2></div>
@@ -1033,9 +1054,9 @@ function renderMap(){
   { const rg=$("#mapT");rg.max=ord.length;rg.value=TT==null?ord.length:TT+1;
     $("#mapTLabel").textContent=TT==null?`celé období · ${ord.length} ${plural(ord.length,"útok","útoky","útoků")}`:`${TT+1}. případ z ${ord.length} · ${curE.l}`;
     const nw=$("#mapNow");nw.classList.remove("sel");if(curE){const A=curE.a,Tg=curE.tg.join(", ");nw.hidden=false;
-      nw.innerHTML=`<span class="m">#${curE.n} · ${esc(curE.l)} · ${esc(curE.ch)}${curE.tr==="g"?" · šedá zóna":""}</span><b>${esc(A)} → ${esc(Tg)}</b>${curE.q?`<span class="q">${/^\(/.test(curE.q)?esc(qplain(curE.q)):"„"+hl(curE.q)+"“"}</span>`:""}`;}
+      nw.innerHTML=`<span class="m">#${curE.n} · ${esc(curE.l)} · ${esc(curE.ch)}${curE.tr==="g"?" · šedá zóna":""}</span><b>${esc(A)} <span class="arw" aria-label="útočí na">→</span> ${esc(Tg)}</b>${curE.q?`<span class="q">${/^\(/.test(curE.q)?esc(qplain(curE.q)):"„"+hl(curE.q)+"“"}</span>`:""}`;}
     else if(mp.sel&&allRows.find(x=>x.k===mp.sel)){const sr=allRows.find(x=>x.k===mp.sel),A=mp.mode==="out"?mp.who:sr.k,T=mp.mode==="out"?sr.k:mp.who,cs=sr.cases.slice().sort((a,b)=>a.d<b.d?1:-1);nw.hidden=false;nw.classList.add("sel");
-      nw.innerHTML=`<div class="nwh"><b>${esc(A)} → ${esc(T)}: ${sr.n} ${plural(sr.n,"útok","útoky","útoků")}</b><span><button type="button" class="chip" data-mapdet>Podrobnosti a zdroje ↓</button> <button type="button" class="chip" data-mapclose>Zavřít</button></span></div>`+cs.map(e=>`<div class="ni ${e.tr==="a"?"l"+e.lv:e.tr}"><span class="m">#${e.n} · ${esc(e.l)} · ${esc(e.ch)}${e.tr==="g"?" · šedá zóna":""}${mp.mode==="out"||sr.k===e.a?"":" · "+esc(e.a)}</span>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}</div>`).join("");}
+      nw.innerHTML=`<div class="nwh"><b>${esc(A)} <span class="arw" aria-label="útočí na">→</span> ${esc(T)}: ${sr.n} ${plural(sr.n,"útok","útoky","útoků")}</b><span><button type="button" class="chip" data-mapdet>Podrobnosti a zdroje ↓</button> <button type="button" class="chip" data-mapclose>Zavřít</button></span></div>`+cs.map(e=>`<div class="ni ${e.tr==="a"?"l"+e.lv:e.tr}"><span class="m">#${e.n} · ${esc(dateTxt(e))} · ${esc(e.ch)}${e.tr==="g"?" · šedá zóna":""}${mp.mode==="out"||sr.k===e.a?"":" · "+esc(e.a)}</span>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}</div>`).join("");}
     else{nw.hidden=false;nw.innerHTML=`<span class="hint">Tlačítkem <b>▶ Přehrát v čase</b> nebo šipkami ◀ ▶ (i na klávesnici) projdete útoky jeden po druhém. Tady se pak ukáže aktuální výrok.</span>`} }
   if(mp.sel&&!allRows.some(r=>r.k===mp.sel))mp.sel="";
   const box=$("#mapBox"),W=Math.max(300,box.clientWidth||900),mob=W<600;
@@ -1116,9 +1137,9 @@ function renderMapSel(rows){
   const A=mp.mode==="out"?mp.who:r.k,T=mp.mode==="out"?r.k:mp.who;
   const cs=r.cases.slice().sort((a,b)=>a.d<b.d?1:-1);
   el.hidden=false;
-  el.innerHTML=`<div class="row"><b>${esc(A)} → ${esc(T)}: ${r.n} ${plural(r.n,"útok","útoky","útoků")}</b><span><button class="chip" data-mapcenter="${esc(r.k)}">Dát doprostřed</button> <button class="chip" data-mapclose>Zavřít</button></span></div>
+  el.innerHTML=`<div class="row"><b>${esc(A)} <span class="arw" aria-label="útočí na">→</span> ${esc(T)}: ${r.n} ${plural(r.n,"útok","útoky","útoků")}</b><span><button class="chip" data-mapcenter="${esc(r.k)}">Dát doprostřed</button> <button class="chip" data-mapclose>Zavřít</button></span></div>
     <p class="note">Klikněte na výrok pro podrobnosti: okolnosti, dohru a zdroje.</p>
-    <div class="mini">${cs.map(e=>`<details class="mcase ${e.tr==="a"?"l"+e.lv:e.tr}"><summary><span class="m">#${e.n} · ${esc(e.l)} · ${esc(e.ch)}${e.tr==="g"?" · šedá zóna":""}</span>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<span class="more2">Podrobnosti</span></summary>${card(e).replace(` id="c${e.n}"`,"").replace('<div class="src">',`<button class="jumpbtn" data-jump="${e.n}" data-from="map">Zobrazit v časové ose (#${e.n})</button><div class="src">`)}</details>`).join("")}</div>`;
+    <div class="mini">${cs.map(e=>`<details class="mcase ${e.tr==="a"?"l"+e.lv:e.tr}"><summary><span class="m">#${e.n} · ${esc(dateTxt(e))} · ${esc(e.ch)}${e.tr==="g"?" · šedá zóna":""}</span>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<span class="more2">Podrobnosti</span></summary>${card(e).replace(` id="c${e.n}"`,"").replace('<div class="src">',`<button class="jumpbtn" data-jump="${e.n}" data-from="map">Zobrazit v časové ose (#${e.n})</button><div class="src">`)}</details>`).join("")}</div>`;
 }
 function mapTipShow(k,ev){const r=mapRowsCache.find(x=>x.k===k);if(!r)return;const tip=$("#mapTip"),bx=$("#mapBox").getBoundingClientRect();
   const parts=[["l1","vulgarita"],["l2","ad hominem"],["l3","útok / výhrůžka"],["g","šedá zóna"]].filter(([c])=>r[c]).map(([c,t])=>t+" "+r[c]).join(" · ");
@@ -1211,6 +1232,19 @@ document.addEventListener("error",ev=>{const t=ev.target;if(!t||!t.classList)ret
   if(t.classList.contains("av-p")||t.classList.contains("mimg")){const attr=t.tagName.toLowerCase()==="image"?"href":"src";const cur=t.getAttribute(attr);const alt=altPsp(cur);
     if(alt&&!t.dataset.alt){t.dataset.alt="1";t.setAttribute(attr,alt);return}t.remove();}},true);
 function personBtn(n,cls){const e=ent(n);const p=e.p;return `<span class="pwrap">${avatar(n,cls==="tg"?24:30)}<button class="pbtn ${cls||""}" data-prof="${esc(n)}" data-ptype="ent">${esc(n)}</button>${p?` <span class="party">${PC[p]?pdot(p):""}${esc(p)}</span>`:""}</span>`}
+/* datum případu: přesné datum, pokud je známé (z popisku nebo řadicího klíče d), jinak období z popisku */
+const MESICE=["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
+function dateParts(e){
+  const l=(e.l||"").trim(),m=String(e.d||"").match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);
+  const lead=l.match(/^(\d{1,2}\.\s?(?:\d{1,2}\.\s?)?(?:[–-]\s?\d{1,2}\.\s?)?(?:\d{1,2}\.\s?)?\d{4})\s*(.*)$/);
+  if(lead&&/\d{1,2}\.\s?\d{1,2}\.\s?\d{4}/.test(lead[1]))return{dt:lead[1].trim(),rest:lead[2].replace(/^\(|\)$/g,"").trim()};
+  if(m&&m[3]){const full=`${+m[3]}. ${+m[2]}. ${m[1]}`;
+    if(l.includes(full)||l.includes(`${+m[3]}. ${+m[2]}.`))return{dt:full,rest:l};}
+  if(m&&m[2]&&!/[a-zá-ž]/i.test(l))return{dt:`${MESICE[+m[2]-1]} ${m[1]}`,rest:l};
+  return{dt:"",rest:l};
+}
+function dateHtml(e){const p=dateParts(e);return p.dt?`<span class="dd">${esc(p.dt)}</span>${p.rest?`<span class="dl">${esc(p.rest)}</span>`:""}`:`<span class="dd">${esc(p.rest)}</span>`}
+function dateTxt(e){const p=dateParts(e);return p.dt?(p.rest?`${p.dt} (${p.rest})`:p.dt):p.rest}
 function card(e){
   const isPara=/^\(/.test(e.q||"");
   const tags=[`<span class="t">${DIRS[e.dir]||NDIRS[e.dir]||""}</span>`];
@@ -1222,10 +1256,10 @@ function card(e){
   if(e.ex)tags.push(`<span class="t exq">obhajoba: ${esc(exG(e.ex.t))}</span>`);
   if(LATEST&&e.u===LATEST)tags.push(`<span class="t new">nové</span>`);
   return `<article class="item ${e.tr==="a"?"l"+e.lv:e.tr}" id="c${e.n}">
-    <div class="date"><span class="num">#${e.n}</span><span>${esc(e.l)}</span></div>
+    <div class="date"><span class="num">#${e.n}</span>${dateHtml(e)}</div>
     <div class="main">
       <div class="tags">${tags.join("")}</div>
-      <div class="who">${personBtn(e.a)}<span class="arrow">→</span>${e.tg.map(t=>personBtn(t,"tg")).join('<span class="arrow">·</span>')}</div>
+      <div class="who">${personBtn(e.a)}<span class="arrowdir" title="útočí na" aria-label="útočí na">→</span>${e.tg.map(t=>personBtn(t,"tg")).join('<span class="arrow">·</span>')}</div>
       ${e.ctx?`<p class="ctx"><b>Okolnosti:</b> ${esc(e.ctx)}</p>`:`<p class="text">${esc(e.x)}</p>`}
       ${e.q?`<p class="quote${isPara?" para":""}">${isPara?esc(qplain(e.q)):hl(e.q)}</p>`:""}
       ${e.o?`<p class="out"><b>Co následovalo:</b> ${esc(e.o)}</p>`:""}
@@ -1295,7 +1329,7 @@ function renderExcuses(){
   $("#exTypes").innerHTML=`<button class="chip" data-ext="" aria-pressed="${exSel===""}">Vše (${all.length})</button>`+types.map(([t,n])=>`<button class="chip" data-ext="${esc(t)}" aria-pressed="${exSel===t}">${esc(t)} (${n})</button>`).join("");
   const full=all.filter(e=>!exSel||exG(e.ex.t)===exSel);const EXLIM=4;const list=exAll?full:full.slice(0,EXLIM);
   $("#exList").innerHTML=list.map(e=>`<article class="exc">
-    <div class="col"><span class="ck">#${e.n} · útok · ${esc(e.l)}</span><span class="cm">${personBtn(e.a)} → ${e.tg.map(t=>`<button class="pbtn tg" data-prof="${esc(t)}" data-ptype="ent">${esc(t)}</button>`).join(", ")}</span>${e.q?`<span class="cq">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<button class="olimit" data-jump="${e.n}">Zobrazit v časové ose</button></div>
+    <div class="col"><span class="ck">#${e.n} · útok · ${esc(dateTxt(e))}</span><span class="cm">${personBtn(e.a)} <span class="arw" aria-label="útočí na">→</span> ${e.tg.map(t=>`<button class="pbtn tg" data-prof="${esc(t)}" data-ptype="ent">${esc(t)}</button>`).join(", ")}</span>${e.q?`<span class="cq">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<button class="olimit" data-jump="${e.n}">Zobrazit v časové ose</button></div>
     <div class="col"><span class="ck">obhajoba · ${esc(exLbl(e.ex.t))}</span>${e.ex.q?`<span class="cq">„${esc(e.ex.q)}“</span>`:""}<span class="cm">${esc(e.ex.by||"")}${e.ex.when?" · "+esc(e.ex.when):""}</span>${e.ex.x?`<span class="cv">${esc(e.ex.x)}</span>`:""}</div>
     <div class="col"><span class="ck">posouzení</span><span class="verd ${e.ex.vk||"none"}">${VK[e.ex.vk||"none"]}</span>${e.ex.v?`<span class="cv">${esc(e.ex.v)}</span>`:""}</div>
     ${e.ex.s&&e.ex.s.length?`<div class="src">Zdroj obhajoby: ${e.ex.s.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join("")}</div>`:""}
@@ -1370,7 +1404,7 @@ function openProfile(key,type){
   const byRows=tally(asT,e=>[e.a]);
   const chRows=tally(asA,e=>[e.ch]);
   const who=(n)=>`<span class="miwho">${avatar(n,26)}<b>${esc(n)}</b>${partyOf(n)?` <span class="party">${PC[partyOf(n)]?pdot(partyOf(n)):""}${esc(partyOf(n))}</span>`:""}</span>`;
-  const mini=(arr,mode)=>arr.map(e=>`<a class="mi ${e.tr==="a"?"l"+e.lv:e.tr}" href="#c${e.n}" data-jump="${e.n}">${mode==="by"?who(e.a):`<span class="miwho"><span class="party">komu:</span> <b>${esc(e.tg.join(", "))}</b></span>`}<span class="m">#${e.n} · ${esc(e.l)} · ${esc(e.ch)}</span>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}</a>`).join("");
+  const mini=(arr,mode)=>arr.map(e=>`<a class="mi ${e.tr==="a"?"l"+e.lv:e.tr}" href="#c${e.n}" data-jump="${e.n}">${mode==="by"?who(e.a):`<span class="miwho"><span class="party">komu:</span> <b>${esc(e.tg.join(", "))}</b></span>`}<span class="m">#${e.n} · ${esc(dateTxt(e))} · ${esc(e.ch)}</span>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}</a>`).join("");
   $("#drawer").innerHTML=`
     <div class="dhead"><div>${type==="ent"?avatar(key,72):""}<div class="eyebrow">${esc(kind)}</div><h2 id="pName">${esc(key)}</h2>${meta?`<p class="note">${esc(meta)}</p>`:""}</div><button class="close" id="pClose">Zavřít</button></div>
     <div class="pgrid">
@@ -1471,7 +1505,7 @@ function profCloud(list,G){
   return `<div class="prof-card"><h4>Slovní mrak ${G("jeho","jejích","jejich")} urážek</h4><div class="cloud pcloud">${out.map(r=>`<span class="c-${r.g}" style="font-size:${(13+Math.sqrt(r.n/max)*30).toFixed(1)}px" title="${esc(r.w)}: ${r.n}×">${esc(r.w)}${r.n>1?`<sup>${r.n}</sup>`:""}</span>`).join("")}</div><p class="note">Slova ze zvýrazněných (problémových) částí všech ${G("jeho","jejích","jejich")} výroků, včetně záznamů mimo hlavní přehledy. Barevně jsou typické nadávky a nálepky ze slovníku evidence (sloučené tvary, např. „lže“ a „prolhaný“ jako „lhář“), černě ostatní slova; velikost odpovídá četnosti.</p></div>`;
 }
 function xDet(e,catKey){const cat=catKey&&e[catKey]?` · ${catKey==="sk"?"skupina":"kategorie"}: ${esc(e[catKey])}`:"";
-  return `<details class="mcase ${e.tr==="a"?"l"+e.lv:e.tr}"><summary><span class="m">${esc(e.n||"")} · ${esc(e.l||e.d)}${e.ch?" · "+esc(e.ch):""}${e.tr==="g"?" · šedá zóna":""}${cat}</span><b>${esc(e.a)} → ${esc((e.tg||[]).join(", "))}</b>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<span class="more2">Podrobnosti</span></summary><div class="skd">${e.x?`<p>${esc(e.x)}</p>`:""}${e.o?`<p><b>Dohra:</b> ${esc(e.o)}</p>`:""}${e.ex?`<p><b>Obhajoba (${esc(e.ex.t||"")}):</b> ${e.ex.q?`„${esc(e.ex.q)}“`:""} ${e.ex.x?esc(e.ex.x):""}</p>`:""}${e.w?`<p class="note">${esc(e.w)}</p>`:""}<p class="note">Zdroje: ${(e.s||[]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" · ")}</p></div></details>`}
+  return `<details class="mcase ${e.tr==="a"?"l"+e.lv:e.tr}"><summary><span class="m">${esc(e.n||"")} · ${esc(dateTxt(e)||e.d)}${e.ch?" · "+esc(e.ch):""}${e.tr==="g"?" · šedá zóna":""}${cat}</span><b>${esc(e.a)} <span class="arw" aria-label="útočí na">→</span> ${esc((e.tg||[]).join(", "))}</b>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<span class="more2">Podrobnosti</span></summary><div class="skd">${e.x?`<p>${esc(e.x)}</p>`:""}${e.o?`<p><b>Dohra:</b> ${esc(e.o)}</p>`:""}${e.ex?`<p><b>Obhajoba (${esc(e.ex.t||"")}):</b> ${e.ex.q?`„${esc(e.ex.q)}“`:""} ${e.ex.x?esc(e.ex.x):""}</p>`:""}${e.w?`<p class="note">${esc(e.w)}</p>`:""}<p class="note">Zdroje: ${(e.s||[]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" · ")}</p></div></details>`}
 function renderProf(){
   const box=$("#profBody");if(!box)return;
   $("#profPer").value=pf.per;
@@ -1511,7 +1545,7 @@ function renderProf(){
 
   const tot=asA.length||1;
   const trk=`<div class="ptrack" aria-hidden="true">${[["l3",lv(3)],["l2",lv(2)],["l1",lv(1)],["g",gz.length]].map(([c,v])=>v?`<i style="width:${v/tot*100}%;background:${LVC[c]}"></i>`:"").join("")}</div>`;
-  const det=e=>`<details class="mcase ${e.tr==="a"?"l"+e.lv:e.tr}"><summary><span class="m">#${e.n} · ${esc(e.l)} · ${esc(e.ch)}${e.tr==="g"?" · šedá zóna":e.tr==="x"?" · omezení přístupu":""}</span><b>${esc(e.a)} → ${esc(e.tg.join(", "))}</b>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<span class="more2">Podrobnosti</span></summary>${card(e).replace(` id="c${e.n}"`,"").replace('<div class="src">',`<button class="jumpbtn" data-jump="${e.n}">Zobrazit v časové ose (#${e.n})</button><div class="src">`)}</details>`;
+  const det=e=>`<details class="mcase ${e.tr==="a"?"l"+e.lv:e.tr}"><summary><span class="m">#${e.n} · ${esc(dateTxt(e))} · ${esc(e.ch)}${e.tr==="g"?" · šedá zóna":e.tr==="x"?" · omezení přístupu":""}</span><b>${esc(e.a)} <span class="arw" aria-label="útočí na">→</span> ${esc(e.tg.join(", "))}</b>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<span class="more2">Podrobnosti</span></summary>${card(e).replace(` id="c${e.n}"`,"").replace('<div class="src">',`<button class="jumpbtn" data-jump="${e.n}">Zobrazit v časové ose (#${e.n})</button><div class="src">`)}</details>`;
   const per=pf.per==="all"?"celá evidence":"posledních 5 let";
   box.innerHTML=`
    <div class="prof-head">${avatar(key,88)}<div><div class="eyebrow">${esc({pol:"politik",nov:"novinář",kom:"komentátor / veřejná osobnost",akt:"aktivista"}[en.k]||"")}${en.p?" · "+esc(en.p):""}</div><h3>${esc(key)}</h3>${en.r?`<p class="note">${esc(en.r)}</p>`:""}${rankTxt?`<p class="note"><b>${esc(rankTxt)}</b> (${per})</p>`:""}</div></div>
@@ -1538,7 +1572,7 @@ function renderProf(){
    </div>
    ${expr.length?`<div class="prof-card"><h4>Použité výrazy</h4><p class="note">Problémové části ${G("jeho","jejích","jejich")} výroků; číslo udává, kolikrát se výraz opakoval. Kliknutím zobrazíte případ.</p><div class="pexpr">${expr.map(x=>`<button type="button" data-jump="${x.c}">${esc(x.t)}${x.n>1?`<small>${x.n}×</small>`:""}</button>`).join("")}</div></div>`:""}
    ${chRows.length?`<div class="prof-card"><h4>Kde útočí</h4><p class="note">${chRows.map(r=>`${esc(r.k)} (${r.n})`).join(" · ")}</p></div>`:""}
-   ${ex.length?`<div class="prof-card"><h4>Jak se obhajoval${G("","a","i")}</h4><div class="pexc">${ex.map(e=>`<div><span><b>${esc(e.ex.t||"obhajoba")}</b> <span class="note">· #${e.n}, ${esc(e.l)}</span></span><span class="pxl">Původní výrok${e.tg&&e.tg.length?" ("+esc(e.tg.join(", "))+")":""}:</span>${e.q?`<span class="pxq">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<span class="pxl">Obhajoba${e.ex.by&&e.ex.by!==key?" ("+esc(e.ex.by)+")":""}${e.ex.when?", "+esc(e.ex.when):""}:</span>${e.ex.q?`<span class="pxq">„${esc(e.ex.q)}“</span>`:""}${e.ex.x?`<span>${esc(e.ex.x)}</span>`:""}${e.ex.v?`<span class="note"><b>Posouzení:</b> ${esc(e.ex.v)}</span>`:""}<button class="linkb" type="button" data-jump="${e.n}">Zobrazit případ #${e.n}</button></div>`).join("")}</div></div>`:""}
+   ${ex.length?`<div class="prof-card"><h4>Jak se obhajoval${G("","a","i")}</h4><div class="pexc">${ex.map(e=>`<div><span><b>${esc(e.ex.t||"obhajoba")}</b> <span class="note">· #${e.n}, ${esc(dateTxt(e))}</span></span><span class="pxl">Původní výrok${e.tg&&e.tg.length?" ("+esc(e.tg.join(", "))+")":""}:</span>${e.q?`<span class="pxq">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}<span class="pxl">Obhajoba${e.ex.by&&e.ex.by!==key?" ("+esc(e.ex.by)+")":""}${e.ex.when?", "+esc(e.ex.when):""}:</span>${e.ex.q?`<span class="pxq">„${esc(e.ex.q)}“</span>`:""}${e.ex.x?`<span>${esc(e.ex.x)}</span>`:""}${e.ex.v?`<span class="note"><b>Posouzení:</b> ${esc(e.ex.v)}</span>`:""}<button class="linkb" type="button" data-jump="${e.n}">Zobrazit případ #${e.n}</button></div>`).join("")}</div></div>`:""}
    ${all.length?`<div class="sec"><h3>Všechny ${G("jeho","její","jejich")} výroky (${all.length})</h3><div class="mini">${all.map(det).join("")}</div></div>`:""}
    ${asT.length?`<details class="sec"><summary><b>Výroky proti ${G("němu","ní","nim")} (${asT.length})</b></summary><div class="mini">${asT.map(det).join("")}</div></details>`:""}
    ${extraN?`<div class="prof-card prof-extra"><h4>Mimo hlavní přehledy</h4><p class="note">Vše ostatní, co o ${G("tomto politikovi","této političce","nich")} evidujeme, ale co se do čísel a žebříčků výše nezapočítává nebo se jinde na webu zatím nezobrazuje. Tato část zahrnuje všechna období.</p>
@@ -1721,7 +1755,7 @@ function renderTopRes(){
   const L=M.slice(0,topLim);
   box.innerHTML=`<div class="th"><b>Nalezeno ${M.length} ${plural(M.length,"případ","případy","případů")} pro „${esc(q)}“</b><span class="acts"><button class="chip" type="button" data-topall>Zobrazit v časové ose</button><button class="chip" type="button" data-topclose>Zavřít</button></span></div>
     <p class="note">Nahoře případy, kde výraz padl přímo ve výroku nebo jménu, pak ostatní (s ukázkou, kde se našel). Kliknutím zobrazíte podrobnosti a zdroje.</p>${oldBtn}
-    <div class="mini">${L.map(e=>`<details class="mcase ${e.tr==="a"?"l"+e.lv:e.tr}"><summary><span class="m">#${e.n} · ${esc(e.l)} · ${esc(e.ch)}${e.tr==="g"?" · šedá zóna":e.tr==="x"?" · omezení přístupu":""}</span><b>${esc(e.a)} → ${esc(e.tg.join(", "))}</b>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}${e._hit&&e._hit.snip?`<span class="hitin"><i>${esc(e._hit.label)}:</i> ${esc(e._hit.snip)}</span>`:""}<span class="more2">Podrobnosti</span></summary>${card(e).replace(` id="c${e.n}"`,"").replace('<div class="src">',`<button class="jumpbtn" data-jump="${e.n}">Zobrazit v časové ose (#${e.n})</button><div class="src">`)}</details>`).join("")}</div>
+    <div class="mini">${L.map(e=>`<details class="mcase ${e.tr==="a"?"l"+e.lv:e.tr}"><summary><span class="m">#${e.n} · ${esc(dateTxt(e))} · ${esc(e.ch)}${e.tr==="g"?" · šedá zóna":e.tr==="x"?" · omezení přístupu":""}</span><b>${esc(e.a)} <span class="arw" aria-label="útočí na">→</span> ${esc(e.tg.join(", "))}</b>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}${e._hit&&e._hit.snip?`<span class="hitin"><i>${esc(e._hit.label)}:</i> ${esc(e._hit.snip)}</span>`:""}<span class="more2">Podrobnosti</span></summary>${card(e).replace(` id="c${e.n}"`,"").replace('<div class="src">',`<button class="jumpbtn" data-jump="${e.n}">Zobrazit v časové ose (#${e.n})</button><div class="src">`)}</details>`).join("")}</div>
     ${M.length>L.length?`<button class="chip" type="button" data-topmore style="align-self:flex-start">Zobrazit dalších ${Math.min(10,M.length-L.length)} (zbývá ${M.length-L.length})</button>`:""}`;
   markSearch(box,q);
 }

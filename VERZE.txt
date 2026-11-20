@@ -1,10 +1,17 @@
-Agrese v politice – verze 2026-11-20.1
+Agrese v politice – verze 2026-11-20.2
 Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
 Obsah: index.html (stránka), data.js (hlavní evidence – 359 případů, registr osob, aktualizace, verze),
 ngo.js (sekce Neziskovky – 37 případů), skup.js (Urážky skupin obyvatel – 8 případů),
 jine.js (Další urážky – 5 případů), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.2 (na podnět uživatele):
+- stránka: sekce „Typologie nadávek a útoků“ a „Byla to jen nadsázka“ jsou rozbalovací (výchozí stav zabaleno)
+- časová osa a seznamy případů: u každé položky je zvýrazněné datum (přesné datum, pokud je známé, jinak období)
+- výraznější šipky útočník → terč (barevný štítek podle intenzity v časové ose, tučná šipka v seznamech)
+- opraveno datování: Hřebejkovy příspěvky zveřejněné Turkem → 29. 10. 2026; Ševčík na rozpočtovém výboru → 26. 10. 2026
+- změněné soubory: index.html, data.js, VERZE.txt
 
 Změny verze 2026-11-20.1 (rešerše 19.–20. 11. 2026, ohlasy Letné a 17. listopadu):
 - hlavní evidence: +4 případy
