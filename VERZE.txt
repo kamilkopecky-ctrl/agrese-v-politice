@@ -1,10 +1,24 @@
-Agrese v politice – verze 2026-11-19.2
-Datum: 19. 11. 2026
+Agrese v politice – verze 2026-11-20.1
+Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 355 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 359 případů, registr osob, aktualizace, verze),
 ngo.js (sekce Neziskovky – 37 případů), skup.js (Urážky skupin obyvatel – 8 případů),
-jine.js (Další urážky – 4 případy), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+jine.js (Další urážky – 5 případů), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.1 (rešerše 19.–20. 11. 2026, ohlasy Letné a 17. listopadu):
+- hlavní evidence: +4 případy
+  * Ivan Bartoš (Piráti) → Oto Klempíř: „asi se trošku podělal“ (Blesk, Národní třída, 17. 11.)
+  * Matěj Ondřej Havel (TOP 09) → Filip Turek: „Grafika je vygenerovaná pomocí AI jako ty Vaše diplomy?“
+    (X, 16. 11.; šedá zóna; Forum24)
+  * odpůrci prezidenta na Národní třídě → Petr Pavel: „Tavárišč Pávek“, „Vlastizrádce a zrůdo“ (Echo24, 17. 11.)
+  * odpůrci vlády na Národní třídě → Babiš, Havlíček, Schillerová: „Hanba! Fuj! Kde máte estébáka svýho?“
+    (Blesk, Echo24, 17. 11.)
+- Další urážky: +1 případ (J3) – Filip Turek → účastníci demonstrace na Letné: „šaškovat na demonstracích kvůli
+  falešnému sebedojetí“, „znuděnost z blahobytu“ (X, 16. 11.; šedá zóna)
+- do registru osob přidáni „odpůrci vlády na Národní třídě“ a „odpůrci prezidenta na Národní třídě“
+- nová položka aktualizace 20. 11., verze zvýšena
+- změněné soubory oproti verzi 2026-11-19.2: data.js, jine.js, VERZE.txt (index.html, ngo.js, skup.js, x.js, images/ beze změn)
 
 Změny verze 2026-11-19.2 (na podnět uživatele):
 - hlavní evidence: +8 případů – útoky komentátora Thomase Kulidakise (CNN Prima NEWS, XTV, podcasty)
