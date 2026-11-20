@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-11-20.10
+Agrese v politice – verze 2026-11-20.11
 Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -6,6 +6,10 @@ Obsah: index.html (stránka), data.js (hlavní evidence – 392 případů, regi
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 12),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.11 (na podnět uživatele):
+- fotka Daniel Kaiser (dodal uživatel)
+- změněné soubory: data.js, VERZE.txt, images/daniel-kaiser.jpg
 
 Změny verze 2026-11-20.10 (na podnět uživatele):
 - Další urážky +1: Filip Turek → muž z davu na Národní třídě „Abych ti nezahajloval do ksichtu“ (17. 11. 2025;
