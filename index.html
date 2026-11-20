@@ -247,6 +247,10 @@ footer{font-size:12.5px;color:var(--muted);max-width:72ch}
   padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) 18px;display:flex;flex-direction:column;gap:16px}
 .dhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .dhead h2{font-size:30px}
+.dbtns{display:flex;gap:6px;flex:none}
+.drawer.max{left:50%;right:auto;transform:translateX(-50%);width:min(1100px,96vw);top:2vh;bottom:2vh;border:1px solid var(--line);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.drawer.max .pmapbox svg{max-width:760px;margin:0 auto}
+@media (max-width:620px){#pMax{display:none}}
 .close{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px 10px;cursor:pointer;flex:none}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
 .pbox{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
@@ -1495,7 +1499,7 @@ function openProfile(key,type){
   const who=(n)=>`<span class="miwho">${avatar(n,26)}<b>${esc(n)}</b>${partyOf(n)?` <span class="party">${PC[partyOf(n)]?pdot(partyOf(n)):""}${esc(partyOf(n))}</span>`:""}</span>`;
   const mini=(arr,mode)=>arr.map(e=>`<a class="mi ${e.tr==="a"?"l"+e.lv:e.tr}" href="#c${e.n}" data-jump="${e.n}">${mode==="by"?who(e.a):`<span class="miwho"><span class="party">komu:</span> <b>${esc(e.tg.join(", "))}</b></span>`}<span class="m">#${e.n} · ${esc(dateTxt(e))} · ${esc(e.ch)}</span>${e.q?`<span class="q">${/^\(/.test(e.q)?esc(qplain(e.q)):"„"+hl(e.q)+"“"}</span>`:""}</a>`).join("");
   $("#drawer").innerHTML=`
-    <div class="dhead"><div>${type==="ent"?avatar(key,72):""}<div class="eyebrow">${esc(kind)}</div><h2 id="pName">${esc(key)}</h2>${meta?`<p class="note">${esc(meta)}</p>`:""}</div><button class="close" id="pClose">Zavřít</button></div>
+    <div class="dhead"><div>${type==="ent"?avatar(key,72):""}<div class="eyebrow">${esc(kind)}</div><h2 id="pName">${esc(key)}</h2>${meta?`<p class="note">${esc(meta)}</p>`:""}</div><div class="dbtns"><button class="close" id="pMax" type="button" aria-pressed="false" title="Zobrazit profil přes celou obrazovku">⤢ Zvětšit</button><button class="close" id="pClose">Zavřít</button></div></div>
     <div class="pgrid">
       <div class="pbox"><b>${asA.length}</b><span>útoků jako útočník</span></div>
       <div class="pbox"><b>${asT.length}</b><span>útoků jako terč</span></div>
@@ -1519,6 +1523,10 @@ function openProfile(key,type){
     const bm=$("#drawer [data-pbig]");if(bm)bm.onclick=()=>{mp.mode=pm;mp.who=key;mp.sel="";mp.per=profAll?"5y":st.per;mp.tier=profAll?"ag":(st.tier==="a"?"a":"ag");mapKey="";closeProfile();setTab("map",true)};
     draw();}
   $("#pClose").onclick=closeProfile;
+  const setMax=on=>{const dr=$("#drawer");dr.classList.toggle("max",on);const b=$("#pMax");b.setAttribute("aria-pressed",on);b.textContent=on?"⤡ Zmenšit":"⤢ Zvětšit";b.title=on?"Vrátit do bočního panelu":"Zobrazit profil přes celou obrazovku";try{localStorage.setItem("drawerMax",on?"1":"")}catch(e){}
+    const pb=document.querySelector('#drawer [data-ppm][aria-pressed="true"]');if(pb)setTimeout(()=>pb.click(),0)};
+  {let on=false;try{on=localStorage.getItem("drawerMax")==="1"}catch(e){}setMax(on)}
+  $("#pMax").onclick=()=>setMax(!$("#drawer").classList.contains("max"));
   $("#drawer").querySelectorAll("[data-pmap]").forEach(b=>b.onclick=()=>{mp.mode=b.dataset.pmap;mp.who=key;mp.sel="";mp.per=profAll?"5y":st.per;mp.tier=profAll?"ag":(st.tier==="a"?"a":"ag");closeProfile();setTab("map",true);});
   $("#pFilter").onclick=()=>{if(type==="ent"){st.who=key;st.q=""}else{st.who="";st.q=key}st.tier=st.tier==="a"?"ag":st.tier;closeProfile();render();$("#h-tl").scrollIntoView({block:"start"});};
 }
