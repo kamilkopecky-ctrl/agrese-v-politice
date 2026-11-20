@@ -1,10 +1,30 @@
-Agrese v politice – verze 2026-11-20.2
+Agrese v politice – verze 2026-11-20.3
 Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 359 případů, registr osob, aktualizace, verze),
-ngo.js (sekce Neziskovky – 37 případů), skup.js (Urážky skupin obyvatel – 8 případů),
-jine.js (Další urážky – 5 případů), x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+Obsah: index.html (stránka), data.js (hlavní evidence – 375 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 12), jine.js (Další urážky – 10),
+eu.js (Útoky na EU – 18, NOVÉ), hlavy.js (Útoky na hlavy států – zatím bez vlastních případů, NOVÉ),
+x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.3 (na podnět uživatele):
+- nová záložka „EU“ (Útoky na Evropskou unii): žebříček, kdo EU napadá nejčastěji, strany, terče,
+  seznam případů; 18 případů 2021–2026 (nejčastěji Tomio Okamura; dále Rajchl, Turek, Konečná, Bašta, Babiš,
+  Macinka, Vondráček, Foldyna, Dostál) + odpovídající případy z hlavní evidence
+- nová záložka „Hlavy států“: karty Trump / Zelenskyj / Putin a žebříček útočníků (zatím jen případy
+  z hlavní evidence; rešerše běží)
+- ikonky typů agrese (typologie, štítky intenzity, řádek ikon u každého případu v časové ose)
+- mapy útoků: podíl mužů a žen mezi terči (resp. útočníky) – hlavní mapa i mapy v profilech
+- profil v bočním panelu: tlačítko „Zvětšit“ (zobrazí profil přes celou obrazovku)
+- hlavní evidence +16: Patrik Nacher (7 případů 2022–2026, jako útočník i terč), Radek Koten (9 případů
+  2022–2026, jako útočník i terč)
+- Další urážky +5: Nacher → Dominik Hašek (sdílení „neonacistické prase“, „pokrytec“), „To musíte na Ukrajinu“;
+  Koten → policie („protektorát“), Hašek („po těch ranách do hlavy nějakou léčbu“)
+- Urážky skupin +4: Koten o Afgháncích, migrantech a Ukrajincích
+- fotky: Thomas Kulidakis, Dana Drábová (dodal uživatel); Volodymyr Zelenskyj, Donald Trump, Vladimir Putin,
+  Ursula von der Leyenová, Zdeněk Svěrák (Wikimedia Commons); logo ODS
+- registr: nově Patrik Nacher, Jaroslav Bašta; Ondřej Dostál opraven na Stačilo! (europoslanec)
+- změněné soubory: index.html, data.js, jine.js, skup.js, VERZE.txt; nové eu.js, hlavy.js a obrázky
 
 Změny verze 2026-11-20.2 (na podnět uživatele):
 - stránka: sekce „Typologie nadávek a útoků“ a „Byla to jen nadsázka“ jsou rozbalovací (výchozí stav zabaleno)
