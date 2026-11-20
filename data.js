@@ -140,7 +140,7 @@ window.E={
 "anonymní kampaň":{"k":"anon","p":"anonym","r":""},
 "Martin Dvořák":{"k":"pol","p":"STAN","r":"ministr pro evropské záležitosti (2023)","imgUrl":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Minister_for_European_Affairs_Anders_Adlercreutz_and_Minister_for_European_Affairs_of_Czech_Republic_Martin_Dvo%C5%99%C3%A1k_met_in_Helsinki_17._April_2024_(53659837401)_(cropped).jpg/250px-thumbnail.jpg","imgSrc":"wiki"},
 "Markéta Pekarová Adamová":{"k":"pol","p":"TOP 09","r":"předsedkyně Sněmovny (2021–2025)","imgUrl":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/%C4%8Cehijas_parlamenta_priek%C5%A1s%C4%93d%C4%93t%C4%81jas_viz%C4%ABte_Latvij%C4%81_2024_27_(cropped).jpg/250px-%C4%8Cehijas_parlamenta_priek%C5%A1s%C4%93d%C4%93t%C4%81jas_viz%C4%ABte_Latvij%C4%81_2024_27_(cropped).jpg","imgSrc":"wiki"},
-"Dana Drábová":{"k":"kom","p":"SÚJB","h":"veřejné osobnosti","r":"předsedkyně Státního úřadu pro jadernou bezpečnost"},
+"Dana Drábová":{"k":"kom","p":"SÚJB","h":"veřejné osobnosti","r":"předsedkyně Státního úřadu pro jadernou bezpečnost","img":"images/dana-drabova.jpg"},
 "Zuzana Mrázová":{"k":"pol","p":"ANO","r":"ministryně pro místní rozvoj","imgUrl":"https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/n8451.jpg","imgSrc":"psp"},
 "Pavel Matějný":{"k":"pol","p":"Národní obroda","r":"místopředseda hnutí"},
 "Fialova vláda":{"k":"skup","p":"ODS, STAN, Piráti, TOP 09, KDU-ČSL","r":"vláda 2021–2025"},
