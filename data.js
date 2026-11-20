@@ -4,7 +4,7 @@ window.E={
 "Petr Sokol":{"k":"pol","p":"ODS","r":"poslanec","imgUrl":"https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/n7045.jpg","imgSrc":"psp"},
 "Andrea Hoffmannová":{"k":"pol","p":"Piráti","r":"poslankyně","imgUrl":"https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/n6905.jpg","imgSrc":"psp"},
 "Radek Koten":{"k":"pol","p":"SPD","r":"poslanec","imgUrl":"https://www.psp.cz/eknih/cdrom/2025ps/eknih/2025ps/poslanci/n6508.jpg","imgSrc":"psp"},
-"Zdeněk Svěrák":{"k":"kom","p":"","r":"herec, scenárista a spisovatel"},
+"Zdeněk Svěrák":{"k":"kom","p":"","r":"herec, scenárista a spisovatel","img":"images/zdenek-sverak.jpg","imgSrc":"Wikimedia Commons (Zdeněk Svěrák (2016).jpg)"},
 "Jan Hrušínský":{"k":"kom","p":"","r":"herec, principál Divadla na Jezerce"},
 "odpůrci Motoristů na Národní třídě":{"k":"anon","p":"","r":"účastníci oslav 17. listopadu 2025 na Národní třídě"},
 "Adam Kocián":{"k":"pol","p":"Motoristé","r":"politický náměstek ministra kultury (Motoristé sobě)"},
