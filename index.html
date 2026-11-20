@@ -480,6 +480,15 @@ body:not([data-tab="idx"]) #idx{display:none}
 .idx-list .cnts button:hover{border-color:var(--acc);color:var(--acc)}
 .idx-list .cnts button[disabled]{opacity:.35;cursor:default}
 /* mapa v profilu */
+.gsplit{display:flex;flex-direction:column;gap:6px;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.pmapbox .gsplit{border:0;padding:4px 0 0;background:none}
+.gsplit .gh{font-weight:600}
+.gbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.gbar span{height:100%}
+.gm{background:#3b6fb6}.gf{background:#c2417a}.go{background:var(--grey)}
+.gleg{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--fg)}
+.gleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.gleg small{color:var(--muted)}
 .pmapbox{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .pmapbox .row{justify-content:space-between}
 .pmapbox svg{display:block;width:100%;height:auto}
@@ -837,6 +846,7 @@ body{background:radial-gradient(900px 420px at 15% -120px,var(--tint),transparen
     <div class="mapnow" id="mapNow" aria-live="polite"></div>
     </div>
     </div>
+    <div id="mapGender"></div>
     <div class="maplist" id="mapList" aria-label="Seznam osob v mapě"></div>
     <div class="mapsel" id="mapSel" hidden></div>
   </section>
@@ -1081,6 +1091,17 @@ function mapRows(pool,who,mode){
     [...new Set(ks)].forEach(k=>{m[k]=m[k]||{k,l1:0,l2:0,l3:0,g:0,n:0,cases:[]};m[k][lvKey(e)]++;m[k].n++;m[k].cases.push(e)})});
   return Object.values(m).sort((a,b)=>b.n-a.n||b.l3-a.l3||a.k.localeCompare(b.k,"cs"));
 }
+/* podíl mužů a žen mezi terči (mode out) nebo útočníky (mode in) – počítá útoky i počet osob */
+function genderHTML(rows,mode){
+  const c={m:{n:0,p:0},f:{n:0,p:0},o:{n:0,p:0}};
+  rows.forEach(r=>{const e=ent(r.k);const g=PERS_K.includes(e.k)?gender(r.k):"o";const k=g==="m"||g==="f"?g:"o";c[k].n+=r.n;c[k].p++});
+  const tot=c.m.n+c.f.n+c.o.n;if(!tot)return "";
+  const pct=x=>Math.round(x/tot*100);
+  const lab=mode==="out"?"Na koho útočí":"Kdo útočí";
+  const seg=(k,cls,name)=>c[k].n?`<span class="${cls}" style="width:${c[k].n/tot*100}%" title="${name}: ${c[k].n} ${plural(c[k].n,"útok","útoky","útoků")}"></span>`:"";
+  const item=(k,cls,name)=>c[k].n?`<span><i class="${cls}"></i><b>${name}</b> ${pct(c[k].n)} % <small>(${c[k].n} ${plural(c[k].n,"útok","útoky","útoků")}, ${c[k].p} ${plural(c[k].p,"osoba","osoby","osob")})</small></span>`:"";
+  return `<div class="gsplit"><div class="gh">${lab}: muži a ženy</div><div class="gbar">${seg("m","gm","Muži")}${seg("f","gf","Ženy")}${seg("o","go","Média, skupiny, instituce")}</div><div class="gleg">${item("m","gm","Muži")}${item("f","gf","Ženy")}${c.o.n?`<span><i class="go"></i>média, skupiny a instituce ${pct(c.o.n)} % <small>(${c.o.n})</small></span>`:""}</div></div>`;
+}
 function short(n,max){return n.length>max?n.slice(0,max-1)+"…":n}
 function renderMap(){
   if(document.body.dataset.tab!=="map")return;
@@ -1091,6 +1112,7 @@ function renderMap(){
   document.querySelectorAll("[data-mapmode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mapmode===mp.mode));
   $("#mapWho").innerHTML=cand.map(r=>`<option value="${esc(r.k)}"${r.k===mp.who?" selected":""}>${esc(r.k)} (${r.n})</option>`).join("");
   const allRows=mapRows(pool,mp.who,mp.mode);
+  $("#mapGender").innerHTML=genderHTML(allRows,mp.mode);
   const mkey=[mp.who,mp.mode,mp.tier,mp.per].join("|");if(mkey!==mapKey){mapKey=mkey;mp.t=null;mapStop();}
   const ord=[...new Set(allRows.flatMap(r=>r.cases))].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.n-b.n);mapOrd=ord;
   const TT=(mp.t==null||mp.t>=ord.length)?null:mp.t;const shown=TT==null?null:new Set(ord.slice(0,TT+1));const curE=TT==null?null:ord[TT];
@@ -1651,6 +1673,7 @@ document.addEventListener("click",ev=>{
 function drawPMap(key,mode,pool,svgEl){
   const svg=svgEl||$("#pMapSvg");if(!svg)return;const P=svg.id||"pm";
   const all=mapRows(pool,key,mode),rows=all.slice(0,18),max=rows.length?rows[0].n:1;
+  {let gd=svg.nextElementSibling;if(!gd||!gd.classList.contains("gwrap")){gd=document.createElement("div");gd.className="gwrap";svg.after(gd)}gd.innerHTML=genderHTML(all,mode);}
   const W=Math.max(280,svg.clientWidth||480),H=Math.round(W*(rows.length>10?.86:.72)),cx=W/2,cy=H/2,C=30;
   const inner=rows.length>10?rows.slice(0,8):rows,outer=rows.slice(inner.length),Rm=Math.min(W,H)/2;
   const R1=outer.length?Rm*.5:Rm*.66,R2=Rm*.84,rad=n=>7+15*Math.sqrt(n/max);
