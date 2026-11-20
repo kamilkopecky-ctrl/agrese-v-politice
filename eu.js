@@ -5,7 +5,7 @@
    n = "EU"+pořadí podle data. Věcná, i ostrá kritika politik EU se nezařazuje. */
 window.EUA={
 "META":{"zalozeno":"2026-11-20","sber":[{"d":"2026-11-20","co":"založení sekce; 18 případů 2021–2026 (Okamura, Rajchl, Turek, Konečná, Bašta, Babiš, Macinka, Vondráček, Foldyna, Dostál)"},{"d":"2026-11-20","co":"Václav Klaus o von der Leyenové (2024; zpětně)"}]},
-"E":{"Evropská unie":{"k":"inst","p":"","r":"Evropská unie („Brusel“)"},"Evropská komise":{"k":"inst","p":"","r":"Evropská komise"},"Evropský parlament":{"k":"inst","p":"","r":"Evropský parlament"},"Frans Timmermans":{"k":"pol","p":"EU","r":"bývalý místopředseda Evropské komise"}},
+"E":{"Evropská unie":{"k":"inst","p":"","r":"Evropská unie („Brusel“)","img":"images/evropska-unie.jpg"},"Evropská komise":{"k":"inst","p":"","r":"Evropská komise"},"Evropský parlament":{"k":"inst","p":"","r":"Evropský parlament"},"Frans Timmermans":{"k":"pol","p":"EU","r":"bývalý místopředseda Evropské komise"}},
 "D":[
 {"d":"2021-04-03","u":"2026-11-20","l":"3. 4. 2021 (prohlášení na webu SPD)","tr":"a","lv":2,"a":"Tomio Okamura","tg":["Evropská unie"],"ch":"web spd.cz","q":"{{Je to jak v Orwellovi či za bolševiků}} – „Svoboda je otroctví“.","x":"Okamura reagoval na unijní plán proti dezinformacím; psal, že EU bude „jako diktátor“ určovat, co je dezinformace, a mluvil o „bruselské sluníčkářské totalitní pravdě“.","w":"Primární stranický zdroj, ne médium.","s":[["SPD (spd.cz)","https://spd.cz/z-bruselu-prichazi-dalsi-totalitni-plan/"]],"n":"EU1"}
 ,
