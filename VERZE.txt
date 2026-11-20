@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-11-20.5
+Agrese v politice – verze 2026-11-20.6
 Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -6,6 +6,12 @@ Obsah: index.html (stránka), data.js (hlavní evidence – 392 případů, regi
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 11),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.6 (na podnět uživatele):
+- výrok Petra Pavla na Andreje Babiše z debaty ČT 22. 1. 2023 nově v původním českém znění podle Blesku
+  („Neříkejte, co jste pro tuhle zemi udělal. Vy jste jí uškodil. … Vy opravdu lžete, kudy chodíte“);
+  slovenský překlad TASR zůstává jako další zdroj
+- změněné soubory: data.js, VERZE.txt
 
 Změny verze 2026-11-20.5 (na podnět uživatele – exprezidenti Klaus a Zeman):
 - hlavní evidence +17 (2023–2026): Zeman → novináři „absolutní pitomci“, Šarapatka (soudem nařízená omluva),
