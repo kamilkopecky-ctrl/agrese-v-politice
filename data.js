@@ -120,7 +120,7 @@ window.E={
 "Tomáš Čermák":{"k":"kom","p":"Raptor TV","h":"Raptor TV","r":"youtuber"},
 "Daniel Kaiser":{"k":"nov","p":"Echo24","h":"Echo24","r":"publicista"},
 "Karolina Stonjeková":{"k":"kom","p":"CNN Prima NEWS","h":"CNN Prima NEWS","r":"komentátorka"},
-"Thomas Kulidakis":{"k":"kom","p":"CNN Prima NEWS","h":"CNN Prima NEWS","r":"komentátor"},
+"Thomas Kulidakis":{"k":"kom","p":"CNN Prima NEWS","h":"CNN Prima NEWS","r":"komentátor","img":"images/thomas-kulidakis.jpg"},
 "Stoniš":{"k":"kom","p":"CNN Prima NEWS","h":"CNN Prima NEWS","r":"komentátor"},
 "Extra.cz (glosa)":{"k":"med","p":"Extra.cz","h":"Extra.cz"},
 "Petr Blažek":{"k":"kom","p":"historik, ÚSTR","h":"veřejné osobnosti","r":"historik","img":"images/petr-blazek.jpg"},
