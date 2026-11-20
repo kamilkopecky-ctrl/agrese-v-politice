@@ -288,6 +288,8 @@ body:not([data-tab="hs"]) #hs{display:none}
 .hs-head .hh{display:flex;align-items:center;gap:10px}
 .hs-head .hh b{font-size:16px}
 .hs-head .hh small{color:var(--muted);display:block;font-size:12px}
+.hs-lbl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--l3)}
+.hs-sub{font-size:12.5px;color:var(--muted)}
 #eu{display:flex;flex-direction:column;gap:16px}
 .eu-ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
 .eu-ranks>div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -1757,7 +1759,7 @@ function renderHs(){
   $("#hsPeriod").innerHTML=`Evidováno ${list.length} ${plural(list.length,"případ","případy","případů")}, zobrazeno ${pool.length}.${sb.length?` Rešerše: ${sb.map(x=>fmtD(x.d)).join(", ")}.`:""}`;
   const isHead=h=>HEADS0.includes(h)||/prezident|král|vůdce|předseda ČLR/i.test(ent(h).r||"");
   const hd=heads.filter(isHead).map(h=>({h,c:pool.filter(e=>e.tg.includes(h))})).filter(x=>x.c.length||HEADS0.includes(x.h)).sort((a,b)=>b.c.length-a.c.length);
-  $("#hsHeads").innerHTML=hd.map(x=>`<div class="hs-head"><div class="hh">${avatar(x.h,44)}<div><b>${esc(x.h)}</b><small>${esc(ent(x.h).r||"")} · ${x.c.length} ${plural(x.c.length,"útok","útoky","útoků")}</small></div></div>${x.c.length?barsHTML(tally(x.c,e=>[e.a]),{lim:6,sub:k=>partyOf(k)}):'<p class="note">Zatím žádný doložený případ.</p>'}</div>`).join("");
+  $("#hsHeads").innerHTML=hd.map(x=>`<div class="hs-head"><div class="hh">${avatar(x.h,44)}<div><span class="hs-lbl">Terč útoků</span><b>${esc(x.h)}</b><small>${esc(ent(x.h).r||"")} · ${x.c.length} ${plural(x.c.length,"útok","útoky","útoků")}</small></div></div>${x.c.length?`<span class="hs-sub">Kdo na ${gender(x.h)==="f"?"ni":"něj"} útočí:</span>`+barsHTML(tally(x.c,e=>[e.a]),{lim:6,sub:k=>partyOf(k)}):'<p class="note">Zatím žádný doložený případ.</p>'}</div>`).join("");
   $("#hsRankA").innerHTML=barsHTML(tally(pool,e=>[e.a]),{lim:15,sub:k=>partyOf(k)});
   $("#hsRankP").innerHTML=barsHTML(tally(pool,e=>[partyOf(e.a)||"bez strany"]),{lim:10,ptype:"party"});
   if(!pool.length){$("#hsList").innerHTML='<div class="empty">Zatím žádný případ pro zvolené filtry.</div>';return}
