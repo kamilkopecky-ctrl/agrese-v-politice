@@ -1,11 +1,19 @@
-Agrese v politice – verze 2026-11-20.13
+Agrese v politice – verze 2026-11-20.14
 Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 393 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 399 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 13),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.14 (na podnět uživatele):
+- hlavní evidence +6: Radek Vondráček → prezident Pavel „není hlava státu něco jako orientální satrapa“, „tolik nerozumí
+  systému parlamentní demokracie“ (X, 9. 5. 2026; FORUM 24), monarchie „Je už takový sběratel…“ (X, srpen 2026; eXtra.cz;
+  šedá zóna), tryskáč a Eva Pavlová (360°, 8. 10. 2026; CNN Prima NEWS; šedá zóna); reakce: Michael Žantovský „žije
+  v oparu těžko říct čeho“ (šedá zóna), anonymní komentáře („laťku sakra nízko“, „Už byste měl přestat chlastat!“)
+- registr: Michael Žantovský
+- změněné soubory: data.js, VERZE.txt
 
 Změny verze 2026-11-20.13 (na podnět uživatele):
 - hlavní evidence +2 (FORUM 24, 10. 4. 2026): Radek Vondráček (ANO) → prezident Pavel „dál podkopává transatlantickou
