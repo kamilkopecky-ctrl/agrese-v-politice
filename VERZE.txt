@@ -1,11 +1,21 @@
-Agrese v politice – verze 2026-11-20.4
+Agrese v politice – verze 2026-11-20.5
 Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 375 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 12), jine.js (Další urážky – 10),
-eu.js (Útoky na EU – 18, NOVÉ), hlavy.js (Útoky na hlavy států – 20),
+Obsah: index.html (stránka), data.js (hlavní evidence – 392 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 11),
+eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.5 (na podnět uživatele – exprezidenti Klaus a Zeman):
+- hlavní evidence +17 (2023–2026): Zeman → novináři „absolutní pitomci“, Šarapatka (soudem nařízená omluva),
+  Langšádlová, Pavel „není ekonom“, Piráti „političtí puberťáci“, Lipavský; Klaus → Pavel („neandílci“,
+  „falešnost a zbabělost“ a další), Nerudová, političky, „které chtějí radši vraždit“; útoky na Klause a Zemana
+  (Topolánek „ještěže už jde do pr**le“, Vondra, Lipavský, Zdechovský, Pekarová Adamová)
+- Urážky skupin +3: Zeman o mladých Ukrajincích a o progresivistech, Klaus o ženách v politice
+- Další urážky +1, EU +1 (Klaus o von der Leyenové), Hlavy států +1 (Zeman o Trumpovi)
+- fotka Lucie Stuchlíková (Wikimedia Commons); registr: Helena Langšádlová
+- změněné soubory: data.js, jine.js, skup.js, eu.js, hlavy.js, VERZE.txt, images/lucie-stuchlikova.jpg
 
 Změny verze 2026-11-20.4 (na podnět uživatele):
 - Hlavy států: 20 případů 2022–2026 – Zelenskyj (Okamura, R. Fiala, Rajchl, Vondráček), Trump (Ševčík, Kolář,
