@@ -2032,9 +2032,10 @@ function dlCSV(){
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-dl]");if(!b)return;const t=b.dataset.dl;
   if(t==="json")dlJSON(D.slice().sort((a,b)=>a.n-b.n),false);else if(t==="csv")dlCSV();else dlJSON(base().slice().sort((a,b)=>a.n-b.n),true);});
 
-/* veřejné počítadlo zobrazení (tally.yuki.sh), počítá jen na ostrém webu */
+/* veřejné počítadlo zobrazení (tally.yuki.sh / Tallyflare), počítá jen na ostrém webu;
+   POST zaznamená návštěvu a vrátí {visit, visitor} (původní adresa /hits/… služba zrušila) */
 (function(){if(!/kopeckykamil\.cz$/.test(location.hostname))return;
-  fetch("https://tally.yuki.sh/hits/kopeckykamil/agresepolitiku.json").then(r=>r.ok?r.json():null).then(j=>{
+  fetch("https://tally.yuki.sh/counters/kopeckykamil/agresepolitiku",{method:"POST"}).then(r=>r.ok?r.json():null).then(j=>{
     if(!j)return;const v=+(j.visit??j.visits??j.count),u=+(j.visitor??j.visitors);if(!v)return;
     const f=n=>n.toLocaleString("cs-CZ");const el=$("#hits");
     el.textContent=`Zobrazení stránky: ${f(v)}`+(u?` · návštěvníků: ${f(u)}`:"");el.hidden=false;}).catch(()=>{});})();

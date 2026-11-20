@@ -1,11 +1,18 @@
-Agrese v politice – verze 2026-11-20.9
+Agrese v politice – verze 2026-11-20.10
 Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
 Obsah: index.html (stránka), data.js (hlavní evidence – 392 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 11),
+ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 12),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.10 (na podnět uživatele):
+- Další urážky +1: Filip Turek → muž z davu na Národní třídě „Abych ti nezahajloval do ksichtu“ (17. 11. 2025;
+  výhrůžka, Deník N, Refresher, Seznam Zprávy, Blesk) včetně Turkovy omluvy z prosince 2025
+- opraveno počítadlo návštěv: služba tally.yuki.sh (nově Tallyflare) zrušila adresu /hits/…, počítadlo nově
+  používá /counters/kopeckykamil/agresepolitiku (stav zachován)
+- změněné soubory: index.html, data.js, jine.js, VERZE.txt
 
 Změny verze 2026-11-20.9 (na podnět uživatele):
 - grafy (žebříčky, EU, Hlavy států, profily): klik na řádek otevře výroky, ze kterých graf vznikl
