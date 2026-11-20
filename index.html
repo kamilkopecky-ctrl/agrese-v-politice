@@ -1631,13 +1631,14 @@ function renderProf(){
   const expr=profExpr(asA);
   /* mimo hlavní přehledy: bez ohledu na zvolené období */
   const byD=(x,y)=>a2(x.d)<a2(y.d)?1:-1,a2=d=>String(d||"");
-  const skp=(SK.D||[]).filter(e=>e.a===key).sort(byD);
-  const jn=(JN.D||[]).filter(e=>e.a===key).sort(byD);
-  const eux=(EUX.D||[]).filter(e=>e.a===key).sort(byD);
-  const hsx=(HSX.D||[]).filter(e=>e.a===key||e.tg.includes(key)).sort(byD);
-  const ngo=(NG.D||[]).filter(e=>e.a===key||(e.tg||[]).includes(key)).sort(byD);
+  const inP=e=>pf.per==="all"||String(e.d)>=CUT;
+  const skp=(SK.D||[]).filter(e=>e.a===key&&inP(e)).sort(byD);
+  const jn=(JN.D||[]).filter(e=>e.a===key&&inP(e)).sort(byD);
+  const eux=(EUX.D||[]).filter(e=>e.a===key&&inP(e)).sort(byD);
+  const hsx=(HSX.D||[]).filter(e=>(e.a===key||e.tg.includes(key))&&inP(e)).sort(byD);
+  const ngo=(NG.D||[]).filter(e=>(e.a===key||(e.tg||[]).includes(key))&&inP(e)).sort(byD);
   const xAll=D.filter(e=>e.tr==="x"&&e.a===key).sort(byD);
-  const old=pf.per==="all"?[]:D.filter(e=>e.d<CUT&&e.tr!=="x"&&(e.a===key||e.tg.includes(key))).sort(byD);
+  const old=[];/* data starší 5 let se v profilu nezobrazují, pokud není zvoleno „celá evidence“ */
   const extraN=skp.length+jn.length+eux.length+hsx.length+ngo.length+(pf.per==="all"?0:xAll.length)+old.length;
   /* slovní mrak z urážek: zvýrazněné části všech výroků osoby (hlavní evidence v období + vše mimo ni) */
   const cloudSrc=[...asA,...skp,...jn,...eux,...hsx.filter(e=>e.a===key),...ngo.filter(e=>e.a===key)];
@@ -1754,7 +1755,8 @@ function renderHs(){
   document.querySelectorAll("[data-hstier]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hstier===hss.tier));
   const sb=(HSX.META&&HSX.META.sber)||[];
   $("#hsPeriod").innerHTML=`Evidováno ${list.length} ${plural(list.length,"případ","případy","případů")}, zobrazeno ${pool.length}.${sb.length?` Rešerše: ${sb.map(x=>fmtD(x.d)).join(", ")}.`:""}`;
-  const hd=heads.map(h=>({h,c:pool.filter(e=>e.tg.includes(h))})).filter(x=>x.c.length||HEADS0.includes(x.h)).sort((a,b)=>b.c.length-a.c.length);
+  const isHead=h=>HEADS0.includes(h)||/prezident|král|vůdce|předseda ČLR/i.test(ent(h).r||"");
+  const hd=heads.filter(isHead).map(h=>({h,c:pool.filter(e=>e.tg.includes(h))})).filter(x=>x.c.length||HEADS0.includes(x.h)).sort((a,b)=>b.c.length-a.c.length);
   $("#hsHeads").innerHTML=hd.map(x=>`<div class="hs-head"><div class="hh">${avatar(x.h,44)}<div><b>${esc(x.h)}</b><small>${esc(ent(x.h).r||"")} · ${x.c.length} ${plural(x.c.length,"útok","útoky","útoků")}</small></div></div>${x.c.length?barsHTML(tally(x.c,e=>[e.a]),{lim:6,sub:k=>partyOf(k)}):'<p class="note">Zatím žádný doložený případ.</p>'}</div>`).join("");
   $("#hsRankA").innerHTML=barsHTML(tally(pool,e=>[e.a]),{lim:15,sub:k=>partyOf(k)});
   $("#hsRankP").innerHTML=barsHTML(tally(pool,e=>[partyOf(e.a)||"bez strany"]),{lim:10,ptype:"party"});
@@ -1950,7 +1952,7 @@ $("#socWho").addEventListener("change",e=>{socs.who=e.target.value;renderSoc()})
   if(!U.length){box.innerHTML='<div class="empty">Zatím žádná zaznamenaná aktualizace.</div>';return}
   const TRN={a:"agrese",g:"šedá zóna",x:"omezení přístupu"};
   box.innerHTML=U.map(u=>{
-    const L=D.filter(e=>e.u===u.d).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+    const L=D.filter(e=>e.u===u.d&&e.d>=CUT).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
     const byTr={};L.forEach(e=>byTr[e.tr]=(byTr[e.tr]||0)+1);
     const old=L.filter(e=>e.d.slice(0,10)<u.since).length;
     return `<div class="upd"><div class="upd-h"><h3>${esc(u.l)}</h3><span>${L.length} ${plural(L.length,"nový případ","nové případy","nových případů")}${u.n?" · celkem "+u.n+" položek":""}</span></div>
@@ -1979,7 +1981,7 @@ $("#ftoggle").addEventListener("click",()=>{const c=$(".controls");const open=c.
 
 /* stažení dat */
 const PAGE="https://www.kopeckykamil.cz/agresepolitiku/";
-function cleanCase(e){const o={id:e.n};["d","l","dir","tr","lv","sb","a","tg","ch","q","x","ctx","o","c","w","ex","u","s"].forEach(k=>{if(e[k]!==undefined&&e[k]!=="")o[k]=e[k]});return o}
+function cleanCase(e){const o={id:e.n};["d","l","dir","tr","lv","sb","sk","kat","a","tg","ch","q","x","ctx","o","c","w","ex","u","s"].forEach(k=>{if(e[k]!==undefined&&e[k]!=="")o[k]=e[k]});return o}
 /* v prohlížeči claude.ai jde stažení přes schválení viewerem (capability downloads), jinde přes běžný odkaz */
 function getDl(){try{if(window.claude&&typeof window.claude.use==="function")return window.claude.use("downloads").catch(()=>null)}catch(e){}return Promise.resolve(null)}
 async function save(name,text,type){
@@ -1996,6 +1998,8 @@ function dlJSON(list,filtered){
       u:"datum aktualizace, při které byl případ přidán",ex:"obhajoba autora: t typ, q citace, by kdo, when kdy, x popis, vk posouzení (rej/acc/part/none), v popis posouzení, s zdroje",s:"zdroje [název, URL]",
       entities:"k druh (pol politik, nov novinář, kom komentátor, med médium, skup skupina, anon anonym, akt aktivista), p strana nebo médium, h mediální dům, r role"}},
     cases:list.map(cleanCase)};
+  if(!filtered){out.sections={note:"Samostatné sekce, které se nesčítají do hlavní evidence (stejné schéma případu; tg u skupin a dalších urážek je popis terče).",
+    neziskovky:(NG.D||[]).map(cleanCase),urazky_skupin:(SK.D||[]).map(cleanCase),dalsi_urazky:(JN.D||[]).map(cleanCase),utoky_na_eu:(EUX.D||[]).map(cleanCase),utoky_na_hlavy_statu:(HSX.D||[]).map(cleanCase)};}
   const used=new Set();list.forEach(e=>[e.a,...e.tg].forEach(k=>used.add(k)));
   out.entities=Object.fromEntries(Object.entries(E).filter(([k])=>!filtered||used.has(k)).map(([k,v])=>{const o=Object.assign({},v);if(o.img&&/^data:/.test(o.img))delete o.img;else if(o.img)o.img=PAGE+o.img;return[k,o]}));
   save(`agrese-v-politice-${filtered?"vyber-":""}${stamp()}.json`,JSON.stringify(out,null,2),"application/json");}

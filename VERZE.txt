@@ -1,11 +1,21 @@
-Agrese v politice – verze 2026-11-20.3
+Agrese v politice – verze 2026-11-20.4
 Datum: 20. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
 Obsah: index.html (stránka), data.js (hlavní evidence – 375 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 12), jine.js (Další urážky – 10),
-eu.js (Útoky na EU – 18, NOVÉ), hlavy.js (Útoky na hlavy států – zatím bez vlastních případů, NOVÉ),
+eu.js (Útoky na EU – 18, NOVÉ), hlavy.js (Útoky na hlavy států – 20),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-20.4 (na podnět uživatele):
+- Hlavy států: 20 případů 2022–2026 – Zelenskyj (Okamura, R. Fiala, Rajchl, Vondráček), Trump (Ševčík, Kolář,
+  Farský, Zdechovský, Kocáb), Putin (Černochová, Kalousek, Rakušan, Turek, Lacina, Dvořák, Lipavský, Topolánek,
+  Fischer, Pavel); karty jen pro hlavy států
+- data starší 5 let se skrývají i v Posledních aktualizacích a v profilech (pokud není zvoleno „celá evidence“)
+- export JSON („vše“) obsahuje i samostatné sekce: neziskovky, urážky skupin, další urážky, EU, hlavy států
+- fotky: Ivan Trojan, Michal Hašek, Alexandr Mitrofanov (Wikimedia Commons); registr: Jan Farský, Michael Kocáb,
+  Jan Lacina, Libor Dvořák, Pavel Fischer
+- změněné soubory: index.html, data.js, hlavy.js, VERZE.txt, nové obrázky
 
 Změny verze 2026-11-20.3 (na podnět uživatele):
 - nová záložka „EU“ (Útoky na Evropskou unii): žebříček, kdo EU napadá nejčastěji, strany, terče,
