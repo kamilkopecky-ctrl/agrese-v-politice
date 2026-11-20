@@ -121,6 +121,13 @@ details.fold>*+*{margin-top:12px}
 .date .dd{font-size:13px;color:var(--fg);font-weight:600}
 .date .dl{font-size:11.5px}
 
+/* ikonky typů */
+.ico{flex:none;vertical-align:-2px}
+.t .ico{margin-right:4px;vertical-align:-2px}
+.tyico{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--l3);margin-right:9px;vertical-align:middle}
+.type .th b{display:inline-flex;align-items:center}
+.tyicons{display:inline-flex;gap:3px;align-items:center}
+.tyi{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--fg);cursor:help}
 /* typologie */
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
 .type{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -267,6 +274,12 @@ body:not([data-tab="method"]) #method{display:none}
 body[data-tab="news"] .wrap>:not(.tabs):not(#news):not(footer){display:none}
 body[data-tab="ngo"] .wrap>:not(.tabs):not(#ngo):not(footer){display:none}
 body:not([data-tab="ngo"]) #ngo{display:none}
+body[data-tab="eu"] .wrap>:not(.tabs):not(#eu):not(footer){display:none}
+body:not([data-tab="eu"]) #eu{display:none}
+#eu{display:flex;flex-direction:column;gap:16px}
+.eu-ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.eu-ranks>div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.eu-ranks h3{margin:0 0 4px;font-size:16px}
 body[data-tab="soc"] .wrap>:not(.tabs):not(#soc):not(footer){display:none}
 body:not([data-tab="soc"]) #soc{display:none}
 #soc{display:flex;flex-direction:column;gap:16px}
@@ -575,6 +588,7 @@ body{background:radial-gradient(900px 420px at 15% -120px,var(--tint),transparen
     <button role="tab" data-tab="idx" aria-selected="false">Rejstřík</button>
     <button role="tab" data-tab="prof" aria-selected="false">Profily</button>
     <button role="tab" data-tab="ngo" aria-selected="false"><span class="tl-long">Neziskovky</span><span class="tl-short">NGO</span></button>
+    <button role="tab" data-tab="eu" aria-selected="false"><span class="tl-long">Útoky na EU</span><span class="tl-short">EU</span></button>
     <!-- záložka Sociální sítě je dočasně vypnutá (sběr pokračuje); zapnutí: vrátit tlačítko data-tab="soc" a načítání x.js -->
     <button role="tab" data-tab="news" aria-selected="false"><span class="tl-long">Poslední a</span><span class="tl-short">A</span>ktualizace</button>
     <button role="tab" data-tab="method" aria-selected="false"><span class="tl-long">Metodologie</span><span class="tl-short">Metodika</span></button>
@@ -665,6 +679,18 @@ body{background:radial-gradient(900px 420px at 15% -120px,var(--tint),transparen
       <select id="profPer" aria-label="Období"><option value="5y">posledních 5 let</option><option value="all">celá evidence (i starší)</option></select>
       <button class="chip" type="button" id="profCopy" hidden>Kopírovat odkaz na profil</button></div>
     <div id="profBody"></div>
+  </section>
+
+  <section id="eu" aria-labelledby="h-eu">
+    <div><div class="eyebrow">Samostatná sekce · nezapočítává se do hlavní evidence</div><h2 id="h-eu">Útoky na Evropskou unii</h2></div>
+    <p class="ngo-sep">Agresivní, urážlivé nebo dehonestující výroky na adresu <b>Evropské unie a jejích institucí</b> – „Bruselu“, Evropské komise, Evropského parlamentu, eurokomisařů a předsedkyně Komise. Platí stejná pravidla jako v hlavní evidenci (vulgarita, ad hominem, přirovnání k diktaturám, výzvy k násilí či štvaní). <b>Věcná, i ostrá kritika politik EU</b> (Green Deal, migrační pakt, požadavek referenda) <b>se nezařazuje.</b> Případy se nesčítají do čísel a žebříčků hlavní evidence; u jednotlivých osob jsou vidět i v profilu.</p>
+    <div class="note" id="euPeriod"></div>
+    <div class="ngo-ctl">
+      <div class="seg2" role="group" aria-label="Typ"><button type="button" data-eutier="a">Jen agrese</button><button type="button" data-eutier="ag">Agrese + šedá zóna</button></div>
+      <label><input type="checkbox" id="euOld"> i starší než 5 let</label>
+    </div>
+    <div class="eu-ranks"><div><h3>Kdo EU napadá nejčastěji</h3><p class="note">Počet případů podle útočníka, barva podle intenzity. Kliknutím otevřete profil.</p><div id="euRankA"></div></div><div><h3>Strany útočníků</h3><div id="euRankP"></div><h3 style="margin-top:12px">Terče</h3><div id="euRankT"></div></div></div>
+    <div class="timeline" id="euList"></div>
   </section>
 
   <section id="ngo" aria-labelledby="h-ngo">
@@ -873,18 +899,18 @@ body{background:radial-gradient(900px 420px at 15% -120px,var(--tint),transparen
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="pName"></aside>
 
-<script>/* na vlastním webu se data.js načte jednou denně čerstvý, aby po nahrání nové verze prohlížeč neukazoval stará data z mezipaměti */var dq=/kopeckykamil\.cz$/.test(location.hostname)?"?d="+new Date().toISOString().slice(0,10):"";document.write('<script src="data.js'+dq+'"><\/script><script src="ngo.js'+dq+'"><\/script><script src="skup.js'+dq+'"><\/script><script src="jine.js'+dq+'"><\/script>');</script>
+<script>/* na vlastním webu se data.js načte jednou denně čerstvý, aby po nahrání nové verze prohlížeč neukazoval stará data z mezipaměti */var dq=/kopeckykamil\.cz$/.test(location.hostname)?"?d="+new Date().toISOString().slice(0,10):"";document.write('<script src="data.js'+dq+'"><\/script><script src="ngo.js'+dq+'"><\/script><script src="skup.js'+dq+'"><\/script><script src="jine.js'+dq+'"><\/script><script src="eu.js'+dq+'"><\/script>');</script>
 <script>
 (function(){
 const E=window.E, D=window.D;
-const NG=window.NGO||{ORG:[],E:{},D:[]};const SK=window.SKUP||{META:{},E:{},D:[]};Object.keys(SK.E||{}).forEach(k=>{if(!E[k])E[k]=SK.E[k]});const JN=window.JINE||{META:{},E:{},D:[]};Object.keys(JN.E||{}).forEach(k=>{if(!E[k])E[k]=JN.E[k]});Object.keys(NG.E).forEach(k=>{if(!E[k])E[k]=NG.E[k]});
+const NG=window.NGO||{ORG:[],E:{},D:[]};const SK=window.SKUP||{META:{},E:{},D:[]};Object.keys(SK.E||{}).forEach(k=>{if(!E[k])E[k]=SK.E[k]});const JN=window.JINE||{META:{},E:{},D:[]};Object.keys(JN.E||{}).forEach(k=>{if(!E[k])E[k]=JN.E[k]});Object.keys(NG.E).forEach(k=>{if(!E[k])E[k]=NG.E[k]});const EUX=window.EUA||{META:{},E:{},D:[]};Object.keys(EUX.E||{}).forEach(k=>{if(!E[k])E[k]=EUX.E[k]});(EUX.D||[]).forEach(e=>{e.dir="eu"});
 const SOC=window.SOC||{META:{profily:[]},E:{},D:[]};Object.keys(SOC.E).forEach(k=>{if(!E[k])E[k]=SOC.E[k]});
 const CUT=(()=>{const t=new Date();t.setFullYear(t.getFullYear()-5);return t.toISOString().slice(0,10)})();
 const YEARS=[...new Set(window.D.map(e=>e.d.slice(0,4)))].sort().reverse();
 function inPer(e){if(st.per==="all")return true;if(st.per==="5y")return e.d>=CUT;return e.d.slice(0,4)===st.per}
 function perLabel(){return st.per==="all"?"celé evidované období":st.per==="5y"?"posledních 5 let":"rok "+st.per}
 const DIRS={pm:"Politik → novinář",po:"Politik → politik",pp:"Politik → prezident",np:"Novinář → politik",an:"Jednotlivec / anonym"};
-const NDIRS={pn:"Politik → NGO",ng:"NGO → politik",nm:"NGO → média",nn:"NGO → NGO"};
+const NDIRS={pn:"Politik → NGO",ng:"NGO → politik",nm:"NGO → média",nn:"NGO → NGO",eu:"Útok na EU"};
 const LV={1:"vulgarita",2:"ad hominem",3:"útok / výhrůžka"};
 const PC={"ANO":"#3b2f8f","SPD":"#a12424","Motoristé":"#2f7a3d","PRO":"#7a5228","ODS":"#2156a8","STAN":"#c9962a","Piráti":"#111","TOP 09":"#6b2d5c","KDU-ČSL":"#e0b11e","SEN 21":"#5a8fb5","Přísaha":"#24467a","ČSSD":"#e2632a","Svobodní":"#3d9b8a","Trikolora":"#3a62b3","Národní obroda":"#555"};
 const TY=[
@@ -899,6 +925,24 @@ const TY=[
  {k:"sex",n:"Sexualizované a genderové",d:"Útoky postavené na pohlaví nebo sexualitě, typicky vůči ženám.",re:/p\*ča|ště\*tk|stíhačk|sexuáln|dušičk|bonzač|puberťač/i},
  {k:"vio",n:"Násilí a výhrůžky",d:"Výzvy k násilí, výhrůžky smrtí, vydírání, fyzické napadení.",fn:e=>e.lv===3}
 ];
+/* ikonky typů agrese a intenzity (inline SVG, barva podle textu) */
+const ICO={
+ vul:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/>',
+ zvi:'<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+ lez:'<path d="M4 4h16v7a8 8 0 0 1-16 0z"/><path d="M8 9h2M14 9h2M9 15c1.5-1 4.5-1 6 0"/>',
+ kri:'<circle cx="7" cy="15" r="4"/><circle cx="17" cy="15" r="4"/><path d="M11 15h2M7 11V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"/>',
+ naz:'<path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/>',
+ int:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>',
+ zes:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3M8 9h.01M16 9h.01"/>',
+ akt:'<path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>',
+ sex:'<circle cx="12" cy="9" r="5"/><path d="M12 14v8M9 19h6"/>',
+ vio:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ l1:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/>',
+ l2:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ l3:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ g:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'
+};
+const ico=(k,sz)=>ICO[k]?`<svg class="ico" width="${sz||16}" height="${sz||16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`:"";
 D.forEach(e=>{const s=(e.q||"")+" "+(e.x||"");e.ty=TY.filter(t=>t.fn?t.fn(e):t.re.test(s)).map(t=>t.k);});
 /* slovník nadávek pro mrak: [zobrazené slovo, skupina, regex na doslovný výrok] */
 const LEX=[
@@ -1211,7 +1255,7 @@ function renderTypes(){
     const items=list.filter(e=>e.ty.includes(t.k));
     const ex=items.filter(e=>!/^\(/.test(e.q||"")).slice(-3).reverse();
     return `<button class="type" data-ty="${t.k}" aria-pressed="${st.ty===t.k}">
-      <span class="th"><b>${t.n}</b><span>${items.length}</span></span>
+      <span class="th"><b><span class="tyico">${ico(t.k,20)}</span>${t.n}</b><span>${items.length}</span></span>
       <span class="tbar"><i style="width:${items.length/tot*100}%"></i></span>
       <span class="tdesc">${t.d}</span>
       <span class="ex">${ex.map(e=>`<span>„${hl(e.q)}“ <small class="party">– ${esc(e.a)}</small></span>`).join("")}</span></button>`}).join("");
@@ -1248,8 +1292,9 @@ function dateTxt(e){const p=dateParts(e);return p.dt?(p.rest?`${p.dt} (${p.rest}
 function card(e){
   const isPara=/^\(/.test(e.q||"");
   const tags=[`<span class="t">${DIRS[e.dir]||NDIRS[e.dir]||""}</span>`];
-  if(e.tr==="a")tags.push(`<span class="t lv${e.lv}">${e.lv} · ${LV[e.lv]}${e.sb?" · "+esc(e.sb):""}</span>`);
-  if(e.tr==="g")tags.push(`<span class="t gz">šedá zóna</span>`);
+  if(e.tr==="a")tags.push(`<span class="t lv${e.lv}">${ico("l"+e.lv,12)}${e.lv} · ${LV[e.lv]}${e.sb?" · "+esc(e.sb):""}</span>`);
+  if(e.tr==="g")tags.push(`<span class="t gz">${ico("g",12)}šedá zóna</span>`);
+  if(e.ty&&e.ty.length)tags.push(`<span class="tyicons">${e.ty.map(k=>{const t=TY.find(x=>x.k===k);return `<span class="tyi" title="${esc(t.n)}" aria-label="${esc(t.n)}">${ico(k,15)}</span>`}).join("")}</span>`);
   if(e.tr==="x")tags.push(`<span class="t gz">omezení přístupu</span>`);
   tags.push(`<span class="t">${esc(e.ch)}</span>`);
   if(e.c)tags.push(`<span class="t">soud / policie</span>`);
@@ -1457,7 +1502,7 @@ const slugN=n=>nrm(n).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 function profFromSlug(sl){sl=decodeURIComponent(sl||"");return Object.keys(E).find(k=>slugN(k)===sl)||""}
 const PERS_K=["pol","nov","kom","akt"];
 function profPool(){return D.filter(e=>pf.per==="all"||e.d>=CUT)}
-function profPeople(){const c={};[...(JN.D||[]),...(NG.D||[])].forEach(e=>{if(PERS_K.includes(ent(e.a).k))c[e.a]=(c[e.a]||0)+1});(SK.D||[]).forEach(e=>{if(PERS_K.includes(ent(e.a).k))c[e.a]=(c[e.a]||0)+1});D.forEach(e=>{[e.a,...e.tg].forEach(k=>{if(PERS_K.includes(ent(k).k)){c[k]=(c[k]||0)+1}})});return Object.keys(c).sort((a,b)=>a.localeCompare(b,"cs"))}
+function profPeople(){const c={};[...(JN.D||[]),...(NG.D||[]),...(EUX.D||[])].forEach(e=>{if(PERS_K.includes(ent(e.a).k))c[e.a]=(c[e.a]||0)+1});(SK.D||[]).forEach(e=>{if(PERS_K.includes(ent(e.a).k))c[e.a]=(c[e.a]||0)+1});D.forEach(e=>{[e.a,...e.tg].forEach(k=>{if(PERS_K.includes(ent(k).k)){c[k]=(c[k]||0)+1}})});return Object.keys(c).sort((a,b)=>a.localeCompare(b,"cs"))}
 function openProfPage(key){pf.key=key||"";setTab("prof",true)}
 function profMonths(asA,asT){
   const ok=e=>/^\d{4}-\d{2}/.test(e.d);const all=[...asA,...asT].filter(ok);if(!all.length)return "";
@@ -1536,12 +1581,13 @@ function renderProf(){
   const byD=(x,y)=>a2(x.d)<a2(y.d)?1:-1,a2=d=>String(d||"");
   const skp=(SK.D||[]).filter(e=>e.a===key).sort(byD);
   const jn=(JN.D||[]).filter(e=>e.a===key).sort(byD);
+  const eux=(EUX.D||[]).filter(e=>e.a===key).sort(byD);
   const ngo=(NG.D||[]).filter(e=>e.a===key||(e.tg||[]).includes(key)).sort(byD);
   const xAll=D.filter(e=>e.tr==="x"&&e.a===key).sort(byD);
   const old=pf.per==="all"?[]:D.filter(e=>e.d<CUT&&e.tr!=="x"&&(e.a===key||e.tg.includes(key))).sort(byD);
-  const extraN=skp.length+jn.length+ngo.length+(pf.per==="all"?0:xAll.length)+old.length;
+  const extraN=skp.length+jn.length+eux.length+ngo.length+(pf.per==="all"?0:xAll.length)+old.length;
   /* slovní mrak z urážek: zvýrazněné části všech výroků osoby (hlavní evidence v období + vše mimo ni) */
-  const cloudSrc=[...asA,...skp,...jn,...ngo.filter(e=>e.a===key)];
+  const cloudSrc=[...asA,...skp,...jn,...eux,...ngo.filter(e=>e.a===key)];
 
   const tot=asA.length||1;
   const trk=`<div class="ptrack" aria-hidden="true">${[["l3",lv(3)],["l2",lv(2)],["l1",lv(1)],["g",gz.length]].map(([c,v])=>v?`<i style="width:${v/tot*100}%;background:${LVC[c]}"></i>`:"").join("")}</div>`;
@@ -1576,6 +1622,7 @@ function renderProf(){
    ${all.length?`<div class="sec"><h3>Všechny ${G("jeho","její","jejich")} výroky (${all.length})</h3><div class="mini">${all.map(det).join("")}</div></div>`:""}
    ${asT.length?`<details class="sec"><summary><b>Výroky proti ${G("němu","ní","nim")} (${asT.length})</b></summary><div class="mini">${asT.map(det).join("")}</div></details>`:""}
    ${extraN?`<div class="prof-card prof-extra"><h4>Mimo hlavní přehledy</h4><p class="note">Vše ostatní, co o ${G("tomto politikovi","této političce","nich")} evidujeme, ale co se do čísel a žebříčků výše nezapočítává nebo se jinde na webu zatím nezobrazuje. Tato část zahrnuje všechna období.</p>
+     ${eux.length?`<h5>Útoky na Evropskou unii (${eux.length})</h5><p class="note">Urážlivé a dehonestující výroky na adresu EU, „Bruselu“ a evropských institucí (samostatná záložka EU).</p><div class="mini">${eux.map(e=>xDet(e)).join("")}</div>`:""}
      ${jn.length?`<h5>Další urážky (${jn.length})</h5><p class="note">Urážky občanů, demonstrantů, umělců, soudců, institucí, zahraničních politiků a dalších, kteří nejsou novináři ani politici.</p><div class="mini">${jn.map(e=>xDet(e,"kat")).join("")}</div>`:""}
      ${skp.length?`<h5>Urážky skupin obyvatel (${skp.length})</h5><p class="note">Výroky mířící na celé skupiny: ženy, Romy, Židy, LGBTQ+ lidi, národnosti apod.</p><div class="mini">${skp.map(e=>xDet(e,"sk")).join("")}</div>`:""}
      ${ngo.length?`<h5>Spory s neziskovkami (${ngo.length})</h5><p class="note">Útoky na neziskové organizace i od nich, včetně organizací, které sekce Neziskovky zatím nezobrazuje.</p><div class="mini">${ngo.map(e=>xDet(e,"")).join("")}</div>`:""}
@@ -1621,6 +1668,24 @@ function drawPMap(key,mode,pool,svgEl){
   if(all.length>rows.length)s+=`<text class="mcnt" x="${W-6}" y="${H-6}" text-anchor="end">a dalších ${all.length-rows.length} (viz seznam níže)</text>`;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;svg.querySelectorAll("image.mimg").forEach(im=>im.addEventListener("error",()=>{const a=altPsp(im.getAttribute("href"));if(a&&!im.dataset.alt){im.dataset.alt="1";im.setAttribute("href",a)}else im.remove()}));
 }
+/* útoky na EU */
+const eus={tier:"ag",old:false};
+function renderEu(){
+  const pool=(EUX.D||[]).filter(e=>eus.tier.includes(e.tr)&&(eus.old||e.d>=CUT)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+  document.querySelectorAll("[data-eutier]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.eutier===eus.tier));
+  const sb=(EUX.META&&EUX.META.sber)||[];
+  $("#euPeriod").innerHTML=`Evidováno ${EUX.D.length} ${plural(EUX.D.length,"případ","případy","případů")}, zobrazeno ${pool.length}.${sb.length?` Rešerše: ${sb.map(x=>fmtD(x.d)).join(", ")}.`:""}`;
+  const ra=tally(pool,e=>[e.a]);
+  $("#euRankA").innerHTML=barsHTML(ra,{lim:15,sub:k=>partyOf(k)})+(ra.filter(r=>r.n>1).length?`<p class="note">Opakovaně (2 a více případů): ${ra.filter(r=>r.n>1).map(r=>`<b>${esc(r.k)}</b> (${r.n})`).join(", ")}.</p>`:"");
+  $("#euRankP").innerHTML=barsHTML(tally(pool,e=>[partyOf(e.a)||"bez strany"]),{lim:10,ptype:"party"});
+  $("#euRankT").innerHTML=barsHTML(tally(pool,e=>e.tg),{lim:8,ptype:"party"});
+  if(!pool.length){$("#euList").innerHTML='<div class="empty">Zatím žádný případ pro zvolené filtry.</div>';return}
+  let h="",yr="";pool.forEach(e=>{const y=e.d.slice(0,4);if(y!==yr){yr=y;h+=`<h3 class="year">${y}</h3>`}h+=card(e).replace(` id="c${e.n}"`,` id="eu${e.n}"`)});
+  $("#euList").innerHTML=h;
+}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-eutier]");if(b){eus.tier=b.dataset.eutier;renderEu()}});
+$("#euOld")&&$("#euOld").addEventListener("change",e=>{eus.old=e.target.checked;renderEu()});
+
 /* neziskovky */
 const ngs={tier:"ag",who:"",grp:true,old:false};
 const ORGK=new Set(NG.ORG.map(o=>o.k));
@@ -1776,13 +1841,13 @@ document.addEventListener("click",ev=>{if(ev.target.closest("[data-clearword]"))
 $("#reset").addEventListener("click",()=>{cloudSel="";Object.assign(st,{tier:"a",per:"5y",dir:"all",lv:[],sub:"",party:"",ch:"",q:"",court:false,ex:false,ty:"",who:""});render()});
 
 /* záložky: Přehled / Metodologie (adresa #metodologie) */
-function setTab(t,push){const prevTab=document.body.dataset.tab||"main";if(t!=="main"&&$("#backMap"))$("#backMap").hidden=true;document.body.dataset.tab=t;if(t!=="map")mapStop();if(t==="map"){$("#mapTier").value=mp.tier;$("#mapPer").value=mp.per;setTimeout(renderMap,0)}if(t==="ngo")setTimeout(renderNgo,0);if(t==="soc")setTimeout(renderSoc,0);if(t==="prof")setTimeout(renderProf,0);
+function setTab(t,push){const prevTab=document.body.dataset.tab||"main";if(t!=="main"&&$("#backMap"))$("#backMap").hidden=true;document.body.dataset.tab=t;if(t!=="map")mapStop();if(t==="map"){$("#mapTier").value=mp.tier;$("#mapPer").value=mp.per;setTimeout(renderMap,0)}if(t==="ngo")setTimeout(renderNgo,0);if(t==="eu")setTimeout(renderEu,0);if(t==="soc")setTimeout(renderSoc,0);if(t==="prof")setTimeout(renderProf,0);
   document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
-  if(push){try{history.replaceState(null,"",t==="method"?"#metodologie":t==="news"?"#aktualizace":t==="map"?"#mapa":t==="idx"?"#rejstrik":t==="ngo"?"#neziskovky":t==="soc"?"#site":t==="prof"?(pf.key?"#profil/"+slugN(pf.key):"#profil"):location.pathname+location.search)}catch(e){}}
+  if(push){try{history.replaceState(null,"",t==="method"?"#metodologie":t==="news"?"#aktualizace":t==="map"?"#mapa":t==="idx"?"#rejstrik":t==="ngo"?"#neziskovky":t==="eu"?"#eu":t==="soc"?"#site":t==="prof"?(pf.key?"#profil/"+slugN(pf.key):"#profil"):location.pathname+location.search)}catch(e){}}
   if(prevTab!==t)window.scrollTo(0,0);}
 /* pozor: body má také atribut data-tab, proto hledáme jen tlačítka */
 document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-tab]");if(b){ev.preventDefault();setTab(b.dataset.tab,true)}});
-window.addEventListener("hashchange",()=>{if(/^#profil/.test(location.hash)){pf.key=profFromSlug(location.hash.slice(8));setTab("prof",false);renderProf();return}setTab(location.hash==="#metodologie"?"method":location.hash==="#aktualizace"?"news":location.hash==="#mapa"?"map":location.hash==="#rejstrik"?"idx":location.hash==="#neziskovky"?"ngo":"main",false)});
+window.addEventListener("hashchange",()=>{if(/^#profil/.test(location.hash)){pf.key=profFromSlug(location.hash.slice(8));setTab("prof",false);renderProf();return}setTab(location.hash==="#metodologie"?"method":location.hash==="#aktualizace"?"news":location.hash==="#mapa"?"map":location.hash==="#rejstrik"?"idx":location.hash==="#neziskovky"?"ngo":location.hash==="#eu"?"eu":"main",false)});
 (function(){const agg=D.filter(e=>e.tr==="a"&&e.d>=CUT);
   const box=(n,t)=>`<div class="pbox"><b>${n}</b><span>${t}</span></div>`;
   $("#mSum").innerHTML=box(D.length,"evidovaných položek celkem")+box(agg.length,"případů agrese za 5 let")+box(agg.filter(e=>e.lv===3).length,"výhrůžek, štvaní a napadení")+box(ALLURL.size,"ověřených článků a příspěvků")+box(SRC.length,"médií a dalších zdrojů");})();
@@ -1795,6 +1860,7 @@ $("#ngoWho").addEventListener("change",e=>{ngs.who=e.target.value;renderNgo()});
 $("#ngoGrp").addEventListener("change",e=>{ngs.grp=e.target.checked;const p=(NG.E[ngs.who]||{});if(!ngs.grp&&ORGK.has(ngs.who)){}renderNgo()});
 $("#ngoOld").addEventListener("change",e=>{ngs.old=e.target.checked;renderNgo()});
 if(location.hash==="#neziskovky")setTab("ngo",false);
+if(location.hash==="#eu")setTab("eu",false);
 if(/^#profil/.test(location.hash)){pf.key=profFromSlug(location.hash.slice(8));setTab("prof",false);}
 
 $("#socWho").addEventListener("change",e=>{socs.who=e.target.value;renderSoc()});
