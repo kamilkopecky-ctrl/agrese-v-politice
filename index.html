@@ -503,6 +503,8 @@ body:not([data-tab="idx"]) #idx{display:none}
 .gleg{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--fg)}
 .gleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .gleg small{color:var(--muted)}
+.bav{display:inline-flex;border-radius:50%;cursor:zoom-in}
+.bav:hover{outline:2px solid var(--acc);outline-offset:1px}
 .pmapbox{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .pmapbox .row{justify-content:space-between}
 .pmapbox svg{display:block;width:100%;height:auto}
@@ -1083,17 +1085,32 @@ function markSearch(root,q){const ws=nrm(q).split(/\s+/).filter(w=>w.length>1);i
 function lvKey(e){return e.tr==="a"?"l"+e.lv:"g"}
 function tally(list,keys){
   const m={};
-  list.forEach(e=>{[...new Set(keys(e))].forEach(k=>{if(!k)return;m[k]=m[k]||{l1:0,l2:0,l3:0,g:0,n:0};m[k][lvKey(e)]++;m[k].n++;})});
+  list.forEach(e=>{[...new Set(keys(e))].forEach(k=>{if(!k)return;m[k]=m[k]||{l1:0,l2:0,l3:0,g:0,n:0,cases:[]};m[k][lvKey(e)]++;m[k].n++;m[k].cases.push(e);})});
   return Object.entries(m).map(([k,v])=>Object.assign({k},v)).sort((a,b)=>b.n-a.n||b.l3-a.l3||a.k.localeCompare(b.k,"cs"));
 }
+const BARREG=[];
+function openCases(r){
+  const L=r.cases.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);const isEnt=PERS_K.includes(ent(r.k).k);
+  $("#drawer").innerHTML=`<div class="dhead"><div>${isEnt?avatar(r.k,56):""}<div class="eyebrow">Výroky z grafu${r.ctx?" · "+esc(r.ctx):""}</div><h2 id="pName">${esc(r.k)}</h2><p class="note">${L.length} ${plural(L.length,"výrok","výroky","výroků")} podle aktuálního zobrazení grafu</p>${isEnt?`<p><button class="chip" type="button" data-prof="${esc(r.k)}" data-ptype="ent">Otevřít profil →</button></p>`:""}</div><div class="dbtns"><button class="close" id="pClose">Zavřít</button></div></div>
+    <div class="timeline">${L.map(e=>{let h=card(e).replace(` id="c${e.n}"`,"");if(D.includes(e))h=h.replace('<div class="src">',`<button class="jumpbtn" data-jump="${e.n}">Zobrazit v časové ose (#${e.n})</button><div class="src">`);return h}).join("")}</div>`;
+  let on=false;try{on=localStorage.getItem("drawerMax")==="1"}catch(e){}$("#drawer").classList.toggle("max",on);
+  $("#scrim").hidden=false;$("#drawer").hidden=false;$("#drawer").scrollTop=0;lastFocus=document.activeElement;$("#pClose").focus();$("#pClose").onclick=closeProfile;
+}
+document.addEventListener("click",ev=>{if(ev.target.closest("[data-prof]"))return;const b=ev.target.closest("[data-bc]");if(!b)return;ev.preventDefault();const r=BARREG[+b.dataset.bc];if(r)openCases(r)});
 function barsHTML(rows,opts){
   opts=opts||{};const lim=opts.all?rows.length:Math.min(rows.length,opts.lim||8);
   if(!rows.length)return '<p class="note">Nic pro zvolené filtry.</p>';
   const max=rows[0].n;
   return rows.slice(0,lim).map((r,i)=>{
-    const sub=opts.sub?opts.sub(r.k):"";
-    return `<button class="bar" data-prof="${esc(r.k)}" data-ptype="${opts.ptype||"ent"}" title="${esc(r.k)}: ${r.n}">
-      ${opts.nopos?"":`<span class="pos">${i+1}.</span>`}<span class="bn">${(opts.ptype||"ent")==="ent"?avatar(r.k,20):""}${esc(r.k)}${sub?`<small>${esc(sub)}</small>`:""}</span>
+    const sub=opts.sub?opts.sub(r.k):"";const pt=opts.ptype||"ent";
+    /* klik na řádek grafu = výroky, ze kterých graf vznikl; klik na fotku = profil osoby */
+    if(r.cases&&r.cases.length){if(BARREG.length>400)BARREG.length=0;r.ctx=opts.ctx||"";const id=BARREG.push(r)-1;
+      return `<button class="bar" data-bc="${id}" title="${esc(r.k)}: ${r.n} – kliknutím zobrazíte výroky">
+      ${opts.nopos?"":`<span class="pos">${i+1}.</span>`}<span class="bn">${pt==="ent"?`<span class="bav" data-prof="${esc(r.k)}" data-ptype="ent" title="Otevřít profil: ${esc(r.k)}">${avatar(r.k,20)}</span>`:""}${esc(r.k)}${sub?`<small>${esc(sub)}</small>`:""}</span>
+      <span class="track">${["l1","l2","l3","g"].map(c=>r[c]?`<span class="seg ${c}" style="width:${r[c]/max*100}%"></span>`:"").join("")}</span>
+      <span class="bv">${r.n}</span></button>`}
+    return `<button class="bar" data-prof="${esc(r.k)}" data-ptype="${pt}" title="${esc(r.k)}: ${r.n}">
+      ${opts.nopos?"":`<span class="pos">${i+1}.</span>`}<span class="bn">${pt==="ent"?avatar(r.k,20):""}${esc(r.k)}${sub?`<small>${esc(sub)}</small>`:""}</span>
       <span class="track">${["l1","l2","l3","g"].map(c=>r[c]?`<span class="seg ${c}" style="width:${r[c]/max*100}%"></span>`:"").join("")}</span>
       <span class="bv">${r.n}</span></button>`}).join("");
 }
@@ -1121,14 +1138,15 @@ function mapRows(pool,who,mode){
 }
 /* podíl mužů a žen mezi terči (mode out) nebo útočníky (mode in) – počítá útoky i počet osob */
 function genderHTML(rows,mode){
-  const c={m:{n:0,p:0},f:{n:0,p:0},o:{n:0,p:0}};
-  rows.forEach(r=>{const e=ent(r.k);const g=PERS_K.includes(e.k)?gender(r.k):"o";const k=g==="m"||g==="f"?g:"o";c[k].n+=r.n;c[k].p++});
-  const tot=c.m.n+c.f.n+c.o.n;if(!tot)return "";
+  /* počítají se jen osoby (muži a ženy); média, skupiny a instituce se do poměru nezapočítávají */
+  const c={m:{n:0,p:0},f:{n:0,p:0}};
+  rows.forEach(r=>{const e=ent(r.k);if(!PERS_K.includes(e.k))return;const g=gender(r.k);if(g==="m"||g==="f"){c[g].n+=r.n;c[g].p++}});
+  const tot=c.m.n+c.f.n;if(!tot)return "";
   const pct=x=>Math.round(x/tot*100);
   const lab=mode==="out"?"Na koho útočí":"Kdo útočí";
   const seg=(k,cls,name)=>c[k].n?`<span class="${cls}" style="width:${c[k].n/tot*100}%" title="${name}: ${c[k].n} ${plural(c[k].n,"útok","útoky","útoků")}"></span>`:"";
-  const item=(k,cls,name)=>c[k].n?`<span><i class="${cls}"></i><b>${name}</b> ${pct(c[k].n)} % <small>(${c[k].n} ${plural(c[k].n,"útok","útoky","útoků")}, ${c[k].p} ${plural(c[k].p,"osoba","osoby","osob")})</small></span>`:"";
-  return `<div class="gsplit"><div class="gh">${lab}: muži a ženy</div><div class="gbar">${seg("m","gm","Muži")}${seg("f","gf","Ženy")}${seg("o","go","Média, skupiny, instituce")}</div><div class="gleg">${item("m","gm","Muži")}${item("f","gf","Ženy")}${c.o.n?`<span><i class="go"></i>média, skupiny a instituce ${pct(c.o.n)} % <small>(${c.o.n})</small></span>`:""}</div></div>`;
+  const item=(k,cls,name)=>`<span><i class="${cls}"></i><b>${name}</b> ${pct(c[k].n)} % <small>(${c[k].n} ${plural(c[k].n,"útok","útoky","útoků")}, ${c[k].p} ${plural(c[k].p,"osoba","osoby","osob")})</small></span>`;
+  return `<div class="gsplit"><div class="gh">${lab}: muži a ženy</div><div class="gbar">${seg("m","gm","Muži")}${seg("f","gf","Ženy")}</div><div class="gleg">${item("m","gm","Muži")}${item("f","gf","Ženy")}</div><div class="note" style="font-size:11.5px">Počítají se jen útoky na konkrétní osoby; média, skupiny a instituce nejsou zahrnuty.</div></div>`;
 }
 function short(n,max){return n.length>max?n.slice(0,max-1)+"…":n}
 function renderMap(){
@@ -1278,7 +1296,7 @@ function renderRanks(list){
   $("#ranks").innerHTML=RANKS.map(r=>{
     const rows=tally(list,r.keys);
     return `<div class="rank"><div><h3>${r.h}</h3><div class="tag">${r.tag}</div></div>
-      <div class="bars">${barsHTML(rows,{all:expanded[r.id],sub:r.sub,ptype:r.ptype})}</div>
+      <div class="bars">${barsHTML(rows,{all:expanded[r.id],sub:r.sub,ptype:r.ptype,ctx:r.h})}</div>
       ${rows.length>8?`<button class="more" data-exp="${r.id}">${expanded[r.id]?"Zobrazit méně":"Zobrazit všech "+rows.length}</button>`:""}</div>`;
   }).join("");
 }
@@ -1734,11 +1752,11 @@ function renderEu(){
   const pool=euAll.filter(e=>eus.tier.includes(e.tr)&&(eus.old||e.d>=CUT)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
   document.querySelectorAll("[data-eutier]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.eutier===eus.tier));
   const sb=(EUX.META&&EUX.META.sber)||[];
-  $("#euPeriod").innerHTML=`Evidováno ${euAll.length} ${plural(euAll.length,"případ","případy","případů")}, zobrazeno ${pool.length}.${sb.length?` Rešerše: ${sb.map(x=>fmtD(x.d)).join(", ")}.`:""}`;
+  $("#euPeriod").innerHTML=`Evidováno ${euAll.length} ${plural(euAll.length,"případ","případy","případů")}, zobrazeno ${pool.length}.${sb.length?` Rešerše: ${[...new Set(sb.map(x=>x.d))].map(fmtD).join(", ")}.`:""}`;
   const ra=tally(pool,e=>[e.a]);
-  $("#euRankA").innerHTML=barsHTML(ra,{lim:15,sub:k=>partyOf(k)})+(ra.filter(r=>r.n>1).length?`<p class="note">Opakovaně (2 a více případů): ${ra.filter(r=>r.n>1).map(r=>`<b>${esc(r.k)}</b> (${r.n})`).join(", ")}.</p>`:"");
-  $("#euRankP").innerHTML=barsHTML(tally(pool,e=>[partyOf(e.a)||"bez strany"]),{lim:10,ptype:"party"});
-  $("#euRankT").innerHTML=barsHTML(tally(pool,e=>e.tg),{lim:8,ptype:"party"});
+  $("#euRankA").innerHTML=barsHTML(ra,{lim:15,sub:k=>partyOf(k),ctx:"útoky na EU"})+(ra.filter(r=>r.n>1).length?`<p class="note">Opakovaně (2 a více případů): ${ra.filter(r=>r.n>1).map(r=>`<b>${esc(r.k)}</b> (${r.n})`).join(", ")}.</p>`:"");
+  $("#euRankP").innerHTML=barsHTML(tally(pool,e=>[partyOf(e.a)||"bez strany"]),{lim:10,ptype:"party",ctx:"útoky na EU"});
+  $("#euRankT").innerHTML=barsHTML(tally(pool,e=>e.tg),{lim:8,ptype:"party",ctx:"útoky na EU – terč"});
   if(!pool.length){$("#euList").innerHTML='<div class="empty">Zatím žádný případ pro zvolené filtry.</div>';return}
   let h="",yr="";pool.forEach(e=>{const y=e.d.slice(0,4);if(y!==yr){yr=y;h+=`<h3 class="year">${y}</h3>`}h+=card(e).replace(` id="c${e.n}"`,` id="eu${e.n}"`)});
   $("#euList").innerHTML=h;
@@ -1756,12 +1774,12 @@ function renderHs(){
   const pool=list.filter(e=>hss.tier.includes(e.tr)&&(hss.old||e.d>=CUT)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
   document.querySelectorAll("[data-hstier]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.hstier===hss.tier));
   const sb=(HSX.META&&HSX.META.sber)||[];
-  $("#hsPeriod").innerHTML=`Evidováno ${list.length} ${plural(list.length,"případ","případy","případů")}, zobrazeno ${pool.length}.${sb.length?` Rešerše: ${sb.map(x=>fmtD(x.d)).join(", ")}.`:""}`;
+  $("#hsPeriod").innerHTML=`Evidováno ${list.length} ${plural(list.length,"případ","případy","případů")}, zobrazeno ${pool.length}.${sb.length?` Rešerše: ${[...new Set(sb.map(x=>x.d))].map(fmtD).join(", ")}.`:""}`;
   const isHead=h=>HEADS0.includes(h)||/prezident|král|vůdce|předseda ČLR/i.test(ent(h).r||"");
   const hd=heads.filter(isHead).map(h=>({h,c:pool.filter(e=>e.tg.includes(h))})).filter(x=>x.c.length||HEADS0.includes(x.h)).sort((a,b)=>b.c.length-a.c.length);
-  $("#hsHeads").innerHTML=hd.map(x=>`<div class="hs-head"><div class="hh">${avatar(x.h,44)}<div><span class="hs-lbl">Terč útoků</span><b>${esc(x.h)}</b><small>${esc(ent(x.h).r||"")} · ${x.c.length} ${plural(x.c.length,"útok","útoky","útoků")}</small></div></div>${x.c.length?`<span class="hs-sub">Kdo na ${gender(x.h)==="f"?"ni":"něj"} útočí:</span>`+barsHTML(tally(x.c,e=>[e.a]),{lim:6,sub:k=>partyOf(k)}):'<p class="note">Zatím žádný doložený případ.</p>'}</div>`).join("");
-  $("#hsRankA").innerHTML=barsHTML(tally(pool,e=>[e.a]),{lim:15,sub:k=>partyOf(k)});
-  $("#hsRankP").innerHTML=barsHTML(tally(pool,e=>[partyOf(e.a)||"bez strany"]),{lim:10,ptype:"party"});
+  $("#hsHeads").innerHTML=hd.map(x=>`<div class="hs-head"><div class="hh">${avatar(x.h,44)}<div><span class="hs-lbl">Terč útoků</span><b>${esc(x.h)}</b><small>${esc(ent(x.h).r||"")} · ${x.c.length} ${plural(x.c.length,"útok","útoky","útoků")}</small></div></div>${x.c.length?`<span class="hs-sub">Kdo na ${gender(x.h)==="f"?"ni":"něj"} útočí:</span>`+barsHTML(tally(x.c,e=>[e.a]),{lim:6,sub:k=>partyOf(k),ctx:"útoky na: "+x.h}):'<p class="note">Zatím žádný doložený případ.</p>'}</div>`).join("");
+  $("#hsRankA").innerHTML=barsHTML(tally(pool,e=>[e.a]),{lim:15,sub:k=>partyOf(k),ctx:"útoky na hlavy států"});
+  $("#hsRankP").innerHTML=barsHTML(tally(pool,e=>[partyOf(e.a)||"bez strany"]),{lim:10,ptype:"party",ctx:"útoky na hlavy států"});
   if(!pool.length){$("#hsList").innerHTML='<div class="empty">Zatím žádný případ pro zvolené filtry.</div>';return}
   let h="",yr="";pool.forEach(e=>{const y=e.d.slice(0,4);if(y!==yr){yr=y;h+=`<h3 class="year">${y}</h3>`}h+=card(e).replace(` id="c${e.n}"`,` id="hs${e.n}"`)});
   $("#hsList").innerHTML=h;
