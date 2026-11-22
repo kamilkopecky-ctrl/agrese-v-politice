@@ -609,6 +609,19 @@ body{background:radial-gradient(900px 420px at 15% -120px,var(--tint),transparen
   .drawer{padding-left:14px;padding-right:max(14px,env(safe-area-inset-right,0px))}
   .dhead h2{font-size:26px}
 }
+/* zoom a posun map útoků */
+.zwrap{position:relative}
+.zbox{position:relative;min-width:0}
+.zctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:3}
+.zwrap .zctl button{width:30px!important;height:30px!important;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink,inherit);font:600 17px/1 var(--sans,system-ui);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.zctl button:hover{border-color:var(--acc)}
+.zctl button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.zctl .zrst{font-size:14px}
+svg.zoomed{cursor:grab;touch-action:none}
+svg.panning{cursor:grabbing}
+.zhint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--muted);pointer-events:none;z-index:2;background:color-mix(in srgb,var(--surface) 80%,transparent);padding:1px 4px;border-radius:4px}
+@media (hover:none){.zhint{display:none}}
+
 </style>
 
 <div class="wrap">
@@ -2050,6 +2063,60 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-dl]");if
     el.textContent=`Zobrazení stránky: ${f(v)}`+(u?` · návštěvníků: ${f(u)}`:"");el.hidden=false;}).catch(()=>{});})();
 (function(){const V=window.VER;if(!V)return;const el=$("#verNum");if(el)el.textContent=V.v;const dd=$("#verDate");if(dd&&V.d)dd.textContent=+V.d.slice(8,10)+". "+(+V.d.slice(5,7))+". "+V.d.slice(0,4);})();
 render();
+})();
+
+/* ===== Zoom a posun map útoků: tlačítka +/−/⟲, Ctrl + kolečko, posun pravým tlačítkem myši
+   (při přiblížení i tažením levým tlačítkem po prázdném místě nebo prstem) ===== */
+(function(){
+  const SEL="#mapSvg,.pmapbox svg";const ST=new WeakMap();const MAXZ=8;
+  function base(svg){const vb=(svg.getAttribute("viewBox")||"").split(/[\s,]+/).map(Number);return vb.length===4&&vb.every(isFinite)?vb:null}
+  function st(svg){let z=ST.get(svg);if(!z){z={b:null,s:1,cx:0,cy:0,last:null};ST.set(svg,z)}return z}
+  function apply(svg){const z=st(svg);if(!z.b)return;const w=z.b[2]/z.s,h=z.b[3]/z.s;
+    const minx=z.b[0]+w/2,maxx=z.b[0]+z.b[2]-w/2,miny=z.b[1]+h/2,maxy=z.b[1]+z.b[3]-h/2;
+    z.cx=Math.min(Math.max(z.cx,minx),maxx);z.cy=Math.min(Math.max(z.cy,miny),maxy);
+    z.last=`${z.cx-w/2} ${z.cy-h/2} ${w} ${h}`;svg.setAttribute("viewBox",z.last);
+    svg.classList.toggle("zoomed",z.s>1.001);const c=svg.parentNode&&svg.parentNode.querySelector(":scope>.zctl");
+    if(c){c.querySelector(".zout").disabled=z.s<=1.001;c.querySelector(".zin").disabled=z.s>=MAXZ;c.querySelector(".zrst").disabled=z.s<=1.001}}
+  function reset(svg,keep){const z=st(svg);if(!keep||!z.b)z.b=base(svg);z.s=1;if(z.b){z.cx=z.b[0]+z.b[2]/2;z.cy=z.b[1]+z.b[3]/2}svg.classList.remove("zoomed");
+    const c=svg.parentNode&&svg.parentNode.querySelector(":scope>.zctl");if(c){c.querySelector(".zout").disabled=true;c.querySelector(".zrst").disabled=true;c.querySelector(".zin").disabled=false}}
+  function zoomAt(svg,f,px,py){const z=st(svg);if(!z.b)reset(svg);if(!z.b)return;const ns=Math.min(MAXZ,Math.max(1,z.s*f));if(ns===z.s)return;
+    if(px==null){z.s=ns;apply(svg);return}
+    /* bod pod kurzorem zůstane na místě */
+    const r=svg.getBoundingClientRect();const w=z.b[2]/z.s,h=z.b[3]/z.s;const ux=(px-r.left)/r.width,uy=(py-r.top)/r.height;
+    const wx=z.cx-w/2+ux*w,wy=z.cy-h/2+uy*h;z.s=ns;const nw=z.b[2]/ns,nh=z.b[3]/ns;z.cx=wx-(ux-.5)*nw;z.cy=wy-(uy-.5)*nh;apply(svg)}
+  function init(svg){if(svg.dataset.zinit)return;let host=svg.parentNode;if(!host)return;svg.dataset.zinit="1";
+    /* ovládání patří přímo k mapě: obalíme samotné svg (u hlavní mapy už obal je) */
+    if(!host.classList.contains("mapbox")){const w=document.createElement("div");w.className="zbox";host.insertBefore(w,svg);w.appendChild(svg);host=w}
+    host.classList.add("zwrap");
+    const c=document.createElement("div");c.className="zctl";c.innerHTML='<button type="button" class="zin" title="Přiblížit" aria-label="Přiblížit mapu">+</button><button type="button" class="zout" title="Oddálit" aria-label="Oddálit mapu" disabled>−</button><button type="button" class="zrst" title="Původní velikost" aria-label="Původní velikost mapy" disabled>⟲</button>';
+    host.appendChild(c);
+    const hint=document.createElement("div");hint.className="zhint";hint.textContent="Ctrl + kolečko = zoom · pravé tlačítko = posun";host.appendChild(hint);
+    c.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;ev.stopPropagation();
+      if(b.classList.contains("zin"))zoomAt(svg,1.5);else if(b.classList.contains("zout"))zoomAt(svg,1/1.5);else{reset(svg,true);const z=st(svg);if(z.b){z.last=z.b.join(" ");svg.setAttribute("viewBox",z.last)}}});
+    /* nové vykreslení mapy (nastaví nový viewBox) = zpět na původní velikost */
+    new MutationObserver(()=>{const z=st(svg);if(svg.getAttribute("viewBox")===z.last)return;reset(svg)}).observe(svg,{attributes:true,attributeFilter:["viewBox"]});
+    reset(svg);
+    svg.addEventListener("wheel",ev=>{if(!(ev.ctrlKey||ev.metaKey))return;ev.preventDefault();zoomAt(svg,ev.deltaY<0?1.25:1/1.25,ev.clientX,ev.clientY)},{passive:false});
+    svg.addEventListener("contextmenu",ev=>ev.preventDefault());
+    let drag=null;
+    svg.addEventListener("pointerdown",ev=>{const z=st(svg);const right=ev.button===2||ev.button===1;
+      const left=ev.button===0&&z.s>1.001&&(ev.pointerType!=="mouse"||!ev.target.closest(".node"));
+      if(!right&&!left)return;if(!z.b)reset(svg);
+      drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,cx:z.cx,cy:z.cy,moved:false,right};if(right)ev.preventDefault()});
+    svg.addEventListener("pointermove",ev=>{if(!drag||ev.pointerId!==drag.id)return;const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+      if(!drag.moved&&Math.hypot(dx,dy)<4)return;if(!drag.moved){drag.moved=true;try{svg.setPointerCapture(ev.pointerId)}catch(e){}svg.classList.add("panning")}
+      const z=st(svg);if(z.s<=1.001&&!drag.right)return;const r=svg.getBoundingClientRect();const w=z.b[2]/z.s,h=z.b[3]/z.s;
+      /* při nepřiblížené mapě posun pravým tlačítkem nejdřív mapu mírně přiblíží, jinak není kam posouvat */
+      if(z.s<=1.001){z.s=1.5;drag.cx=z.cx;drag.cy=z.cy;drag.x=ev.clientX;drag.y=ev.clientY;apply(svg);return}
+      z.cx=drag.cx-dx*w/r.width;z.cy=drag.cy-dy*h/r.height;apply(svg)});
+    const end=ev=>{if(!drag||ev.pointerId!==drag.id)return;if(drag.moved){svg.classList.remove("panning");svg.dataset.zdrag=String(Date.now())}drag=null};
+    svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+    /* klik po posunu neotevírá profil */
+    svg.addEventListener("click",ev=>{if(svg.dataset.zdrag&&Date.now()-+svg.dataset.zdrag<300){ev.stopPropagation();ev.preventDefault()}},true);
+  }
+  function scan(root){(root.matches&&root.matches(SEL)?[root]:[]).concat([...(root.querySelectorAll?root.querySelectorAll(SEL):[])]).forEach(init)}
+  scan(document);
+  new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)})}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 

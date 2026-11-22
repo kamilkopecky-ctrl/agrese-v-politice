@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-11-22.9
+Agrese v politice – verze 2026-11-22.10
 Datum: 22. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -6,6 +6,15 @@ Obsah: index.html (stránka), data.js (hlavní evidence – 405 případů, regi
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 14),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-22.10 (na podnět uživatele):
+- mapy útoků (hlavní mapa, mapy v profilech, Neziskovky, Sociální sítě): zoom tlačítky +, −, ⟲ (původní velikost),
+  Ctrl + kolečko myši (přiblíží k místu kurzoru), posun pravým tlačítkem myši; při přiblížení i tažením levým
+  tlačítkem po prázdném místě nebo prstem; po posunu se neotevře omylem profil
+- registr: popis CZ IPI (Český národní výbor Mezinárodního tiskového institutu)
+- oprava #273 (Babiš, 1. 6. 2026): terči jsou Seznam Zprávy, Novinky.cz, Seznam.cz, Robert Čásenský a CZ IPI;
+  Česká televize jen položila otázku, terčem nebyla
+- změněné soubory: index.html, data.js, VERZE.txt
 
 Změny verze 2026-11-22.9 (na podnět uživatele):
 - žebříčky a seznamy v profilech: jméno na jednom řádku, strana či role menším písmem pod ním (řádky se už nelámou uprostřed jména)
