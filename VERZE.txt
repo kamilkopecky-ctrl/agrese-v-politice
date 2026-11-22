@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-11-22.7
+Agrese v politice – verze 2026-11-22.8
 Datum: 22. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -6,6 +6,10 @@ Obsah: index.html (stránka), data.js (hlavní evidence – 405 případů, regi
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 14),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-22.8 (na podnět uživatele):
+- logo eXtra.cz (dodal uživatel) – images/extra-cz.png
+- změněné soubory: data.js, images/extra-cz.png, VERZE.txt
 
 Změny verze 2026-11-22.7 (na podnět uživatele):
 - oprava: klik na pruh v žebříčcích po procházení profilů či jiných grafů otevíral výroky jiné osoby
