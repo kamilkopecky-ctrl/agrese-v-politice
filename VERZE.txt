@@ -1,11 +1,16 @@
-Agrese v politice – verze 2026-11-22.1
+Agrese v politice – verze 2026-11-22.2
 Datum: 22. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 404 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 405 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 14),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-22.2 (na podnět uživatele):
+- hlavní evidence +1: Jindřich Rajchl → publicista Roman Máca „nechutné prase jménem Roman Máca“ (Facebook, AI obrázek, 22. 11. 2026)
+- registr: Roman Máca
+- změněné soubory: data.js, VERZE.txt
 
 Změny verze 2026-11-22.1 (denní rešerše 20.–22. 11.):
 - hlavní evidence +5: David Koller → Babiš „udavač Babiš“, Okamura „proruský štváč“ (DVTV, 15. 11.);
