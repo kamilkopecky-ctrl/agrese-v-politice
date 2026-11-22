@@ -1,11 +1,21 @@
-Agrese v politice – verze 2026-11-20.14
-Datum: 20. 11. 2026
+Agrese v politice – verze 2026-11-22.1
+Datum: 22. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 399 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 13),
+Obsah: index.html (stránka), data.js (hlavní evidence – 404 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 14),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-22.1 (denní rešerše 20.–22. 11.):
+- hlavní evidence +5: David Koller → Babiš „udavač Babiš“, Okamura „proruský štváč“ (DVTV, 15. 11.);
+  Jan Jandourek → ministr Tejc „Šedivá funkcionářská myš“, „okresní aparátčík KSČ“ (FORUM 24, 8. 11.);
+  šedá zóna: Piráti → Turek posměch kvůli vlajce Písku (X, 19. 11.; FORUM 24), Matěj Ondřej Havel → Babiš
+  „zbabělá póza“ a Ivan Bartoš → Babiš „rétorika předlistopadových papalášů“ (Národní třída, 17. 11.; Blesk)
+- Další urážky +1: Filip Turek → umělci z Letné „marketingoví umělci bez schopnosti přijmout výsledek voleb“ (X, 19. 11.; šedá zóna)
+- registr: David Koller, Jeroným Tejc
+- Neziskovky a Urážky skupin beze změn
+- změněné soubory: data.js, jine.js, VERZE.txt
 
 Změny verze 2026-11-20.14 (na podnět uživatele):
 - hlavní evidence +6: Radek Vondráček → prezident Pavel „není hlava státu něco jako orientální satrapa“, „tolik nerozumí
