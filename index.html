@@ -92,9 +92,9 @@ input[type=search]{flex:1 1 200px}
 .rank{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:8px}
 .rank .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .bars{display:flex;flex-direction:column;gap:5px}
-.bar{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(60px,42%) 26px;gap:8px;align-items:center;background:none;border:0;padding:2px 0;text-align:left;cursor:pointer;width:100%;font-size:13.5px}
+.bar{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(50px,28%) 26px;gap:8px;align-items:center;background:none;border:0;padding:2px 0;text-align:left;cursor:pointer;width:100%;font-size:13.5px}
 .bar .pos{font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.bar .bn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .bn{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;overflow-wrap:anywhere}
 .bar .bn small{color:var(--muted);margin-left:5px}
 .bar:hover .bn{text-decoration:underline}
 .track{height:12px;background:var(--soft);border-radius:2px;display:flex;overflow:hidden}
@@ -1090,7 +1090,8 @@ function tally(list,keys){
   list.forEach(e=>{[...new Set(keys(e))].forEach(k=>{if(!k)return;m[k]=m[k]||{l1:0,l2:0,l3:0,g:0,n:0,cases:[]};m[k][lvKey(e)]++;m[k].n++;m[k].cases.push(e);})});
   return Object.entries(m).map(([k,v])=>Object.assign({k},v)).sort((a,b)=>b.n-a.n||b.l3-a.l3||a.k.localeCompare(b.k,"cs"));
 }
-const BARREG=[];
+/* registr řádků grafů: každý řádek dostane jedinečné, nikdy znovu nepoužité číslo (dříve se registr po 400 položkách mazal a čísla se opakovala, takže klik na pruh otevíral výroky jiné osoby) */
+const BARREG=new Map();let BARSEQ=0;
 function openCases(r){
   const L=r.cases.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);const isEnt=PERS_K.includes(ent(r.k).k);
   $("#drawer").innerHTML=`<div class="dhead"><div>${isEnt?avatar(r.k,56):""}<div class="eyebrow">Výroky z grafu${r.ctx?" · "+esc(r.ctx):""}</div><h2 id="pName">${esc(r.k)}</h2><p class="note">${L.length} ${plural(L.length,"výrok","výroky","výroků")} podle aktuálního zobrazení grafu</p>${isEnt?`<p><button class="chip" type="button" data-prof="${esc(r.k)}" data-ptype="ent">Otevřít profil →</button></p>`:""}</div><div class="dbtns"><button class="close" id="pClose">Zavřít</button></div></div>
@@ -1098,7 +1099,7 @@ function openCases(r){
   let on=false;try{on=localStorage.getItem("drawerMax")==="1"}catch(e){}$("#drawer").classList.toggle("max",on);
   $("#scrim").hidden=false;$("#drawer").hidden=false;$("#drawer").scrollTop=0;lastFocus=document.activeElement;$("#pClose").focus();$("#pClose").onclick=closeProfile;
 }
-document.addEventListener("click",ev=>{if(ev.target.closest("[data-prof]"))return;const b=ev.target.closest("[data-bc]");if(!b)return;ev.preventDefault();const r=BARREG[+b.dataset.bc];if(r)openCases(r)});
+document.addEventListener("click",ev=>{if(ev.target.closest("[data-prof]"))return;const b=ev.target.closest("[data-bc]");if(!b)return;ev.preventDefault();const r=BARREG.get(+b.dataset.bc);if(r)openCases(r)});
 function barsHTML(rows,opts){
   opts=opts||{};const lim=opts.all?rows.length:Math.min(rows.length,opts.lim||8);
   if(!rows.length)return '<p class="note">Nic pro zvolené filtry.</p>';
@@ -1106,7 +1107,7 @@ function barsHTML(rows,opts){
   return rows.slice(0,lim).map((r,i)=>{
     const sub=opts.sub?opts.sub(r.k):"";const pt=opts.ptype||"ent";
     /* klik na řádek grafu = výroky, ze kterých graf vznikl; klik na fotku = profil osoby */
-    if(r.cases&&r.cases.length){if(BARREG.length>400)BARREG.length=0;r.ctx=opts.ctx||"";const id=BARREG.push(r)-1;
+    if(r.cases&&r.cases.length){r.ctx=opts.ctx||"";const id=++BARSEQ;BARREG.set(id,{k:r.k,cases:r.cases,ctx:r.ctx});if(BARREG.size>5000){for(const key of BARREG.keys()){if(BARREG.size<=4000)break;if(!document.querySelector(`[data-bc="${key}"]`))BARREG.delete(key)}}
       return `<button class="bar" data-bc="${id}" title="${esc(r.k)}: ${r.n} – kliknutím zobrazíte výroky">
       ${opts.nopos?"":`<span class="pos">${i+1}.</span>`}<span class="bn">${pt==="ent"?`<span class="bav" data-prof="${esc(r.k)}" data-ptype="ent" title="Otevřít profil: ${esc(r.k)}">${avatar(r.k,20)}</span>`:""}${esc(r.k)}${sub?`<small>${esc(sub)}</small>`:""}</span>
       <span class="track">${["l1","l2","l3","g"].map(c=>r[c]?`<span class="seg ${c}" style="width:${r[c]/max*100}%"></span>`:"").join("")}</span>

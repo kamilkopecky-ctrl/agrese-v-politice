@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-11-22.6
+Agrese v politice – verze 2026-11-22.7
 Datum: 22. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -6,6 +6,13 @@ Obsah: index.html (stránka), data.js (hlavní evidence – 405 případů, regi
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 14),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-22.7 (na podnět uživatele):
+- oprava: klik na pruh v žebříčcích po procházení profilů či jiných grafů otevíral výroky jiné osoby
+  (registr řádků grafů se po 400 položkách mazal a čísla se opakovala); nově má každý řádek jedinečné číslo
+- žebříčky: užší pruh, jména se neusekávají (případně se zalomí na dva řádky)
+- upřesněn výklad příspěvku Pavla Novotného (24. 5. 2024, „vemeno a kokot“): míří narážkou na Ondřeje Prokopa
+- změněné soubory: index.html, data.js, VERZE.txt
 
 Změny verze 2026-11-22.6 (na podnět uživatele):
 - fotka Matěj Ondřej Havel (dodal uživatel) – images/matej-ondrej-havel.jpg
