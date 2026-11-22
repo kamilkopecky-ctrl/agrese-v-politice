@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-11-22.3
+Agrese v politice – verze 2026-11-22.4
 Datum: 22. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -6,6 +6,10 @@ Obsah: index.html (stránka), data.js (hlavní evidence – 405 případů, regi
 ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 14),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-22.4 (na podnět uživatele):
+- fotka Michael Žantovský (dodal uživatel) – images/michael-zantovsky.jpg
+- změněné soubory: data.js, images/michael-zantovsky.jpg, VERZE.txt
 
 Změny verze 2026-11-22.3 (na podnět uživatele):
 - fotka Oto Klempíř (dodal uživatel) – images/oto-klempir.jpg
