@@ -1,11 +1,20 @@
-Agrese v politice – verze 2026-11-22.10
-Datum: 22. 11. 2026
+Agrese v politice – verze 2026-11-23.1
+Datum: 23. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 405 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 37), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 14),
+Obsah: index.html (stránka), data.js (hlavní evidence – 408 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 38), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 15),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-23.1 (denní aktualizace, rešerše 22.–23. 11. 2026):
+- hlavní evidence +3: Zdeněk Hřib → Tomio Okamura „komerční nácek“ (Nedělní debata ČT, 22. 11.);
+  Andrej Babiš → novináři obecně „aktivistický novináři stále štvou… oni stále lžou“ (nedělní video, 22. 11.);
+  Jan Jandourek → Filip Turek a Tomio Okamura „Obsah mozků těch superpopulistických strejců připomíná řídké bláto“ (glosa FORUM 24, 22. 11.)
+- Neziskovky +1: Boris Šťastný → Mikuláš Minář / Milion chvilek „profesionální aktivista, v podstatě byznysový aktivista“ (Nedělní debata ČT, 22. 11.)
+- Další urážky +1: Jindřich Rajchl → „pravdoláskaři“ vyhazující květiny politiků („omezenost“, „tupě primitivní chování“, přirovnání k nacistům a komunistům; Facebook)
+- Urážky skupin beze změn
+- změněné soubory: data.js, ngo.js, jine.js, VERZE.txt
 
 Změny verze 2026-11-22.10 (na podnět uživatele):
 - mapy útoků (hlavní mapa, mapy v profilech, Neziskovky, Sociální sítě): zoom tlačítky +, −, ⟲ (původní velikost),
