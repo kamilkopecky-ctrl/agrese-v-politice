@@ -1,11 +1,21 @@
-Agrese v politice – verze 2026-11-24.1
-Datum: 24. 11. 2026
+Agrese v politice – verze 2026-11-25.1
+Datum: 25. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 415 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 420 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 38), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 15),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-25.1 (denní aktualizace, rešerše 24.–25. 11. 2026):
+- hlavní evidence +5 (vše politik → politik, CNN Prima NEWS):
+  Tomáš Zdechovský → Kateřina Konečná „člověk, který zradil svou partaj a žaluje tady neustále do Ruska“ (europoslanecký speciál ze Štrasburku, 24. 11.);
+  Kateřina Konečná → Tomáš Zdechovský výzva „ať se jde léčit“, „Určitě budou nějaké prášky na Konečnou“, „jednu lež za druhou“ (tamtéž);
+  šedá zóna: Danuše Nerudová → Kateřina Konečná „by lídrům už v roce 1940 poradila, aby sjednali mír“; Konečná → Nerudová výzva, ať se odstěhuje na Ukrajinu (tamtéž);
+  šedá zóna: Michaela Šebelová → Filip Turek „Vy jste těm lidem prostě lhali… podvod na voličích“ (Partie, 22. 11.)
+- registr osob: Kateřina Konečná – strana opravena na „bez strany (ex-KSČM)“ (z KSČM odešla v listopadu 2026)
+- Neziskovky, Urážky skupin a Další urážky beze změn
+- změněné soubory: data.js, VERZE.txt
 
 Změny verze 2026-11-24.1 (denní aktualizace, rešerše 23.–24. 11. 2026):
 - za 23.–24. 11. žádný nový doložený případ; doplněno 7 starších chybějících případů z roku 2026:
