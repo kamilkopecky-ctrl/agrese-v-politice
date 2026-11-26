@@ -1,11 +1,27 @@
-Agrese v politice – verze 2026-11-25.1
-Datum: 25. 11. 2026
+Agrese v politice – verze 2026-11-26.1
+Datum: 26. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 420 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 38), skup.js (Urážky skupin obyvatel – 15), jine.js (Další urážky – 15),
+Obsah: index.html (stránka), data.js (hlavní evidence – 423 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 40), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 16),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-26.1 (denní aktualizace, rešerše 25.–26. 11. 2026):
+- hlavní evidence +3 (vše politik → politik, pořad 360° na CNN Prima NEWS):
+  Jindřich Rajchl → Jan Jakob „Jste lhář a hlupák“ (25. 11.);
+  šedá zóna: Jan Jakob → Jindřich Rajchl „Pan kolega Rajchl dostal notičky z Kremlu“ (25. 11.);
+  Jindřich Rajchl → František Talíř „zbabělci“, „falešní pokrytci“ (článek 21. 10. 2026; zpětně)
+- Neziskovky +2 (zpětně, duben 2026): Filip Turek → Hnutí DUHA „zemřelo několik lidí, protože aktivistická Duha
+  zamezila stavbě potřebné přehrady“, „paraziti“ (Facebook 24. 4.; soudem nařízená omluva, 25. 11. exekuční návrh);
+  Filip Turek → neziskovky „Parazitům nechávám vypnout penězovody a ještě jim dávám haháčky“ (Facebook, začátek dubna)
+- Další urážky +1 (zpětně): Filip Turek → úředníci a „aktivisté“ na ministerstvech „Deratizování parazitů, myslím si,
+  že nám jde poměrně dobře“ (oslava XTV, 18. 4. 2026)
+- Urážky skupin +1 (zpětně): Josef Nerušil (SPD) → účastníci protestu Praha je feministická „Doufám, že žádná
+  z těchto diagnóz mít děti nebude“ (11. 4. 2026)
+- registr: František Talíř (KDU-ČSL); NGO registr: Hnutí DUHA, neziskové organizace (obecně)
+- opravena zastaralá křížová reference v skup.js (Zeman o sportovkyních → Macinkův výrok S15)
+- změněné soubory: data.js, ngo.js, skup.js, jine.js, VERZE.txt (index.html, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-11-25.1 (denní aktualizace, rešerše 24.–25. 11. 2026):
 - hlavní evidence +5 (vše politik → politik, CNN Prima NEWS):
