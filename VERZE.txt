@@ -1,11 +1,24 @@
-Agrese v politice – verze 2026-11-26.1
-Datum: 26. 11. 2026
+Agrese v politice – verze 2026-11-27.1
+Datum: 27. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 423 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 40), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 16),
+Obsah: index.html (stránka), data.js (hlavní evidence – 428 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 41), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 16),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-27.1 (denní aktualizace, rešerše 26.–27. 11. 2026):
+- za 26.–27. 11. žádný nový výrok; doplněno 5 starších chybějících případů do hlavní evidence:
+  Tomio Okamura → Eva Decroix „Podvodnice vyšetřuje podvody“ (debata CNN Prima NEWS, 19. 6. 2025);
+  šedá zóna: Petr Macinka → Petr Pavel „zápas hlavy státu s temnou stránkou vlastní osobnosti“ (Sněmovna, 4. 2. 2026);
+  šedá zóna: Marian Jurečka → Oto Klempíř „infantilní“ a neschopný ministr (Partie, 29. 3. 2026);
+  šedá zóna: Eva Decroix → vláda a Taťána Malá „vláda, která lže veřejnosti denně“, „Lhali jste důchodcům do očí“
+  a Taťána Malá → Zbyněk Stanjura „Váš David Copperfield z Wishe“ (Nedělní speciál CNN Prima NEWS, 26. 7. 2026)
+- Neziskovky +1 (zpětně): Petr Macinka → Hnutí DUHA „bez nějaké větší nadsázky za teroristickou organizaci“
+  (vyjádření pro ČTK, duben 2026); Městský soud v Praze začal žalobu projednávat 26. 11. 2026, obhajoba výrok
+  označuje za „silnou řečnickou hyperbolu“ (pokračování koncem ledna)
+- Urážky skupin a Další urážky beze změn
+- změněné soubory: data.js, ngo.js, VERZE.txt (index.html, skup.js, jine.js, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-11-26.1 (denní aktualizace, rešerše 25.–26. 11. 2026):
 - hlavní evidence +3 (vše politik → politik, pořad 360° na CNN Prima NEWS):
