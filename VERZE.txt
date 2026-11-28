@@ -1,11 +1,21 @@
-Agrese v politice – verze 2026-11-27.1
-Datum: 27. 11. 2026
+Agrese v politice – verze 2026-11-28.1
+Datum: 28. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 428 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 430 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 41), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 16),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-28.1 (denní aktualizace, rešerše 27.–28. 11. 2026):
+- za 27.–28. 11. žádný nový výrok; doplněny 2 starší chybějící případy do hlavní evidence:
+  Andrej Babiš → René Zavoral (Český rozhlas) „aktivistický ředitel“, „když chce být aktivista, tak ať rezignuje“
+  (tisková konference v Alžírsku, 26. 10. 2026; MediaGuru/ČTK);
+  šedá zóna: Michaela Šebelová → Miroslav Ševčík „Je hulvát a zbabělec“, „Byl silně podnapilý“ (22. 10. 2026)
+- opraveno: Babišovo „Proč bych s ním jednal, kdo on je?“ o Zavoralovi zaznělo 26. 10. v Alžírsku (ne 28. 10.);
+  doplněna dohra kauzy „menopauza“ (výbor 10. 11. zahájil se Ševčíkem disciplinární řízení, projednání 8. 12.)
+- Neziskovky, Urážky skupin a Další urážky beze změn
+- změněné soubory: data.js, VERZE.txt (index.html, ngo.js, skup.js, jine.js, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-11-27.1 (denní aktualizace, rešerše 26.–27. 11. 2026):
 - za 26.–27. 11. žádný nový výrok; doplněno 5 starších chybějících případů do hlavní evidence:
