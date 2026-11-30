@@ -1,11 +1,27 @@
-Agrese v politice – verze 2026-11-29.1
-Datum: 29. 11. 2026
+Agrese v politice – verze 2026-11-30.1
+Datum: 30. 11. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 431 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 438 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 41), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 16),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-11-30.1 (denní aktualizace, rešerše 29.–30. 11. 2026):
+- hlavní evidence +7 (431 → 438):
+  Andrej Babiš → opoziční europoslanci „V Evropském parlamentu samozřejmě máme pátou kolonu. To je ta opozice“,
+  „jenom škodí naší zemi a udávají nás“ (nedělní video, 29. 11.; FORUM 24, eXtra.cz);
+  šedá zóna: Marian Jurečka → Alena Schillerová „Nelžete tady lidem“, „Vy jste tak zoufalí“ a Schillerová → Jurečka
+  „nehoráznost“, „Vy jste se stal patronem exekutorů“ (Partie CNN Prima NEWS, 29. 11.);
+  šedá zóna: Vít Rakušan → soukromá média „Proč by to dělala, když jim to nebude sypat prachy“ (Olomouc, článek 28. 11.;
+  po kritice omluva na X);
+  zpětně: Boris Šťastný → Adéla Snopová (TV Nova) „skandálně aktivistické a arogantní vedení rozhovoru“ (X, 13. 11.);
+  šedá zóna: Marek Ženíšek → Václav Klaus „Když je někdo v rozhovoru za blbce“ (X, 13. 11.);
+  šedá zóna: Jan Skopeček → vládní koalice „Zkuste se probudit, dejte si třeba facku“ (Sněmovna, 25. 11.)
+- nezařazeno: nedělní výměna prezident Pavel – Zůna, Macinka, Okamura (ostrá, ale slušně formulovaná kritika)
+- registr: „opoziční europoslanci“, „soukromá média“
+- Neziskovky, Urážky skupin a Další urážky beze změn
+- změněné soubory: data.js, VERZE.txt (index.html, ngo.js, skup.js, jine.js, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-11-29.1 (denní aktualizace, rešerše 28.–29. 11. 2026):
 - za 28.–29. 11. žádný nový urážlivý výrok (o nedělních debatách 29. 11. zatím nevyšly články);
