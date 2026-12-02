@@ -1,11 +1,25 @@
-Agrese v politice – verze 2026-11-30.1
-Datum: 30. 11. 2026
+Agrese v politice – verze 2026-12-02.1
+Datum: 2. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 438 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 41), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 16),
+Obsah: index.html (stránka), data.js (hlavní evidence – 439 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 41), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 17),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-12-02.1 (denní aktualizace, rešerše 30. 11.–2. 12. 2026):
+- hlavní evidence +1 (438 → 439):
+  Jindřich Rajchl → prezident Petr Pavel „od svých loutkovodičů napojených na zbrojařská lobby“,
+  „v businessu agentem zbrojařských korporací“ (vyjádření pro Echo24, článek 2. 12. 2026; reakce na
+  prezidentovu kritiku ministra obrany Zůny v Nedělní debatě 29. 11.)
+- Další urážky (jine.js) +1 (16 → 17):
+  šedá zóna: Filip Turek → studenti, absolventi a akademici VŠE „normalizační přístup, připomínající metody
+  mladých komunistů“ a rektor Petr Dvořák „Ať žije soudruh rektor Dvořák!“ (Novinky.cz, Aktuálně.cz, X 1. 12. 2026;
+  rektor výroky označil za „nepřijatelné a urážlivé“)
+- nezařazeno: Okamura „prezident již zahájil opoziční volební kampaň“ (názor), Macinka o „nepatřičném
+  a skandálním“ výpadu prezidenta (slušně formulovaná kritika), Ševčík o „nehorázných lžích“ opozice (bez konkrétního adresáta)
+- Neziskovky a Urážky skupin beze změn
+- změněné soubory: data.js, jine.js, VERZE.txt (index.html, ngo.js, skup.js, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-11-30.1 (denní aktualizace, rešerše 29.–30. 11. 2026):
 - hlavní evidence +7 (431 → 438):
