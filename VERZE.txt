@@ -1,11 +1,26 @@
-Agrese v politice – verze 2026-12-02.1
-Datum: 2. 12. 2026
+Agrese v politice – verze 2026-12-03.1
+Datum: 3. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 439 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 444 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 41), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 17),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-12-03.1 (denní aktualizace, rešerše 2.–3. 12. 2026):
+- za 2.–3. 12. žádný nový doložený urážlivý výrok; zpětně doplněno 5 případů do hlavní evidence (439 → 444):
+  Ondřej Kolář (TOP 09) → vláda (Babiš, Klempíř) „dva estébáci a fašistické parlamentní hnutí“ (25. 11., reakce
+  na Klempíře k rezoluci EP o ČT a ČRo; FORUM 24);
+  Boris Šťastný → ředitel ČRo René Zavoral „Pana ředitele Zavorala pokládám za nezodpovědného aktivistu.“
+  (Nedělní debata ČT, 29. 11.; Život v Česku);
+  šedá zóna: Andrej Babiš → opoziční europoslanci „udávají vládu a premiéra“ (25. 11.; FORUM 24),
+  Veronika Vrecionová (ODS) → Babiš „Andreji, nebreč pořád, je to úplně trapný.“ (X, 25. 11.; FORUM 24),
+  Klára Dostálová (ANO) → opoziční europoslanci „nabonzovali Českou republiku“ (video na X, 25. 11.; CZ24.NEWS)
+- nové osoby v registru: Veronika Vrecionová, Klára Dostálová
+- nezařazeno: Šťastného údajné označení hlasování europoslanců za „vlastizradu“ (bez doslovného znění a data),
+  Knotek „koncesionářský cirkus“ a Klempíř „skandální PR aktivita“ (kritika rezoluce)
+- Neziskovky, Urážky skupin a Další urážky beze změn
+- změněné soubory: data.js, VERZE.txt (index.html, ngo.js, skup.js, jine.js, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-12-02.1 (denní aktualizace, rešerše 30. 11.–2. 12. 2026):
 - hlavní evidence +1 (438 → 439):
