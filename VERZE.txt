@@ -1,11 +1,24 @@
-Agrese v politice – verze 2026-12-03.1
-Datum: 3. 12. 2026
+Agrese v politice – verze 2026-12-04.1
+Datum: 4. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 444 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 41), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 17),
+Obsah: index.html (stránka), data.js (hlavní evidence – 446 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 17),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-12-04.1 (denní aktualizace, rešerše 3.–4. 12. 2026):
+- hlavní evidence +2 (444 → 446):
+  Marek Ženíšek (TOP 09) → Babiš a Havlíček „Vláda vedená agentem StB cenzuruje agenta StB? … pokrytci“
+  (X, reakce na Havlíčka ke zrušenému koncertu Žlutého psa, 1.–3. 12.; Globe24);
+  zpětně: Marek Ženíšek → Oto Klempíř „Že vám to jako agentovi StB uniká, asi nepřekvapí… pokrytecké moralizování“
+  (X, 17. 11.; FORUM 24)
+- Neziskovky +1 (41 → 42): šedá zóna: Petr Macinka → Milion chvilek „debatní kluby… výrazně nižší význam než
+  diskuse v kroužcích anonymních alkoholiků“ (vyjádření pro Ekonomický deník, 3. 12.)
+- nezařazeno: historik Eduard Stehlík o Zůnovi a „vlastizradě“ (akce Dialog 4:36; bez doslovného znění, Minář
+  podobu výroku zpochybnil), prezident Pavel o Zůnovi (slušně formulovaná kritika), rozpočtová debata 2. 12. (věcná kritika)
+- Urážky skupin a Další urážky beze změn
+- změněné soubory: data.js, ngo.js, VERZE.txt (index.html, skup.js, jine.js, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-12-03.1 (denní aktualizace, rešerše 2.–3. 12. 2026):
 - za 2.–3. 12. žádný nový doložený urážlivý výrok; zpětně doplněno 5 případů do hlavní evidence (439 → 444):
