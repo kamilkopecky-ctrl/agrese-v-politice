@@ -1,11 +1,28 @@
-Agrese v politice – verze 2026-12-04.1
-Datum: 4. 12. 2026
+Agrese v politice – verze 2026-12-06.1
+Datum: 6. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 446 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 16), jine.js (Další urážky – 17),
+Obsah: index.html (stránka), data.js (hlavní evidence – 450 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 17),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-12-06.1 (denní aktualizace, rešerše 4.–6. 12. 2026):
+- hlavní evidence +4 (446 → 450):
+  Marek Ženíšek (TOP 09) → Zůna a Okamura „Zůna by chrochtal blahem, že už jsou tu naši. … Okamura by vylezl
+  na štafle a vyvěsil ruSSáckou vlajku.“ (X, 5.–6. 12.; FORUM 24);
+  Pavel Šafr (Forum24) → Babiš „systém Babišovy rakoviny, která požírá peníze státu“ (komentář „Babiš je rakovinou
+  země“, 4. 12.; FORUM 24);
+  šedá zóna: Andrej Babiš → Deník N „Normální lež, není to vůbec pravda.“ (o zprávě k výběru šéfa ÚOHS, kterou
+  vzápětí sám potvrdil, 4. 12.; FORUM 24, Deník N);
+  šedá zóna: Alena Schillerová → Petr Fiala „Vy jste ty rozpočty vylhali.“ (TV Nova, Za pět minut dvanáct, 5. 12.; iPortal24)
+- Urážky skupin +1 (16 → 17): šedá zóna: Josef Nerušil (SPD) → Ukrajinci s dočasnou ochranou („humanitární turistika“,
+  „trajdat přes hranice“, „s drzým vysvětlením“; X, kolem 4. 12.; FORUM 24)
+- nový záznam v registru osob: Pavel Šafr (Forum24)
+- nezařazeno: prezident Pavel a Babiš o ministru Zůnovi (věcná kritika), komentáře k Okamurovu odmítnutí
+  spojeneckých vojsk bez urážek
+- Neziskovky a Další urážky beze změn
+- změněné soubory: data.js, skup.js, VERZE.txt (index.html, ngo.js, jine.js, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-12-04.1 (denní aktualizace, rešerše 3.–4. 12. 2026):
 - hlavní evidence +2 (444 → 446):
