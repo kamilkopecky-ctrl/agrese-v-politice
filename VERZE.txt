@@ -1,11 +1,26 @@
-Agrese v politice – verze 2026-12-06.1
-Datum: 6. 12. 2026
+Agrese v politice – verze 2026-12-07.1
+Datum: 7. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 450 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 17),
+Obsah: index.html (stránka), data.js (hlavní evidence – 451 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 19),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-12-07.1 (denní aktualizace, rešerše 6.–7. 12. 2026):
+- hlavní evidence +1 (450 → 451):
+  Tomio Okamura (SPD) → Lukáš Vlček (STAN) „Pan Vlček zase lže. … Vy jste totální diletant, že to snad není
+  ani možné.“ (CNN Prima NEWS, Partie, 6. 12.; CNN Prima NEWS)
+- Další urážky +2 (17 → 19):
+  Miroslav Ševčík (SPD) → kritici Turkovy přednášky na VŠE „studentští hejtři ve službách rektora“
+  (PrahaIN.cz, kolem 1. 12.; ČTK, inRegion);
+  zpětně: Miroslav Ševčík → Jan Borovička (místopředseda AS VŠE) „Vy tím stupidifikovaným studentem jste,
+  pane Borovičko. … Ano, pane Borovičko, jste stupidifikovaný.“ (zasedání AS VŠE, duben 2026; iList)
+- nový záznam v registru osob: Lukáš Vlček (STAN)
+- nezařazeno: satirický „příspěvek“ o Okamurově „odvolání“ prezidenta Pavla (Reflex, Divoký kačer),
+  Macinka o „ruských mužatkách“ (v evidenci již je), ostrá, ale slušná kritika v Nedělní debatě a Partii
+- Neziskovky a Urážky skupin beze změn
+- změněné soubory: data.js, jine.js, VERZE.txt (index.html, ngo.js, skup.js, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-12-06.1 (denní aktualizace, rešerše 4.–6. 12. 2026):
 - hlavní evidence +4 (446 → 450):
