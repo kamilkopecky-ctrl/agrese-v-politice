@@ -2159,7 +2159,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-dl]");if
   const set=L.map(item).join("");
   $("#tkTrack").innerHTML=`<div class="tk-set">${set}</div><div class="tk-set" aria-hidden="true">${set.replace(/<button /g,'<button tabindex="-1" ')}</div>`;
   tk.hidden=false;document.body.classList.add("has-ticker");
-  const speed=()=>{const w=$("#tkTrack .tk-set").scrollWidth;$("#tkTrack").style.setProperty("--tk-dur",Math.max(40,Math.round(w/85))+"s")};
+  const speed=()=>{const w=$("#tkTrack .tk-set").scrollWidth;$("#tkTrack").style.setProperty("--tk-dur",Math.max(40,Math.round(w/50))+"s")};
   speed();window.addEventListener("resize",speed);if(document.fonts)document.fonts.ready.then(speed);
   $("#tkBtn").onclick=()=>{const p=$("#tkTrack").classList.toggle("paused");$("#tkBtn").setAttribute("aria-pressed",p);$("#tkBtn").textContent=p?"▶":"❚❚";$("#tkBtn").setAttribute("aria-label",p?"Spustit posouvání lišty":"Zastavit posouvání lišty")};
   tk.addEventListener("click",ev=>{const b=ev.target.closest("[data-tk]");if(!b)return;const e=D.find(x=>String(x.n)===b.dataset.tk);if(e)openCases({k:e.a,cases:[e],ctx:"poslední výroky"})});
