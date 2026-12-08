@@ -11,6 +11,8 @@ Veřejná adresa: https://www.kopeckykamil.cz/agresepolitiku/
 - `index.html` – stránka (styl, rozhraní, metodologie)
 - `data.js` – entity a případy; verze dat je v `window.VER`
 - `ngo.js` – data záložky Neziskovky
+- `skup.js`, `jine.js`, `eu.js`, `hlavy.js` – další samostatné kategorie
+- `x.js` – data záložky Síť X (generuje `nastroje/import-x.js` ze `sber-x/`; postup v `sber-x/POSTUP.md`)
 - `images/` – lokální fotky osob, loga médií a náhled pro sociální sítě (`og-image.jpg`)
 - `VERZE.txt` – číslo uložené verze a odkud pochází
 

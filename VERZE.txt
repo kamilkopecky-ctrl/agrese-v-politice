@@ -1,11 +1,22 @@
-Agrese v politice – verze 2026-12-08.1
+Agrese v politice – verze 2026-12-08.2
 Datum: 8. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
 Obsah: index.html (stránka), data.js (hlavní evidence – 460 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 20),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
-x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+x.js (Síť X – 120 případů ze 2 sběrů), images/ (fotky a loga),
+sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-08.2 (nová záložka Síť X):
+- záložka „Síť X“ (#sit-x) zapnuta a přepracována: souhrn (počet analyzovaných profilů, sběrů, prošlých příspěvků,
+  nasbírané období), karty sledovaných profilů (Rajchl, Macinka, Turek, SOSP) s časovým rámcem a pokrytím po měsících,
+  tabulka sběrů (provedeno, období, profily, výsledky, vyřazené nálezy), další analyzované profily, mapy a výpis případů
+- převzat sběr X2 (leden–29. 10. 2026, Claude in Chrome → Google Drive): Rajchl 13, Macinka 22, Turek 14 případů;
+  8 nálezů vyřazeno posouzením; 10 dalších profilů z X2 čeká na posouzení
+- nový proces: sber-x/*.json (surová data), sber-x/kurace.json (posouzení), nastroje/import-x.js, sber-x/POSTUP.md;
+  zadání sběru pro Chrome v Google Drive (00-zadani-sit-X)
+- změněné soubory: index.html, x.js, data.js (verze, aktualizace), README.md, VERZE.txt; nové sber-x/, nastroje/
 
 Změny verze 2026-12-08.1 (denní aktualizace, rešerše 7.–8. 12. 2026):
 - hlavní evidence +9 (451 → 460):
