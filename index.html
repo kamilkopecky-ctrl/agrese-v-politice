@@ -1,4 +1,36 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* zpravodajská lišta dole: posledních 20 agresivních výroků */
+:root{--tk-h:42px;--tk-bg:#10141c;--tk-fg:#f1f3f6;--tk-mut:#a9b1bf;--tk-lab:#8f1d2c;--tk-hl:#ffd27a;--tk-sep:#e0566a}
+body.has-ticker{padding-bottom:calc(var(--tk-h) + env(safe-area-inset-bottom,0px))}
+body.has-ticker .backmap{bottom:calc(var(--tk-h) + 16px + env(safe-area-inset-bottom,0px))}
+body.has-ticker .mapside{bottom:calc(var(--tk-h) + env(safe-area-inset-bottom,0px))}
+.ticker{position:fixed;left:0;right:0;bottom:0;z-index:12;height:calc(var(--tk-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;align-items:stretch;background:var(--tk-bg);color:var(--tk-fg);border-top:3px solid var(--tk-lab);box-shadow:0 -4px 18px rgba(0,0,0,.18);font-size:14.5px}
+.ticker[hidden]{display:none}
+.tk-lab{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px 0 12px;background:var(--tk-lab);color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;position:relative;z-index:1;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);padding-right:22px}
+.tk-l2{font-family:var(--mono);font-weight:400;letter-spacing:0;opacity:.85;font-size:11.5px}
+.tk-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:tkpulse 1.6s ease-in-out infinite}
+@keyframes tkpulse{50%{opacity:.25}}
+.tk-view{flex:1;min-width:0;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent)}
+.tk-track{display:flex;width:max-content;height:100%;align-items:center;animation:tkmove var(--tk-dur,120s) linear infinite;will-change:transform}
+.tk-track.paused,.ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
+@keyframes tkmove{to{transform:translateX(-50%)}}
+.tk-set{display:flex;align-items:center}
+.tk-it{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:0 6px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;height:var(--tk-h)}
+.tk-it:hover .tk-q,.tk-it:focus-visible .tk-q{text-decoration:underline;text-underline-offset:3px}
+.tk-it:focus-visible{outline:2px solid var(--tk-hl);outline-offset:-4px}
+.tk-d{font-family:var(--mono);font-size:12px;color:var(--tk-mut)}
+.tk-who{font-weight:700}
+.tk-who small{font-weight:400;color:var(--tk-mut);font-size:12.5px}
+.tk-q{color:var(--tk-fg)}
+.tk-q mark{background:none;color:var(--tk-hl);font-weight:700}
+.tk-sep{display:inline-block;width:7px;height:7px;background:var(--tk-sep);transform:rotate(45deg);margin:0 18px;flex:none}
+.tk-btn{flex:none;width:40px;background:rgba(255,255,255,.06);border:0;border-left:1px solid rgba(255,255,255,.12);color:var(--tk-fg);font-size:12px;cursor:pointer}
+.tk-btn:hover{background:rgba(255,255,255,.14)}
+.tk-l1s{display:none}
+@media (max-width:640px){.tk-l1,.tk-l2{display:none}.tk-l1s{display:inline}.tk-lab{padding:0 18px 0 10px}.ticker{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto}.tk-dot{animation:none}}
+@media print{.ticker{display:none}body.has-ticker{padding-bottom:0}}
+</style></head><body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- popis a náhled pro vyhledávače a sociální sítě -->
 <title>Agrese v politice</title>
@@ -983,6 +1015,12 @@ svg.panning{cursor:grabbing}
   <footer>Fotografie poslanců: Kancelář Poslanecké sněmovny (psp.cz). Ostatní portréty: Wikimedia Commons (autoři a licence CC na stránkách souborů) nebo fotografie a loga dodané autorem evidence. Kde fotografie není k dispozici, jsou zobrazeny iniciály v barvě strany.<br>Sestaveno z veřejných mediálních zdrojů, poslední aktualizace <span id="verDate">26. 10. 2026</span>, verze <span id="verNum">2026-11-02.1</span>. Chybí-li tu případ nebo je zařazení sporné, pošlete odkaz na zdroj.<br><span class="hits" id="hits" hidden></span></footer>
 </div>
 
+<aside class="ticker" id="ticker" aria-label="Posledních 20 agresivních výroků" hidden>
+  <div class="tk-lab"><span class="tk-dot" aria-hidden="true"></span><span class="tk-l1">Poslední výroky</span><span class="tk-l1s">Výroky</span><span class="tk-l2">20 nejnovějších</span></div>
+  <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
+  <button class="tk-btn" id="tkBtn" type="button" aria-pressed="false" aria-label="Zastavit posouvání lišty" title="Zastavit / spustit">❚❚</button>
+</aside>
+
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="pName"></aside>
 
@@ -1139,7 +1177,7 @@ function tally(list,keys){
 const BARREG=new Map();let BARSEQ=0;
 function openCases(r){
   const L=r.cases.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);const isEnt=PERS_K.includes(ent(r.k).k);
-  $("#drawer").innerHTML=`<div class="dhead"><div>${isEnt?avatar(r.k,56):""}<div class="eyebrow">Výroky z grafu${r.ctx?" · "+esc(r.ctx):""}</div><h2 id="pName">${esc(r.k)}</h2><p class="note">${L.length} ${plural(L.length,"výrok","výroky","výroků")} podle aktuálního zobrazení grafu</p>${isEnt?`<p><button class="chip" type="button" data-prof="${esc(r.k)}" data-ptype="ent">Otevřít profil →</button></p>`:""}</div><div class="dbtns"><button class="close" id="pClose">Zavřít</button></div></div>
+  $("#drawer").innerHTML=`<div class="dhead"><div>${isEnt?avatar(r.k,56):""}<div class="eyebrow">${r.ctx==="poslední výroky"?"Lišta posledních výroků":"Výroky z grafu"+(r.ctx?" · "+esc(r.ctx):"")}</div><h2 id="pName">${esc(r.k)}</h2><p class="note">${r.ctx==="poslední výroky"?"Jeden z 20 nejnovějších agresivních výroků v evidenci":`${L.length} ${plural(L.length,"výrok","výroky","výroků")} podle aktuálního zobrazení grafu`}</p>${isEnt?`<p><button class="chip" type="button" data-prof="${esc(r.k)}" data-ptype="ent">Otevřít profil →</button></p>`:""}</div><div class="dbtns"><button class="close" id="pClose">Zavřít</button></div></div>
     <div class="timeline">${L.map(e=>{let h=card(e).replace(` id="c${e.n}"`,"");if(D.includes(e))h=h.replace('<div class="src">',`<button class="jumpbtn" data-jump="${e.n}">Zobrazit v časové ose (#${e.n})</button><div class="src">`);return h}).join("")}</div>`;
   let on=false;try{on=localStorage.getItem("drawerMax")==="1"}catch(e){}$("#drawer").classList.toggle("max",on);
   $("#scrim").hidden=false;$("#drawer").hidden=false;$("#drawer").scrollTop=0;lastFocus=document.activeElement;$("#pClose").focus();$("#pClose").onclick=closeProfile;
@@ -2112,6 +2150,20 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-dl]");if
     const f=n=>n.toLocaleString("cs-CZ");const el=$("#hits");
     el.textContent=`Zobrazení stránky: ${f(v)}`+(u?` · návštěvníků: ${f(u)}`:"");el.hidden=false;}).catch(()=>{});})();
 (function(){const V=window.VER;if(!V)return;const el=$("#verNum");if(el)el.textContent=V.v;const dd=$("#verDate");if(dd&&V.d)dd.textContent=+V.d.slice(8,10)+". "+(+V.d.slice(5,7))+". "+V.d.slice(0,4);})();
+/* zpravodajská lišta: posledních 20 agresivních výroků z hlavní evidence */
+(function(){const tk=$("#ticker");if(!tk||!D.length)return;
+  const L=D.filter(e=>e.tr==="a"&&e.q).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0).slice(0,20);if(!L.length)return;
+  const short=q=>{const m=[...q.matchAll(/\{\{(.+?)\}\}/g)].map(x=>x[1]);let t=q.length<=150?q:(m.length?"… "+m.join(" … ")+" …":q.slice(0,147)+"…");return hl(t.replace(/\s+/g," "))};
+  const dd=d=>{const p=d.slice(0,10);return `${+p.slice(8,10)}. ${+p.slice(5,7)}.`};
+  const item=e=>`<button type="button" class="tk-it" data-tk="${esc(String(e.n))}"><span class="tk-d">${dd(e.d)}</span><span class="tk-who">${esc(e.a)} <small>${esc(ent(e.a).p||"")}${e.tg&&e.tg.length?" → "+esc(e.tg.slice(0,2).join(", "))+(e.tg.length>2?"…":""):""}</small></span><span class="tk-q">„${short(e.q)}“</span></button><span class="tk-sep" aria-hidden="true"></span>`;
+  const set=L.map(item).join("");
+  $("#tkTrack").innerHTML=`<div class="tk-set">${set}</div><div class="tk-set" aria-hidden="true">${set.replace(/<button /g,'<button tabindex="-1" ')}</div>`;
+  tk.hidden=false;document.body.classList.add("has-ticker");
+  const speed=()=>{const w=$("#tkTrack .tk-set").scrollWidth;$("#tkTrack").style.setProperty("--tk-dur",Math.max(40,Math.round(w/85))+"s")};
+  speed();window.addEventListener("resize",speed);if(document.fonts)document.fonts.ready.then(speed);
+  $("#tkBtn").onclick=()=>{const p=$("#tkTrack").classList.toggle("paused");$("#tkBtn").setAttribute("aria-pressed",p);$("#tkBtn").textContent=p?"▶":"❚❚";$("#tkBtn").setAttribute("aria-label",p?"Spustit posouvání lišty":"Zastavit posouvání lišty")};
+  tk.addEventListener("click",ev=>{const b=ev.target.closest("[data-tk]");if(!b)return;const e=D.find(x=>String(x.n)===b.dataset.tk);if(e)openCases({k:e.a,cases:[e],ctx:"poslední výroky"})});
+})();
 render();
 })();
 
@@ -2167,6 +2219,7 @@ render();
   function scan(root){(root.matches&&root.matches(SEL)?[root]:[]).concat([...(root.querySelectorAll?root.querySelectorAll(SEL):[])]).forEach(init)}
   scan(document);
   new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)})}).observe(document.body,{childList:true,subtree:true});
+
 })();
 </script>
 
