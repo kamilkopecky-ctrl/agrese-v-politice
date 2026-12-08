@@ -5,13 +5,14 @@ Web: https://www.kopeckykamil.cz/agresepolitiku/
 Obsah: index.html (stránka), data.js (hlavní evidence – 460 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 20),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
-x.js (Síť X – 120 případů ze 2 sběrů), images/ (fotky a loga),
+x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
 
 Změny verze 2026-12-08.3:
 - dole na stránce pevná zpravodajská lišta (ticker) s 20 nejnovějšími agresivními výroky z hlavní evidence:
   datum, autor, strana a terč, výrok se zvýrazněnou urážkou; plynulé posouvání, zastavení najetím myší nebo tlačítkem,
   kliknutím se otevře detail případu; při omezeném pohybu (prefers-reduced-motion) se neposouvá; při tisku skrytá
+- záložka Síť X zatím skrytá (málo dat); x.js, sber-x/ a nastroje/ zůstávají, sběr pokračuje
 - změněné soubory: index.html, data.js (verze, aktualizace), VERZE.txt
 
 Změny verze 2026-12-08.2 (nová záložka Síť X):

@@ -688,7 +688,7 @@ svg.panning{cursor:grabbing}
     <button role="tab" data-tab="ngo" aria-selected="false"><span class="tl-long">Neziskovky</span><span class="tl-short">NGO</span></button>
     <button role="tab" data-tab="eu" aria-selected="false">EU</button>
     <button role="tab" data-tab="hs" aria-selected="false"><span class="tl-long">Hlavy států</span><span class="tl-short">Hlavy</span></button>
-    <button role="tab" data-tab="soc" aria-selected="false"><span class="tl-long">Síť X</span><span class="tl-short">X</span></button>
+    <!-- záložka Síť X je zatím skrytá (málo dat; sběr pokračuje v sber-x/). Zapnutí: vrátit tlačítko <button role="tab" data-tab="soc" aria-selected="false"><span class="tl-long">Síť X</span><span class="tl-short">X</span></button>, načítání x.js a nastavit SOC_ON=true -->
     <button role="tab" data-tab="news" aria-selected="false"><span class="tl-long">Poslední a</span><span class="tl-short">A</span>ktualizace</button>
     <button role="tab" data-tab="method" aria-selected="false"><span class="tl-long">Metodologie</span><span class="tl-short">Metodika</span></button>
     <button class="theme" id="themeBtn" type="button" aria-label="Přepnout světlý a tmavý režim"></button>
@@ -1024,7 +1024,7 @@ svg.panning{cursor:grabbing}
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="pName"></aside>
 
-<script>/* na vlastním webu se data.js načte jednou denně čerstvý, aby po nahrání nové verze prohlížeč neukazoval stará data z mezipaměti */var dq=/kopeckykamil\.cz$/.test(location.hostname)?"?d="+new Date().toISOString().slice(0,10):"";document.write('<script src="data.js'+dq+'"><\/script><script src="ngo.js'+dq+'"><\/script><script src="skup.js'+dq+'"><\/script><script src="jine.js'+dq+'"><\/script><script src="eu.js'+dq+'"><\/script><script src="hlavy.js'+dq+'"><\/script><script src="x.js'+dq+'"><\/script>');</script>
+<script>/* na vlastním webu se data.js načte jednou denně čerstvý, aby po nahrání nové verze prohlížeč neukazoval stará data z mezipaměti */var dq=/kopeckykamil\.cz$/.test(location.hostname)?"?d="+new Date().toISOString().slice(0,10):"";document.write('<script src="data.js'+dq+'"><\/script><script src="ngo.js'+dq+'"><\/script><script src="skup.js'+dq+'"><\/script><script src="jine.js'+dq+'"><\/script><script src="eu.js'+dq+'"><\/script><script src="hlavy.js'+dq+'"><\/script>');</script>
 <script>
 (function(){
 const E=window.E, D=window.D;
@@ -2057,7 +2057,7 @@ function setTab(t,push){const prevTab=document.body.dataset.tab||"main";if(t!=="
   if(prevTab!==t)window.scrollTo(0,0);}
 /* pozor: body má také atribut data-tab, proto hledáme jen tlačítka */
 document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-tab]");if(b){ev.preventDefault();setTab(b.dataset.tab,true)}});
-window.addEventListener("hashchange",()=>{if(/^#profil/.test(location.hash)){pf.key=profFromSlug(location.hash.slice(8));setTab("prof",false);renderProf();return}setTab(location.hash==="#metodologie"?"method":location.hash==="#aktualizace"?"news":location.hash==="#mapa"?"map":location.hash==="#rejstrik"?"idx":location.hash==="#neziskovky"?"ngo":location.hash==="#eu"?"eu":location.hash==="#hlavy-statu"?"hs":(location.hash==="#sit-x"||location.hash==="#site")?"soc":"main",false)});
+window.addEventListener("hashchange",()=>{if(/^#profil/.test(location.hash)){pf.key=profFromSlug(location.hash.slice(8));setTab("prof",false);renderProf();return}setTab(location.hash==="#metodologie"?"method":location.hash==="#aktualizace"?"news":location.hash==="#mapa"?"map":location.hash==="#rejstrik"?"idx":location.hash==="#neziskovky"?"ngo":location.hash==="#eu"?"eu":location.hash==="#hlavy-statu"?"hs":"main",false)});
 (function(){const agg=D.filter(e=>e.tr==="a"&&e.d>=CUT);
   const box=(n,t)=>`<div class="pbox"><b>${n}</b><span>${t}</span></div>`;
   $("#mSum").innerHTML=box(D.length,"evidovaných položek celkem")+box(agg.length,"případů agrese za 5 let")+box(agg.filter(e=>e.lv===3).length,"výhrůžek, štvaní a napadení")+box(ALLURL.size,"ověřených článků a příspěvků")+box(SRC.length,"médií a dalších zdrojů");})();
@@ -2072,7 +2072,7 @@ $("#ngoOld").addEventListener("change",e=>{ngs.old=e.target.checked;renderNgo()}
 if(location.hash==="#neziskovky")setTab("ngo",false);
 if(location.hash==="#eu")setTab("eu",false);
 if(location.hash==="#hlavy-statu")setTab("hs",false);
-if(location.hash==="#sit-x"||location.hash==="#site")setTab("soc",false);
+const SOC_ON=false;if(SOC_ON&&(location.hash==="#sit-x"||location.hash==="#site"))setTab("soc",false);
 if(/^#profil/.test(location.hash)){pf.key=profFromSlug(location.hash.slice(8));setTab("prof",false);}
 
 $("#socWho").addEventListener("change",e=>{socs.who=e.target.value;renderSoc()});
