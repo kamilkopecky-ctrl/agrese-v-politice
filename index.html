@@ -1142,7 +1142,7 @@ function base(skip){
     if(!st.tier.includes(e.tr))return false;
     if(!inPer(e))return false;
     if(st.dir!=="all"&&e.dir!==st.dir)return false;
-    if(st.lv.length&&!st.lv.includes(String(e.lv)))return false;
+    if(st.lv.length&&(e.tr!=="a"||!st.lv.includes(String(e.lv))))return false;
     if(st.sub&&e.sb!==st.sub)return false;
     if(st.party&&partyOf(e.a)!==st.party)return false;
     if(st.ch&&e.ch!==st.ch)return false;
