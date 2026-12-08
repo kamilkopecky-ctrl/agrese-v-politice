@@ -1,11 +1,33 @@
-Agrese v politice – verze 2026-12-07.1
-Datum: 7. 12. 2026
+Agrese v politice – verze 2026-12-08.1
+Datum: 8. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 451 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 19),
+Obsah: index.html (stránka), data.js (hlavní evidence – 460 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 20),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Sociální sítě – dočasně vypnuto), images/ (fotky a loga).
+
+Změny verze 2026-12-08.1 (denní aktualizace, rešerše 7.–8. 12. 2026):
+- hlavní evidence +9 (451 → 460):
+  Andrej Babiš (ANO) → Seznam Zprávy a Novinky „Takže Seznam Zprávy a Novinky, nejprolhanější ze všech. A k tomu
+  vám natočím zvlášť video, protože je to džihád.“ (nedělní video na X, 6. 12.; Podivínský.cz, Forum24);
+  Mirek Topolánek → Dalibor Balšínek / Echo24 „To snad, ku*va, Dalibore, nemáte zapotřebí.“ (X, 6. 12.; Forum24);
+  Tereza Bonaventurová (komička) → Jaromír Zůna „maňásek Tomia Okamury“ (ČT24, Události, komentáře týdne,
+  6. 12.; ŽivotvČesku.cz);
+  reakce na odvolání E. Stehlíka z Památníku Lidice (X, 7. 12.; Forum24):
+  Danuše Nerudová (STAN) → Oto Klempíř „estébák Olda“; Džamila Stehlíková → Andrej Babiš „Estébák Babiš“;
+  Ondřej Kolář (TOP 09) → Klempíř „Udavači StB ať si bez bolesti trhnou nohou“; Marian Jurečka (KDU-ČSL)
+  → Klempíř „měrná jednotka amatérismu a nekompetence“; šedá zóna: Matěj Ondřej Havel (TOP 09) „Malosti,
+  Tvé jméno je Olda“ a Oldřich Krutílek (ODS) „Neuvěřitelná malost ministra za Motorky“
+- Další urážky +1 (19 → 20): Jindřich Rajchl (PRO) → Otakar Foltýn „Omlouvám se za výraz, ale on je fakt magor.“
+  (Facebook, 2.–8. 12.; Forum24)
+- nové záznamy v registru osob: Dalibor Balšínek, Tereza Bonaventurová, Džamila Stehlíková, Oldřich Krutílek;
+  opravena role Ondřeje Koláře (europoslanec)
+- nezařazeno: výhrůžky europoslanci Zdechovskému (zdroje necitují konkrétní zprávy), Vlček o Zůnovi jako
+  „loutce SPD“ (jen nepřímá řeč), Babišův „produkt plzeňských kmotrů“ (zdroj nejmenuje terč), Hřib
+  „to přesně dělali komunisti“ (kritika jednání), Gregor o „vylhané informaci“ (popření tvrzení)
+- Neziskovky a Urážky skupin beze změn
+- změněné soubory: data.js, jine.js, VERZE.txt (index.html, ngo.js, skup.js, x.js, eu.js, hlavy.js, images/ beze změn)
 
 Změny verze 2026-12-07.1 (denní aktualizace, rešerše 6.–7. 12. 2026):
 - hlavní evidence +1 (450 → 451):
