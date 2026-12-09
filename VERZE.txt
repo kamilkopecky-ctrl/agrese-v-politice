@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-08.3
-Datum: 8. 12. 2026
+Agrese v politice – verze 2026-12-09.1
+Datum: 9. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 460 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 20),
+Obsah: index.html (stránka), data.js (hlavní evidence – 462 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 21),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-09.1 (rešerše 8.–9. 12. 2026):
+- hlavní evidence +2 (šedá zóna): Lukáš Vlček (STAN) o Miroslavu Ševčíkovi „to z něj táhlo jak ze sudu“ (K věci, 8. 12.);
+  Ivan Bartoš (Piráti) o Filipu Turkovi „Fífa Turků bulel“ (X, 7. 12.)
+- Další urážky (jine.js) +1: Petr Macinka o Eduardu Stehlíkovi „profesionální radikální aktivista“, „protivládní aktivismus“ (8. 12.)
+- nezařazeno: výhrůžky europoslanci Zdechovskému (znění jen od Zdechovského, bez potvrzení policie)
+- změněné soubory: data.js (případy, aktualizace, verze), jine.js, VERZE.txt
 
 Změny verze 2026-12-08.3:
 - dole na stránce pevná zpravodajská lišta (ticker) s 20 nejnovějšími agresivními výroky z hlavní evidence:
