@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-12-09.3
+Agrese v politice – verze 2026-12-09.4
 Datum: 9. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -7,6 +7,10 @@ ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-09.4:
+- fotka Alexandra Vondry (images/alexandr-vondra.jpg, dodal uživatel)
+- změněné soubory: data.js (registr, verze), images/alexandr-vondra.jpg, VERZE.txt
 
 Změny verze 2026-12-09.3:
 - fotka Patrika Nachera (images/patrik-nacher.jpg, dodal uživatel)
