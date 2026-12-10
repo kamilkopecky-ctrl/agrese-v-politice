@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-09.6
-Datum: 9. 12. 2026
+Agrese v politice – verze 2026-12-10.1
+Datum: 10. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 462 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 42), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 21),
+Obsah: index.html (stránka), data.js (hlavní evidence – 464 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 43), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 22),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-10.1:
+- rešerše 9.–10. 12.: 2 nové případy v hlavní evidenci (Babiš → Deník N, Novinky, Seznam Zprávy „lže“; Macinka → Kupka/ODS „totální hrobař“, „naprostá karikatura“ – oba šedá zóna)
+- Neziskovky: Minář (Milion chvilek) → Zůna „ministerstvo kapitulace“ (šedá zóna)
+- Další urážky: Macinka o autorovi výhrůžek své rodině „nějaký pitomec“
+- nová položka v Posledních aktualizacích (10. 12. 2026)
+- změněné soubory: data.js (případy, aktualizace, verze), ngo.js, jine.js, VERZE.txt
 
 Změny verze 2026-12-09.6:
 - fotky Borise Šťastného a Pavla Bělobrádka (images/boris-stastny.jpg, images/pavel-belobradek.jpg, dodal uživatel)
