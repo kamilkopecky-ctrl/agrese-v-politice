@@ -1,12 +1,20 @@
-Agrese v politice – verze 2026-12-10.1
-Datum: 10. 12. 2026
+Agrese v politice – verze 2026-12-11.1
+Datum: 11. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 464 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 43), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 22),
+Obsah: index.html (stránka), data.js (hlavní evidence – 465 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 44), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 22),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-11.1:
+- rešerše 10.–11. 12.: 1 nový případ v hlavní evidenci (Macinka → Martin Baxa „stal se jejich loutkou“ – „nevolených struktur“, rozhovor pro Novinky; šedá zóna)
+- registr: nová osoba Martin Baxa (ODS, poslanec, bývalý ministr kultury; foto z psp.cz)
+- Neziskovky: Šimon Pánek (Člověk v tísni) → vládní koalice „vyčůránky v každé partě … nakope do zadku“ (Ptám se já, 4. 12.; zpětně, šedá zóna); přečíslování N1–N44
+- index.html: styl zpravodajské lišty přesunut do hlavičky vnitřní stránky, aby se při publikaci artefaktu neztrácel (vzhled webu beze změny)
+- nová položka v Posledních aktualizacích (11. 12. 2026)
+- změněné soubory: index.html, data.js (registr, případy, aktualizace, verze), ngo.js, VERZE.txt
 
 Změny verze 2026-12-10.1:
 - rešerše 9.–10. 12.: 2 nové případy v hlavní evidenci (Babiš → Deník N, Novinky, Seznam Zprávy „lže“; Macinka → Kupka/ODS „totální hrobař“, „naprostá karikatura“ – oba šedá zóna)
