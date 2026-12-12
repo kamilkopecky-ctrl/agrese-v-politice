@@ -1,12 +1,20 @@
-Agrese v politice – verze 2026-12-11.1
-Datum: 11. 12. 2026
+Agrese v politice – verze 2026-12-12.1
+Datum: 12. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 465 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 44), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 22),
+Obsah: index.html (stránka), data.js (hlavní evidence – 468 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 22),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-12.1:
+- rešerše 11.–12. 12.: 3 nové případy v hlavní evidenci kolem demonstrací 11. 12. (herec Ondřej Pavelka → Klempíř „vy nejste nic“; transparenty „Z vlastizrádce Zůny…“, „Okamura a spol. vlastizrádci“; zpětně Eduard Stehlík → Zůna a Babiš „soudit jako vlastizrádce“, 2. 12.)
+- registr: nové položky Ondřej Pavelka, Eduard Stehlík, účastníci demonstrací před ministerstvy kultury a obrany
+- Neziskovky: Minář → Klempíř „ministerstvo nekultury“ (šedá zóna); Adam Le Hanka (Pulse of Europe, nová osoba) → Zůna „se chová doslova vlastizrádně“ (7. 12.); přečíslování N1–N46
+- doplněna dohra kauzy „menopauza“ (zasedání výboru 8. 12.)
+- nová položka v Posledních aktualizacích (12. 12. 2026)
+- změněné soubory: data.js (registr, případy, aktualizace, verze), ngo.js, VERZE.txt
 
 Změny verze 2026-12-11.1:
 - rešerše 10.–11. 12.: 1 nový případ v hlavní evidenci (Macinka → Martin Baxa „stal se jejich loutkou“ – „nevolených struktur“, rozhovor pro Novinky; šedá zóna)
