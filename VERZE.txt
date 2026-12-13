@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-12.1
-Datum: 12. 12. 2026
+Agrese v politice – verze 2026-12-13.1
+Datum: 13. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 468 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 471 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 22),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-13.1:
+- rešerše 12.–13. 12.: 3 nové případy v hlavní evidenci (Kupka → Okamura „ekonom z Wishe“, „Vy jste zoufalec“ a → Zůna „obraz absolutní zbabělosti“; Okamura → Kupka „celý život přisátý na státním“, „zoufalý výkřik neúspěšného člověka“ – obojí TV Nova, Za pět minut dvanáct 12. 12.; komentátor Martin Schmarcz → Miroslav Sládek „klaun, šašek“, „psychopatická osobnost“ – CNN Prima NEWS 13. 12.)
+- registr: nové položky Miroslav Sládek (foto Wikimedia Commons) a Martin Schmarcz
+- doplněna dohra u Macinkova výroku o Baxovi (11. 12.): zopakováno pro Seznam Zprávy („loutkou a absolutním vazalem“)
+- nová položka v Posledních aktualizacích (13. 12. 2026)
+- změněné soubory: data.js (registr, případy, aktualizace, verze), VERZE.txt
 
 Změny verze 2026-12-12.1:
 - rešerše 11.–12. 12.: 3 nové případy v hlavní evidenci kolem demonstrací 11. 12. (herec Ondřej Pavelka → Klempíř „vy nejste nic“; transparenty „Z vlastizrádce Zůny…“, „Okamura a spol. vlastizrádci“; zpětně Eduard Stehlík → Zůna a Babiš „soudit jako vlastizrádce“, 2. 12.)
