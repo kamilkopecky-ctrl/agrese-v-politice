@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-13.1
-Datum: 13. 12. 2026
+Agrese v politice – verze 2026-12-14.1
+Datum: 14. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 471 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 22),
+Obsah: index.html (stránka), data.js (hlavní evidence – 477 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 25),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-14.1:
+- rešerše 13.–14. 12.: 6 nových případů v hlavní evidenci (Babiš → Zdechovský a Nerudová „vlastizrádci“, „pátá kolona“, „udává Babiše a naši zemi“ a → Jurečka „drzý pokrytec“ – obojí Partie CNN Prima NEWS 13. 12.; Nerudová → Babiš „unavený a zmatený“, „pouze k smíchu“ – X 13. 12.; zpětně Johana Šafrová → Klempíř „neschopný práskač… opilý mocí“ a → Babiš „kognitivní schopnosti“ – podcast FORUM 24 10. 12.; Jan Jandourek → Rajchl „horečnatá mysl“ 12. 12. a → Ivan David „papouškuje ruské lži“ 14. 12. – šedá zóna)
+- Další urážky: Rajchl → Zelenskyj „emočně nestabilní narkoman“ a Stehlíkova „lež“ (Facebook 11. 12.); Babiš → ředitel NÚKIB Lukáš Kintr „úplně mimo mísu“ (šedá zóna) a → Eduard Stehlík „lhal o StB“, „přihrával zakázky svému synovi“ (Partie 13. 12.); přečíslování J1–J25
+- registr: nová osoba Ivan David (SPD, europoslanec)
+- nová položka v Posledních aktualizacích (14. 12. 2026)
+- změněné soubory: data.js (registr, případy, aktualizace, verze), jine.js, VERZE.txt
 
 Změny verze 2026-12-13.1:
 - rešerše 12.–13. 12.: 3 nové případy v hlavní evidenci (Kupka → Okamura „ekonom z Wishe“, „Vy jste zoufalec“ a → Zůna „obraz absolutní zbabělosti“; Okamura → Kupka „celý život přisátý na státním“, „zoufalý výkřik neúspěšného člověka“ – obojí TV Nova, Za pět minut dvanáct 12. 12.; komentátor Martin Schmarcz → Miroslav Sládek „klaun, šašek“, „psychopatická osobnost“ – CNN Prima NEWS 13. 12.)
