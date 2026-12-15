@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-14.1
-Datum: 14. 12. 2026
+Agrese v politice – verze 2026-12-15.1
+Datum: 15. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 477 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 25),
+Obsah: index.html (stránka), data.js (hlavní evidence – 479 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 26),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-15.1:
+- rešerše 14.–15. 12.: 2 nové případy v hlavní evidenci (Pavel Šmejkal → Jan Klán „slintat jako Pavlovův pes“, „komouš“ – glosa FORUM 24 15. 12.; Jan Jandourek → Jiří Paroubek „myšlenkově poněkud za zenitem“, „tak zmatený“ – glosa FORUM 24 15. 12., šedá zóna)
+- Další urážky: Jan Klán → herci protestující proti Klempířovi „herci a komedianti“ (X, šedá zóna); J26
+- registr: nové osoby Jiří Paroubek (ČSSD – Česká suverenita sociální demokracie; foto Wikimedia Commons), Jan Klán (KSČM), Pavel Šmejkal (FORUM 24)
+- nová položka v Posledních aktualizacích (15. 12. 2026)
+- změněné soubory: data.js (registr, případy, aktualizace, verze), jine.js, VERZE.txt
 
 Změny verze 2026-12-14.1:
 - rešerše 13.–14. 12.: 6 nových případů v hlavní evidenci (Babiš → Zdechovský a Nerudová „vlastizrádci“, „pátá kolona“, „udává Babiše a naši zemi“ a → Jurečka „drzý pokrytec“ – obojí Partie CNN Prima NEWS 13. 12.; Nerudová → Babiš „unavený a zmatený“, „pouze k smíchu“ – X 13. 12.; zpětně Johana Šafrová → Klempíř „neschopný práskač… opilý mocí“ a → Babiš „kognitivní schopnosti“ – podcast FORUM 24 10. 12.; Jan Jandourek → Rajchl „horečnatá mysl“ 12. 12. a → Ivan David „papouškuje ruské lži“ 14. 12. – šedá zóna)
