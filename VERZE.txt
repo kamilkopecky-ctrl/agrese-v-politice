@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-12-17.2
+Agrese v politice – verze 2026-12-17.3
 Datum: 17. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -7,6 +7,11 @@ ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-17.3:
+- celkový slovní mrak: nové samostatné slovo „vlastizrádce“ (dříve se slučovalo se „zrádcem“)
+- kliknutí na slovo v celkovém mraku zobrazí pod mrakem žebříček autorů, kteří ho použili nejčastěji (pruh otevře jejich výroky, jméno profil); časová osa se vyfiltruje a lze na ni přejít tlačítkem
+- změněné soubory: index.html, data.js (jen verze), VERZE.txt
 
 Změny verze 2026-12-17.2:
 - slovní mraky agrese: v panelu otevřeném ze žebříčků („Výroky z grafu“) je nahoře mrak zobrazených výroků; v profilovém panelu i na stránce profilu jsou dva mraky – „Slovní mrak jeho/jejích urážek“ a nově „Čím ho/ji častovali ostatní“; v sekci Neziskovky mraky pro vybranou organizaci či osobu (urážky od ní i na ni)

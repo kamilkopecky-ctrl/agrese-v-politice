@@ -239,6 +239,7 @@ footer{font-size:12.5px;color:var(--muted);max-width:72ch}
 .cloud button:hover{text-decoration:underline;text-decoration-thickness:2px}
 .cloud button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
 .cloud .c-vul{color:var(--l1)} .cloud .c-his{color:var(--l3)} .cloud .c-int{color:var(--acc)} .cloud .c-lab{color:var(--fg)}
+.cloudwho{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px}.cloudwho .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.cloudwho h3{margin:0;font-size:17px}.cloudwho h3 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
 .cloud sup{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);margin-left:2px}
 
 /* obhajoby */
@@ -964,8 +965,9 @@ svg.panning{cursor:grabbing}
   <section class="sec" aria-labelledby="h-cloud">
     <div class="sechead"><h2 id="h-cloud">Slovní mrak nadávek</h2>
       <div class="legend"><span><i style="background:var(--l1)"></i>vulgarity</span><span><i style="background:var(--l3)"></i>nacismus, komunismus, zrada</span><span><i style="background:var(--acc)"></i>inteligence a zesměšnění</span><span><i style="background:var(--fg)"></i>nálepky a kriminalizace</span></div></div>
-    <p class="note">Velikost slova odpovídá počtu případů, ve kterých výraz nebo jeho tvar zazněl (podle aktuálních filtrů). Tvary jsou sloučené, například lhář, lže a prolhaný. Kliknutím na slovo vyfiltrujete časovou osu.</p>
+    <p class="note">Velikost slova odpovídá počtu případů, ve kterých výraz nebo jeho tvar zazněl (podle aktuálních filtrů). Tvary jsou sloučené, například lhář, lže a prolhaný. Kliknutím na slovo uvidíte, kdo ho použil nejčastěji, a časová osa se vyfiltruje jen na výroky s tímto slovem.</p>
     <div class="cloud" id="cloud"></div>
+    <div class="cloudwho" id="cloudWho" hidden></div>
   </section>
 
   <section class="sec" aria-labelledby="h-typ"><details class="fold">
@@ -1076,7 +1078,7 @@ const LEX=[
  ["korytáři","lab",/korytář/i],["dobytek","vul",/dobytk/i],["lhář","lab",/lhář|lž|lhal|lhaní|prolhan|lež/i],["manipulace","lab",/manipul/i],["propaganda","lab",/propagand/i],
  ["dezinformátor","lab",/dezinformát/i],["konspirátor","lab",/konspir/i],["aktivista","lab",/aktivist/i],["extremistka","lab",/extremist/i],["bonzačka","lab",/bonzač/i],
  ["zloděj","lab",/zlod/i],["gauner","lab",/gauner/i],["mafiánský","lab",/mafián/i],["zkorumpovaný","lab",/zkorumpov/i],["uplacený","lab",/uplacen/i],
- ["kolaborant","his",/kolabor/i],["zrádce","his",/zrád|zradil/i],["estébák","his",/estébák|stbák/i],["rozvědčík","his",/rozvědčík/i],["soudruh","his",/soudruh/i],
+ ["kolaborant","his",/kolabor/i],["vlastizrádce","his",/vlastizrád|vlastizrad/i],["zrádce","his",/(?<!vlasti)zrád|zradil/i],["estébák","his",/estébák|stbák/i],["rozvědčík","his",/rozvědčík/i],["soudruh","his",/soudruh/i],
  ["nácek / nacisti","his",/nacis|nácek|náckov/i],["Putinův gubernátor","his",/gubernátor/i],["pátá kolona","his",/pát[áé] kolon/i],["mluvčí Kremlu","his",/Kreml/i],["komunista","his",/komunist/i],
  ["blb","int",/\bblb/i],["idiot","int",/idiot/i],["hloupá","int",/hloup/i],["pološílenec","int",/šílen/i],["hysterický","int",/hysteri/i],["psychiatr","int",/psychiat|psychick/i],
  ["labilní","int",/labiln/i],["magoři","int",/magoř/i],["zhulenej","int",/zhulen/i],["smažka","int",/smažk/i],["pseudointeligent","int",/pseudointelig/i],["mentální kapacita","int",/mentáln/i],
@@ -1111,8 +1113,14 @@ function renderCloud(list){
   const mid=Math.floor(out.length/2);const order=out.slice(mid).concat(out.slice(0,mid)).reverse();
   $("#cloud").innerHTML=order.map(r=>{const sz=14+Math.sqrt(r.n/max)*38;
     return `<button class="c-${r.g}" style="font-size:${sz.toFixed(1)}px" data-word="${esc(r.w)}" aria-pressed="${cloudSel===r.w}" title="${esc(r.w)}: ${r.n} ${plural(r.n,"případ","případy","případů")}">${esc(r.w)}<sup>${r.n}</sup></button>`}).join("");
+  /* kdo vybrané slovo použil nejčastěji */
+  const cw=$("#cloudWho");const lx=cloudSel&&LEX.find(x=>x[0]===cloudSel);
+  if(!lx){cw.hidden=true;cw.innerHTML="";return}
+  const M=L.filter(e=>lx[2].test(qmark(e.q)));const rw=tally(M,e=>[e.a]);
+  cw.hidden=false;cw.innerHTML=`<div class="row"><h3>Kdo použil slovo „${esc(cloudSel)}“ <small>${M.length} ${plural(M.length,"výrok","výroky","výroků")} · ${rw.length} ${plural(rw.length,"autor","autoři","autorů")}</small></h3><span><button class="chip" type="button" data-cwtl>Zobrazit výroky v časové ose ↓</button> <button class="chip" type="button" data-clearword>Zavřít ✕</button></span></div><div class="plist">${barsHTML(rw,{lim:12,nopos:true,sub:k=>partyOf(k)})}</div><p class="note">Kliknutím na pruh zobrazíte výroky daného autora se všemi kontexty, kliknutím na jméno jeho profil.</p>`;
 }
-document.addEventListener("click",ev=>{const b=ev.target.closest("[data-word]");if(b){cloudSel=cloudSel===b.dataset.word?"":b.dataset.word;render();if(cloudSel)$("#h-tl").scrollIntoView({block:"start"});}});
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-word]");if(b){cloudSel=cloudSel===b.dataset.word?"":b.dataset.word;render();if(cloudSel){const w=$("#cloudWho");if(w.getBoundingClientRect().bottom>innerHeight)w.scrollIntoView({block:"nearest",behavior:"smooth"})}}
+  if(ev.target.closest("[data-cwtl]"))$("#h-tl").scrollIntoView({block:"start"});});
 D.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).forEach((e,i)=>e.n=i+1);
 const U=(window.U||[]).slice().sort((a,b)=>a.d<b.d?1:-1);const LATEST=U.length?U[0].d:"";
 const ALLURL=new Set();D.forEach(e=>e.s.forEach(s=>ALLURL.add(s[1])));
