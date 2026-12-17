@@ -1,12 +1,18 @@
-Agrese v politice – verze 2026-12-16.1
-Datum: 16. 12. 2026
+Agrese v politice – verze 2026-12-17.1
+Datum: 17. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 486 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 494 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 26),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-17.1:
+- rešerše 16.–17. 12.: 8 nových případů v hlavní evidenci (Džamila Stehlíková → Babiš „Babiš je vyžírka“, „s prachama zdrhne“; Stehlíková → Ivan David „užitečný idiot v přímém přenosu“; Stehlíková → Klempíř „Jednou estébák, navždy estébák“, „rudé estébácké svinstvo“; Ivan Bartoš → vedení MO a SPD „kolaboranti na českém MO“; Martin Kupka → Zůna „úplně neschopný“ – šedá zóna; Pavel Šmejkal → Radek Vondráček „salonní žvanil a plačka“ – FORUM 24 17. 12.; Jan Jandourek → Berenika Peštová „jako školačka“ – šedá zóna; anonymní komentující → Stehlíková „táhni odkud jsi přišla“, „jurtu z ženy“ – sexistický a xenofobní útok na političku)
+- registr: nová osoba Berenika Peštová (ANO; foto psp.cz)
+- nová položka v Posledních aktualizacích (17. 12. 2026)
+- změněné soubory: data.js (registr, případy, aktualizace, verze), VERZE.txt
 
 Změny verze 2026-12-16.1:
 - rešerše 15.–16. 12.: 7 nových případů v hlavní evidenci (Macinka → Grolich „nulový vhled“, „příliš bujnou fantasii“ – šedá zóna; zpětně Macinka → Stanjura „alespoň nelže“ – Nedělní debata 13. 12., šedá zóna; Zdechovský → Okamura a SPD „proč se pachtují s esesáky“ – šedá zóna; Jan Jandourek → Ivan David „nechal vymývat mozek“, přirovnání ke Goebbelsovi – FORUM 24 16. 12.; zpětně Johana Šafrová → Babiš „nevzdělaný ezo-alternativec“, Vojtěch „zapálený kariérista“, Zůna – FORUM 24 14. 12.; Marek Wollner → Cyril Svoboda „hamižný Cyril“ a Adam Šrámek → Libor Vondráček „svět podle Liborka“ – šedá zóna)
