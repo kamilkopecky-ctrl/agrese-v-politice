@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-12-17.1
+Agrese v politice – verze 2026-12-17.2
 Datum: 17. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -7,6 +7,11 @@ ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-17.2:
+- slovní mraky agrese: v panelu otevřeném ze žebříčků („Výroky z grafu“) je nahoře mrak zobrazených výroků; v profilovém panelu i na stránce profilu jsou dva mraky – „Slovní mrak jeho/jejích urážek“ a nově „Čím ho/ji častovali ostatní“; v sekci Neziskovky mraky pro vybranou organizaci či osobu (urážky od ní i na ni)
+- mrak bere jen zvýrazněné (problémové) části výroků; velikost = četnost; nově se nepočítají jména osob a médií z registru a výplňová slova
+- změněné soubory: index.html, data.js (jen verze), VERZE.txt
 
 Změny verze 2026-12-17.1:
 - rešerše 16.–17. 12.: 8 nových případů v hlavní evidenci (Džamila Stehlíková → Babiš „Babiš je vyžírka“, „s prachama zdrhne“; Stehlíková → Ivan David „užitečný idiot v přímém přenosu“; Stehlíková → Klempíř „Jednou estébák, navždy estébák“, „rudé estébácké svinstvo“; Ivan Bartoš → vedení MO a SPD „kolaboranti na českém MO“; Martin Kupka → Zůna „úplně neschopný“ – šedá zóna; Pavel Šmejkal → Radek Vondráček „salonní žvanil a plačka“ – FORUM 24 17. 12.; Jan Jandourek → Berenika Peštová „jako školačka“ – šedá zóna; anonymní komentující → Stehlíková „táhni odkud jsi přišla“, „jurtu z ženy“ – sexistický a xenofobní útok na političku)
