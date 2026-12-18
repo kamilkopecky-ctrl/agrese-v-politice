@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-17.3
-Datum: 17. 12. 2026
+Agrese v politice – verze 2026-12-18.1
+Datum: 18. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 494 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 17), jine.js (Další urážky – 26),
+Obsah: index.html (stránka), data.js (hlavní evidence – 496 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 26),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-18.1:
+- hlavní evidence +2 (496): Martin Fendrych (FORUM 24) o ministru obrany Zůnovi „lhal, jako když tiskne“, „je to panák“; Marek Wollner (FORUM 24) o ministru Igoru Červeném „amatérský ministr“, „šaškovská komunikace“, „zmatený Motorista“ (šedá zóna)
+- Urážky skupin +1 (S18): Karel Kouřil (PRO, Pardubický kraj) o nákupním centru v Kyjevě „hytlermarket“
+- dohra k případu Babiš vs. Seznam (18. 11. 2025): Krajský soud v Praze 17. 12. 2026 nepravomocně uložil Babišovi omluvu za tvrzení o neplacení daní; obě strany se odvolají
+- nové osoby v registru: Igor Červený, Martin Fendrych, Karel Kouřil
+- změněné soubory: data.js, skup.js, VERZE.txt
 
 Změny verze 2026-12-17.3:
 - celkový slovní mrak: nové samostatné slovo „vlastizrádce“ (dříve se slučovalo se „zrádcem“)
