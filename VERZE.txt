@@ -1,12 +1,18 @@
-Agrese v politice – verze 2026-12-18.1
-Datum: 18. 12. 2026
+Agrese v politice – verze 2026-12-19.1
+Datum: 19. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 496 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 499 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 26),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-19.1:
+- hlavní evidence +3 (499): Andrej Babiš při interpelacích 17. 12. o ODS „Vy jste fakt jako zoufalci“ a o poslankyni Janě Bačíkové (ODS) „i takovéto poslance máme“, „možná právě vaše výplata byla z těch peněz“; Tomio Okamura o novinářce Noře Fridrichové „hystericky řvala“, „aby zase na to vydělala peníze“; zpětně Lukáš Vlček (5. 11., TV Nova) o Miroslavu Ševčíkovi „věčně opilý kolega“
+- dohra k případu Vlček vs. Ševčík (8. 12.): Ševčík 19. 12. zaslal předžalobní výzvu s požadavkem omluvy, jinak žaloba o milion korun
+- nové osoby v registru: Jana Bačíková
+- změněné soubory: data.js, VERZE.txt
 
 Změny verze 2026-12-18.1:
 - hlavní evidence +2 (496): Martin Fendrych (FORUM 24) o ministru obrany Zůnovi „lhal, jako když tiskne“, „je to panák“; Marek Wollner (FORUM 24) o ministru Igoru Červeném „amatérský ministr“, „šaškovská komunikace“, „zmatený Motorista“ (šedá zóna)
