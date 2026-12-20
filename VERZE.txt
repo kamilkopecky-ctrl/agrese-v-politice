@@ -1,12 +1,17 @@
-Agrese v politice – verze 2026-12-19.1
-Datum: 19. 12. 2026
+Agrese v politice – verze 2026-12-20.1
+Datum: 20. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 499 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 26),
+Obsah: index.html (stránka), data.js (hlavní evidence – 501 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 28),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-20.1:
+- hlavní evidence +2 (501): Tomáš Etzler (síť X) o premiéru Babišovi „obžalovaný estébák a zloděj“ (reakce na rozhovor ředitele ČT Chudárka); Patrik Nacher (ANO) o reportérovi ČT Janu Moláčkovi „jste v nervu“, „jste příkladem toho, jak nemá vypadat novinář veřejnoprávního média“, s výzvou vedení ČT k zásahu (šedá zóna)
+- Další urážky +2 (J27, J28): Marian Jurečka (KDU-ČSL) o Taťjaně Navkové, manželce Peskova, „neuvěřitelná pinda“; Mirek Topolánek o autorech unijního návrhu o právu na odpojení „mají švába na mozku“, „vymastil bych všechny, co se tam tváří, že pracují“
+- změněné soubory: data.js, jine.js, VERZE.txt
 
 Změny verze 2026-12-19.1:
 - hlavní evidence +3 (499): Andrej Babiš při interpelacích 17. 12. o ODS „Vy jste fakt jako zoufalci“ a o poslankyni Janě Bačíkové (ODS) „i takovéto poslance máme“, „možná právě vaše výplata byla z těch peněz“; Tomio Okamura o novinářce Noře Fridrichové „hystericky řvala“, „aby zase na to vydělala peníze“; zpětně Lukáš Vlček (5. 11., TV Nova) o Miroslavu Ševčíkovi „věčně opilý kolega“
