@@ -1,12 +1,18 @@
-Agrese v politice – verze 2026-12-20.1
-Datum: 20. 12. 2026
+Agrese v politice – verze 2026-12-22.1
+Datum: 22. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 501 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 28),
+Obsah: index.html (stránka), data.js (hlavní evidence – 520 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 31),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-22.1:
+- hlavní evidence +19 (520), z toho 7 zpětně z 8.–18. 12.: Miroslava Němcová o Babišovi „úplný hlupák“, „průhonické bláboly“ a o vládě „jsme v rukou šílenců“; Miloš Gregor o Babišovi „digitální negramot“; Marek Wollner o Babišovi „logika trucovitého fracka“; Jan Jakob o Babišovi „největší ekonomický babrák“ (šedá zóna); Denis Doksanský o prezidentovi „mlčeti zlato“, „soudruhu Pavle“; Babiš při interpelacích o Kupkovi („Nevím, jaké máte velké IQ“), ODS („kradli jste“) a Jurečkovi („farizej“); Zuzana Majerová o šéfovi ČRo Zavoralovi „nemá v hlavě v pořádku“; Jiří Padevět o Babišovi a Klempířovi „konfident“; Karel Kouřil o Ondřeji Müllerovi „globalističtí soudruzi“; Petr Štěpánek o Petru Pithartovi (šedá zóna); Václav Neužil o ministerstvu kultury; Šebelová, Richterová a Pospíšil o Klempířovi (šedá zóna); Štěpán Slovák o Ivanu Davidovi (šedá zóna); Jan Jandourek o senátorce Zwyrtek Hamplové a o Doksanském
+- Další urážky +3 (31): Karel Kouřil o Zelenském „Führer Banderistánu“; Štěpán Slovák o Vjačeslavu Volodinovi „nebezpečný blázen“; Vlastimil Válek o Robertu Ficovi (šedá zóna); u případu Babiš vs. Kintr doplněno odvolání ředitele NÚKIB 21. 12.; položky přečíslovány podle data
+- nové osoby v registru: Jiří Padevět, Petr Štěpánek, Petr Pithart, Ondřej Müller, Miloš Gregor, Václav Neužil
+- změněné soubory: data.js, jine.js, VERZE.txt
 
 Změny verze 2026-12-20.1:
 - hlavní evidence +2 (501): Tomáš Etzler (síť X) o premiéru Babišovi „obžalovaný estébák a zloděj“ (reakce na rozhovor ředitele ČT Chudárka); Patrik Nacher (ANO) o reportérovi ČT Janu Moláčkovi „jste v nervu“, „jste příkladem toho, jak nemá vypadat novinář veřejnoprávního média“, s výzvou vedení ČT k zásahu (šedá zóna)
