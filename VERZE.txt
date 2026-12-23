@@ -1,12 +1,20 @@
-Agrese v politice – verze 2026-12-22.1
-Datum: 22. 12. 2026
+Agrese v politice – verze 2026-12-23.1
+Datum: 23. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 520 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 46), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 31),
+Obsah: index.html (stránka), data.js (hlavní evidence – 535 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 33),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-23.1:
+- hlavní evidence +15 (535), z toho 8 zpětně: Ivan David („zločinné spolčení v čele s prezidentem republiky“), Kateřina Konečná („zaprodanec“) a Roman Roun („zrádce“) o prezidentu Pavlovi na demonstraci 5. 9. 2026; starosta Braňan Petr Škanta reportérkám Seznam Zpráv „jděte do haj**u“ a zastupitel Václav Bureš, který do reportérky strčil (září 2026); Pavel Šafr o Babišovi „premiér se zbláznil“; Stanislav Biler o Macinkovi a Klempířovi; Jan Papajanovský o Klempířovi (šedá zóna); Martin Kolovratník o Lipavském „vrchní kariérista“ (šedá zóna) a urážlivé reakce na něj; Jan Jandourek o Kolovratníkovi a o poslankyni Peštové; Filip Turek o „lživých médiích“ (šedá zóna); Pavel Šmejkal o Juchelkovi (šedá zóna); Jiří Sezemský o Ivanu Davidovi
+- Neziskovky +1 (47): Pavel Růžička o Janu Veverkovi ze Skupiny D (výživné z darů; obhajoba „nadsázka“, omluva po soudním smíru 22. 12.); položky přečíslovány podle data
+- Další urážky +2 (33): Ivan David o „euronacistech“ v čele s von der Leyenovou a Kallasovou; Oto Klempíř o kriticích „nenávistníci“ (šedá zóna); položky přečíslovány podle data
+- dohra k případu Turek vs. Seznam (28. 4. 2026): exekutor uložil pokutu 80 000 Kč
+- nové osoby v registru: Roman Roun, Jan Papajanovský, Petr Škanta, Václav Bureš, Stanislav Biler, Jiří Sezemský; v Neziskovkách Jan Veverka a Skupina D
+- změněné soubory: data.js, ngo.js, jine.js, VERZE.txt
 
 Změny verze 2026-12-22.1:
 - hlavní evidence +19 (520), z toho 7 zpětně z 8.–18. 12.: Miroslava Němcová o Babišovi „úplný hlupák“, „průhonické bláboly“ a o vládě „jsme v rukou šílenců“; Miloš Gregor o Babišovi „digitální negramot“; Marek Wollner o Babišovi „logika trucovitého fracka“; Jan Jakob o Babišovi „největší ekonomický babrák“ (šedá zóna); Denis Doksanský o prezidentovi „mlčeti zlato“, „soudruhu Pavle“; Babiš při interpelacích o Kupkovi („Nevím, jaké máte velké IQ“), ODS („kradli jste“) a Jurečkovi („farizej“); Zuzana Majerová o šéfovi ČRo Zavoralovi „nemá v hlavě v pořádku“; Jiří Padevět o Babišovi a Klempířovi „konfident“; Karel Kouřil o Ondřeji Müllerovi „globalističtí soudruzi“; Petr Štěpánek o Petru Pithartovi (šedá zóna); Václav Neužil o ministerstvu kultury; Šebelová, Richterová a Pospíšil o Klempířovi (šedá zóna); Štěpán Slovák o Ivanu Davidovi (šedá zóna); Jan Jandourek o senátorce Zwyrtek Hamplové a o Doksanském
