@@ -1,12 +1,18 @@
-Agrese v politice – verze 2026-12-23.1
-Datum: 23. 12. 2026
+Agrese v politice – verze 2026-12-24.1
+Datum: 24. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 535 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 33),
+Obsah: index.html (stránka), data.js (hlavní evidence – 550 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 34),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-24.1:
+- hlavní evidence +15 (550), z toho 6 zpětně: Jan Hrušínský o vládní koalici „banda zločinců“; Jiří Paroubek o prezidentu Pavlovi „komunistický rozvědčík“; Martin Schmarcz o Babišovi „předseda zrádcovské vlády“; Vladimír Mertlík o vládě „státní tasemnice“; Jan Jandourek o Zůnovi („dřevěný vyřezávaný Spejbl“) a Babišovi („neschopný a zbabělý“) a o poslankyni Peštové (šedá zóna); uživatel sítě X o vládní tiskové konferenci; Jan Bartošek o Okamurovi (šedá zóna); polití figurky prezidenta v betlému u Pražského Jezulátka (šedá zóna, řeší policie); zpětně Miroslava Němcová o Babišovi „ubožák a neschopný slaboch“, „král šmejdů“, Danuše Nerudová a Tomáš Zdechovský o vládě („proruská sebranka“, „ubožáci“), Karel Řehka o Zůnovi „Babišův panák“ (září a prosinec), Oto Klempíř v únoru 2023 o Babišovi (šedá zóna)
+- Další urážky +1 (34): Jiří Paroubek o řediteli BIS Michalu Koudelkovi (září 2026, šedá zóna); položky přečíslovány podle data
+- nové osoby v registru: Karel Řehka, Vladimír Mertlík, neznámý vandal u Pražského Jezulátka
+- změněné soubory: data.js, jine.js, VERZE.txt
 
 Změny verze 2026-12-23.1:
 - hlavní evidence +15 (535), z toho 8 zpětně: Ivan David („zločinné spolčení v čele s prezidentem republiky“), Kateřina Konečná („zaprodanec“) a Roman Roun („zrádce“) o prezidentu Pavlovi na demonstraci 5. 9. 2026; starosta Braňan Petr Škanta reportérkám Seznam Zpráv „jděte do haj**u“ a zastupitel Václav Bureš, který do reportérky strčil (září 2026); Pavel Šafr o Babišovi „premiér se zbláznil“; Stanislav Biler o Macinkovi a Klempířovi; Jan Papajanovský o Klempířovi (šedá zóna); Martin Kolovratník o Lipavském „vrchní kariérista“ (šedá zóna) a urážlivé reakce na něj; Jan Jandourek o Kolovratníkovi a o poslankyni Peštové; Filip Turek o „lživých médiích“ (šedá zóna); Pavel Šmejkal o Juchelkovi (šedá zóna); Jiří Sezemský o Ivanu Davidovi
