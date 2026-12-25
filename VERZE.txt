@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-12-25.1
+Agrese v politice – verze 2026-12-25.2
 Datum: 25. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -7,6 +7,11 @@ ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-25.2:
+- nový žebříček „Kdo dominuje za poslední měsíc: politici“ (30 dní do poslední aktualizace, podíl na útocích politiků a srovnání s předchozími 30 dny)
+- data případů beze změny
+- změněné soubory: index.html, data.js (verze a popis aktualizace), README.md, VERZE.txt
 
 Změny verze 2026-12-25.1:
 - hlavní evidence +8 (558), z toho 7 zpětně: Petr Duchoslav o ministru Zůnovi „povolná loutka v rukách náměstka“ (24. 12.); zpětně Denis Doksanský o prezidentu Pavlovi (betlém u Pražského Jezulátka), anonymní komentáře přející smrt Mirku Topolánkovi, Martin Kupka o Petru Macinkovi („poslušný mopsík“, „poslušný slouha“ a „zbabělec“, „parta nezralých puberťáků“), Petr Macinka o Kupkovi („bezobsažná grafomanie“), Andrej Babiš o Zdeňku Hřibovi („trpí anetickou psychózou“)

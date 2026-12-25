@@ -630,7 +630,8 @@ body{background:radial-gradient(900px 420px at 15% -120px,var(--tint),transparen
 .stat:nth-child(1){border-top-color:var(--l1)}.stat:nth-child(2){border-top-color:var(--l3)}.stat:nth-child(3){border-top-color:var(--acc)}.stat:nth-child(4){border-top-color:var(--l2)}.stat:nth-child(5){border-top-color:var(--l3)}.stat:nth-child(6){border-top-color:var(--acc)}.stat:nth-child(7){border-top-color:var(--l2)}
 .stat:nth-child(1) .v{color:var(--l1)}.stat:nth-child(5) .v{color:var(--l3)}.stat:nth-child(6) .v{color:var(--acc)}
 .rank{border-top:3px solid var(--l3)}
-.rank:nth-child(n+4){border-top-color:var(--acc)}
+.rank:nth-child(n+5){border-top-color:var(--acc)}
+.rank-m .dom{margin:0;font-size:14px;line-height:1.45;background:var(--soft);border-radius:4px;padding:8px 10px}
 .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .chip:hover{border-color:var(--acc)}
 .year{color:var(--l3)}
@@ -920,7 +921,7 @@ svg.panning{cursor:grabbing}
   <section class="sec" aria-labelledby="h-rank">
     <div class="sechead"><h2 id="h-rank">Žebříčky</h2>
       <div class="legend"><span><i style="background:var(--l1)"></i>vulgarita</span><span><i style="background:var(--l2)"></i>ad hominem</span><span><i style="background:var(--l3)"></i>útok / výhrůžka</span><span><i style="background:var(--grey)"></i>šedá zóna</span></div></div>
-    <p class="note">Počítají se položky podle aktuálních filtrů. Kliknutím na jméno otevřete profil: na koho útočil, kdo útočil na něj a všechny výroky.</p>
+    <p class="note">Počítají se položky podle aktuálních filtrů; žebříček za poslední měsíc vždy ukazuje 30 dní do poslední aktualizace bez ohledu na zvolené období. Kliknutím na jméno otevřete profil: na koho útočil, kdo útočil na něj a všechny výroky.</p>
     <div class="ranks" id="ranks"></div>
   </section>
 
@@ -1149,7 +1150,7 @@ function base(skip){
   const q=nrm(st.q.trim());
   return D.filter(e=>{
     if(!st.tier.includes(e.tr))return false;
-    if(!inPer(e))return false;
+    if(skip!=="per"&&!inPer(e))return false;
     if(st.dir!=="all"&&e.dir!==st.dir)return false;
     if(st.lv.length&&(e.tr!=="a"||!st.lv.includes(String(e.lv))))return false;
     if(st.sub&&e.sb!==st.sub)return false;
@@ -1391,8 +1392,26 @@ function mapTipShow(k,ev){const r=mapRowsCache.find(x=>x.k===k);if(!r)return;con
   $("#mapPer").addEventListener("change",e=>{mp.per=e.target.value;mp.sel="";renderMap()});
   let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(renderMap,150)});
 })();
+/* politici za posledních 30 dní (do data poslední aktualizace); nezávisí na filtru období, ostatní filtry platí */
+function dayShift(d,n){const t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
+function monthRankHTML(){
+  const end=window.VER.d,from=dayShift(end,-29),pFrom=dayShift(end,-59);
+  const pool=base("per").filter(e=>ent(e.a).k==="pol"&&/^\d{4}-\d{2}-\d{2}/.test(e.d)&&e.d.slice(0,10)<=end);
+  const cur=pool.filter(e=>e.d.slice(0,10)>=from),prev=pool.filter(e=>e.d.slice(0,10)>=pFrom&&e.d.slice(0,10)<from);
+  const rows=tally(cur,e=>[e.a]),cz=d=>`${+d.slice(8,10)}. ${+d.slice(5,7)}.`;
+  const h="Kdo dominuje za poslední měsíc: politici";let dom="";
+  if(rows.length){const lead=rows.filter(r=>r.n===rows[0].n),n=rows[0].n;
+    const share=`${n} z ${cur.length} ${plural(cur.length,"útoku","útoků","útoků")} politiků (${Math.round(n/cur.length*100)} %)`;
+    if(lead.length===1){const b=prev.filter(e=>e.a===rows[0].k).length;
+      dom=`<b>${esc(rows[0].k)}</b>: ${share}. V předchozích 30 dnech ${b} ${plural(b,"útok","útoky","útoků")}.`;}
+    else dom=`Bez jednoznačného lídra, shodně po ${n}: ${lead.slice(0,4).map(r=>`<b>${esc(r.k)}</b>`).join(", ")}${lead.length>4?` a další (${lead.length-4})`:""}.`;}
+  return `<div class="rank rank-m"><div><h3>${h}</h3><div class="tag">${cz(from)} – ${cz(end)} ${end.slice(0,4)}</div></div>
+      ${dom?`<p class="dom">${dom}</p>`:""}
+      <div class="bars">${rows.length?barsHTML(rows,{all:expanded.mon,sub:k=>partyOf(k),ctx:h}):'<p class="note">Za posledních 30 dní nic pro zvolené filtry.</p>'}</div>
+      ${rows.length>8?`<button class="more" data-exp="mon">${expanded.mon?"Zobrazit méně":"Zobrazit všech "+rows.length}</button>`:""}</div>`;
+}
 function renderRanks(list){
-  $("#ranks").innerHTML=RANKS.map(r=>{
+  $("#ranks").innerHTML=monthRankHTML()+RANKS.map(r=>{
     const rows=tally(list,r.keys);
     return `<div class="rank"><div><h3>${r.h}</h3><div class="tag">${r.tag}</div></div>
       <div class="bars">${barsHTML(rows,{all:expanded[r.id],sub:r.sub,ptype:r.ptype,ctx:r.h})}</div>
