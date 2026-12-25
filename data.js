@@ -295,7 +295,7 @@ window.E={
 "Klára Dostálová":{"k":"pol","p":"ANO","r":"europoslankyně"},
 "Dalibor Balšínek":{"k":"nov","p":"Echo24","h":"Echo24","r":"šéfredaktor Echo24","img":"images/dalibor-balsinek.jpg"},
 "Tereza Bonaventurová":{"k":"kom","p":"","r":"komička a kurátorka"},
-"Džamila Stehlíková":{"k":"pol","p":"bez strany (ex-SZ)","r":"bývalá ministryně pro lidská práva a menšiny"},
+"Džamila Stehlíková":{"k":"pol","p":"bez strany (ex-SZ)","r":"bývalá ministryně pro lidská práva a menšiny","img":"images/dzamila-stehlikova.jpg"},
 "Oldřich Krutílek":{"k":"pol","p":"ODS","r":"europoslanec"},
 "Ivan David":{"k":"pol","p":"SPD","r":"europoslanec"},
 "Jiří Paroubek":{"k":"pol","p":"ČSSD – Česká suverenita sociální demokracie","r":"předseda ČSSD (Česká suverenita sociální demokracie), bývalý premiér","imgUrl":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Ji%C5%99%C3%AD_Paroubek.JPG/250px-Ji%C5%99%C3%AD_Paroubek.JPG","imgSrc":"Wikimedia Commons"},
@@ -931,4 +931,4 @@ window.U=[
 {"d":"2026-12-25","l":"25. 12. 2026","since":"2026-12-25","n":558,"t":"Rešerše 24.–25. 12. (přes 30 vyhledávání a procházení titulních stran a rubrik více než 40 zpravodajských webů, mj. Partie, 360°, Nedělní debata, Události, komentáře, Interview ČT24, Za pět minut dvanáct, DVTV, Radiožurnál, XTV, útoky na političky, neziskovky, urážky skupin a dalších terčů) přinesla přes svátky jediný nový případ: Petr Duchoslav (FORUM 24) nazval ministra obrany Zůnu „povolnou loutkou v rukách náměstka“. Dalších 7 případů bylo doplněno zpětně: Denis Doksanský o prezidentu Pavlovi („komunistický rozvědčík cvičený k vysazení v nepřátelských západních zemích“; prosinec), anonymní komentáře přející smrt nemocnému Mirku Topolánkovi (listopad), Martin Kupka o Petru Macinkovi („poslušný mopsík“, „zbabělec“ a „poslušný slouha“, „parta nezralých puberťáků“; červenec až září), Macinkova odpověď Kupkovi („bezobsažná grafomanie“; srpen) a Andrej Babiš o Zdeňku Hřibovi („trpí anetickou psychózou“, „potřebuje urgentně psychiatra“; březen). V Dalších urážkách (jine.js) přibyl Mirek Topolánek o České spořitelně (šedá zóna). Nezařazeno: ironie europoslance Koláře o Macinkovi a klimatu, Jurečkův satirický výpočet dávek pro Svatou rodinu, vánoční video Petra Fialy s Pelíšky, příspěvek Vojenského zpravodajství o autorech podcastu (autorem je instituce, ne politik) a věcná kritika Tejcova zákona o lobbování. V ngo.js a skup.js beze změn. Do Žebříčků přibyl přehled, který politik útočil nejčastěji za posledních 30 dní."}
 ];
 /* Verze dat a stránky: v = RRRR-MM-DD.N (N = pořadí vydání v daný den), d = datum; při každém publikování zvyš */
-window.VER={"v":"2026-12-25.3","d":"2026-12-25"};
+window.VER={"v":"2026-12-25.4","d":"2026-12-25"};

@@ -1,4 +1,4 @@
-Agrese v politice – verze 2026-12-25.3
+Agrese v politice – verze 2026-12-25.4
 Datum: 25. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
@@ -7,6 +7,10 @@ ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-25.4:
+- fotka Džamily Stehlíkové
+- změněné soubory: data.js, images/dzamila-stehlikova.jpg (nový), VERZE.txt
 
 Změny verze 2026-12-25.3:
 - přejmenované žebříčky politiků: „Kdo útočí (poslední měsíc)“ a „Kdo útočí (celkem)“
