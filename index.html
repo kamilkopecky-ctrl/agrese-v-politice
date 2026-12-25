@@ -1212,7 +1212,7 @@ function barsHTML(rows,opts){
       <span class="bv">${r.n}</span></button>`}).join("");
 }
 const RANKS=[
- {id:"ap",h:"Kdo útočí: politici",tag:"osoby",keys:e=>ent(e.a).k==="pol"?[e.a]:[],sub:k=>partyOf(k)},
+ {id:"ap",h:"Kdo útočí (celkem)",tag:"politici",keys:e=>ent(e.a).k==="pol"?[e.a]:[],sub:k=>partyOf(k)},
  {id:"ps",h:"Kdo útočí: strany",tag:"součet za stranu útočníka",keys:e=>ent(e.a).k==="pol"?[partyOf(e.a)]:[],ptype:"party"},
  {id:"an",h:"Kdo útočí: novináři, komentátoři, média",tag:"osoby a redakce",keys:e=>["nov","kom","med"].includes(ent(e.a).k)?[e.a]:[],sub:k=>partyOf(k)},
  {id:"tm",h:"Na koho se útočí: média",tag:"mediální domy včetně jejich novinářů",keys:e=>e.tg.map(t=>["nov","med"].includes(ent(t).k)?ent(t).h:null),ptype:"house"},
@@ -1399,13 +1399,13 @@ function monthRankHTML(){
   const pool=base("per").filter(e=>ent(e.a).k==="pol"&&/^\d{4}-\d{2}-\d{2}/.test(e.d)&&e.d.slice(0,10)<=end);
   const cur=pool.filter(e=>e.d.slice(0,10)>=from),prev=pool.filter(e=>e.d.slice(0,10)>=pFrom&&e.d.slice(0,10)<from);
   const rows=tally(cur,e=>[e.a]),cz=d=>`${+d.slice(8,10)}. ${+d.slice(5,7)}.`;
-  const h="Kdo dominuje za poslední měsíc: politici";let dom="";
+  const h="Kdo útočí (poslední měsíc)";let dom="";
   if(rows.length){const lead=rows.filter(r=>r.n===rows[0].n),n=rows[0].n;
     const share=`${n} z ${cur.length} ${plural(cur.length,"útoku","útoků","útoků")} politiků (${Math.round(n/cur.length*100)} %)`;
     if(lead.length===1){const b=prev.filter(e=>e.a===rows[0].k).length;
       dom=`<b>${esc(rows[0].k)}</b>: ${share}. V předchozích 30 dnech ${b} ${plural(b,"útok","útoky","útoků")}.`;}
     else dom=`Bez jednoznačného lídra, shodně po ${n}: ${lead.slice(0,4).map(r=>`<b>${esc(r.k)}</b>`).join(", ")}${lead.length>4?` a další (${lead.length-4})`:""}.`;}
-  return `<div class="rank rank-m"><div><h3>${h}</h3><div class="tag">${cz(from)} – ${cz(end)} ${end.slice(0,4)}</div></div>
+  return `<div class="rank rank-m"><div><h3>${h}</h3><div class="tag">politici · ${cz(from)} – ${cz(end)} ${end.slice(0,4)}</div></div>
       ${dom?`<p class="dom">${dom}</p>`:""}
       <div class="bars">${rows.length?barsHTML(rows,{all:expanded.mon,sub:k=>partyOf(k),ctx:h}):'<p class="note">Za posledních 30 dní nic pro zvolené filtry.</p>'}</div>
       ${rows.length>8?`<button class="more" data-exp="mon">${expanded.mon?"Zobrazit méně":"Zobrazit všech "+rows.length}</button>`:""}</div>`;
