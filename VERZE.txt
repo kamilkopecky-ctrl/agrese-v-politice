@@ -1,12 +1,18 @@
-Agrese v politice – verze 2026-12-24.1
-Datum: 24. 12. 2026
+Agrese v politice – verze 2026-12-25.1
+Datum: 25. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 550 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 34),
+Obsah: index.html (stránka), data.js (hlavní evidence – 558 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 35),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-25.1:
+- hlavní evidence +8 (558), z toho 7 zpětně: Petr Duchoslav o ministru Zůnovi „povolná loutka v rukách náměstka“ (24. 12.); zpětně Denis Doksanský o prezidentu Pavlovi (betlém u Pražského Jezulátka), anonymní komentáře přející smrt Mirku Topolánkovi, Martin Kupka o Petru Macinkovi („poslušný mopsík“, „poslušný slouha“ a „zbabělec“, „parta nezralých puberťáků“), Petr Macinka o Kupkovi („bezobsažná grafomanie“), Andrej Babiš o Zdeňku Hřibovi („trpí anetickou psychózou“)
+- Další urážky +1 (35): Mirek Topolánek o České spořitelně (šedá zóna, zpětně); položky přečíslovány podle data
+- nová osoba v registru: Petr Duchoslav
+- změněné soubory: data.js, jine.js, VERZE.txt
 
 Změny verze 2026-12-24.1:
 - hlavní evidence +15 (550), z toho 6 zpětně: Jan Hrušínský o vládní koalici „banda zločinců“; Jiří Paroubek o prezidentu Pavlovi „komunistický rozvědčík“; Martin Schmarcz o Babišovi „předseda zrádcovské vlády“; Vladimír Mertlík o vládě „státní tasemnice“; Jan Jandourek o Zůnovi („dřevěný vyřezávaný Spejbl“) a Babišovi („neschopný a zbabělý“) a o poslankyni Peštové (šedá zóna); uživatel sítě X o vládní tiskové konferenci; Jan Bartošek o Okamurovi (šedá zóna); polití figurky prezidenta v betlému u Pražského Jezulátka (šedá zóna, řeší policie); zpětně Miroslava Němcová o Babišovi „ubožák a neschopný slaboch“, „král šmejdů“, Danuše Nerudová a Tomáš Zdechovský o vládě („proruská sebranka“, „ubožáci“), Karel Řehka o Zůnovi „Babišův panák“ (září a prosinec), Oto Klempíř v únoru 2023 o Babišovi (šedá zóna)
