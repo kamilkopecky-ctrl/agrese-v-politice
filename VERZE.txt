@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-25.4
-Datum: 25. 12. 2026
+Agrese v politice – verze 2026-12-26.1
+Datum: 26. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 558 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 35),
+Obsah: index.html (stránka), data.js (hlavní evidence – 568 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 36),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-26.1:
+- hlavní evidence +10 (568), z toho 6 zpětně: Jan Jandourek o vládní většině a Okamurovi („kolaboranti papouškující ruské názory“); Viliam Buchert (Reflex) o Rajchlovi, Okamurovi, Doksanském a Turkovi; Jana Černochová o Doksanském (šedá zóna); Tomáš Zdechovský o ministru Plagovi (šedá zóna); zpětně Pavel Šafr o Babišovi („i Agrofert ukradl“), Eduard Stehlík („kolaboranti a vlastizrádci“), Jiří Sezemský o Zůnovi a Okamurovi, Babiš o Miroslavě Němcové („zlá senátorka“, šedá zóna), Miroslav Sládek o Okamurovi, Rajchlovi a Babišovi, Zdeněk Hřib o Babišově věku (šedá zóna, omluva)
+- Další urážky +1 (36): vánoční přání Filipa Turka všem „kromě progresivistických liberálů“ (šedá zóna)
+- k demonstraci z 11. 12. 2026 doplněno skandování „Čurda Zůna“ a zdroj
+- nové osoby v registru: Viliam Buchert, Robert Plaga
+- změněné soubory: data.js, jine.js, VERZE.txt
 
 Změny verze 2026-12-25.4:
 - fotka Džamily Stehlíkové
