@@ -1,12 +1,18 @@
-Agrese v politice – verze 2026-12-26.1
-Datum: 26. 12. 2026
+Agrese v politice – verze 2026-12-27.1
+Datum: 27. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 568 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 36),
+Obsah: index.html (stránka), data.js (hlavní evidence – 580 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 37),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-27.1:
+- hlavní evidence +12 (580), z toho 4 zpětně: reakce na vánoční projev premiéra Babiše – Zdeněk Hřib („soudem uznaný lhář“), Jan Jakob, Matěj Ondřej Havel a Jaroslav Spurný (šedá zóna), Viliam Buchert (Reflex), komentující na sociálních sítích; Jiří Sezemský (Reflex) o Babišovi, ANO a Zemanovi; Marek Ženíšek o Okamurovi a SPD („pátá kolona“); zpětně Mirek Topolánek o Babišovi a Schillerové, herec Václav Svoboda a herečka Iva Pazderková o vládě (Letná 15. 11.), výzva k násilí na novinářku Anežku Hněvkovskou (srpen)
+- Další urážky +1 (37): Miloš Zeman ve vánočním poselství o „pošukané televizní režisérce“
+- nové osoby v registru: Jaroslav Spurný, Václav Svoboda, Iva Pazderková, Anežka Hněvkovská
+- změněné soubory: data.js, jine.js, VERZE.txt
 
 Změny verze 2026-12-26.1:
 - hlavní evidence +10 (568), z toho 6 zpětně: Jan Jandourek o vládní většině a Okamurovi („kolaboranti papouškující ruské názory“); Viliam Buchert (Reflex) o Rajchlovi, Okamurovi, Doksanském a Turkovi; Jana Černochová o Doksanském (šedá zóna); Tomáš Zdechovský o ministru Plagovi (šedá zóna); zpětně Pavel Šafr o Babišovi („i Agrofert ukradl“), Eduard Stehlík („kolaboranti a vlastizrádci“), Jiří Sezemský o Zůnovi a Okamurovi, Babiš o Miroslavě Němcové („zlá senátorka“, šedá zóna), Miroslav Sládek o Okamurovi, Rajchlovi a Babišovi, Zdeněk Hřib o Babišově věku (šedá zóna, omluva)
