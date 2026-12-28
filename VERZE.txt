@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-27.1
-Datum: 27. 12. 2026
+Agrese v politice – verze 2026-12-28.1
+Datum: 28. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 580 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 47), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 37),
+Obsah: index.html (stránka), data.js (hlavní evidence – 591 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 48), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 38),
 eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-28.1:
+- hlavní evidence +11 (591), z toho 2 zpětně: psychiatr Radkin Honzák o Babišovi („největší psychopat české politické scény“); reakce na vánoční projev premiéra – Miroslav Kalousek (šedá zóna), Martin Schmarcz (INFO.CZ), Jiří Štefek (Reflex); Jan Klán (KSČM) o prezidentu Pavlovi a čertovi (šedá zóna), Marek Wollner o Klánovi a KSČM („političtí klauni“), Berenika Peštová o prezidentu Pavlovi (šedá zóna), Jan Jandourek o hnutí ANO („mocenské monstrum“), Petr Duchoslav o Václavu Klausovi; zpětně Jan Jandourek o Lubomíru Zaorálkovi a Zaorálek o prezidentu Pavlovi (šedá zóna; listopad)
+- Další urážky +1 (38): Berenika Peštová o písničkáři Jaroslavu Hutkovi (šedá zóna)
+- Neziskovky +1 (48): Boris Šťastný o Milionu chvilek („Oni balicí papír, my toaletní“; šedá zóna); opraveno pořadí čísel N45 a N46
+- nové osoby v registru: Radkin Honzák, Jiří Štefek
+- změněné soubory: data.js, ngo.js, jine.js, VERZE.txt
 
 Změny verze 2026-12-27.1:
 - hlavní evidence +12 (580), z toho 4 zpětně: reakce na vánoční projev premiéra Babiše – Zdeněk Hřib („soudem uznaný lhář“), Jan Jakob, Matěj Ondřej Havel a Jaroslav Spurný (šedá zóna), Viliam Buchert (Reflex), komentující na sociálních sítích; Jiří Sezemský (Reflex) o Babišovi, ANO a Zemanovi; Marek Ženíšek o Okamurovi a SPD („pátá kolona“); zpětně Mirek Topolánek o Babišovi a Schillerové, herec Václav Svoboda a herečka Iva Pazderková o vládě (Letná 15. 11.), výzva k násilí na novinářku Anežku Hněvkovskou (srpen)
