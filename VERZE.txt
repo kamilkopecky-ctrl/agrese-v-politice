@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-28.1
-Datum: 28. 12. 2026
+Agrese v politice – verze 2026-12-29.1
+Datum: 29. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 591 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 48), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 38),
-eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 21),
+Obsah: index.html (stránka), data.js (hlavní evidence – 595 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 48), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 40),
+eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 22),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-29.1:
+- hlavní evidence +4 (595), z toho 2 zpětně: Jan Jandourek o Zuzaně Majerové („žalobníček užalovaný“; šedá zóna), Denis Doksanský o prezidentu Pavlovi („je rudý“, k polité figurce v betlému; šedá zóna); zpětně Jan Zahradil o prezidentu Pavlovi („cvičené opici“; červenec) a kněz Marek Vácha o Babišovi a Macinkovi (20. 12.; šedá zóna)
+- Další urážky +2 (40): Tomáš Zdechovský o Robertu Ficovi (šedá zóna); zpětně Andrej Babiš o „nenažraných“ komerčních bankách (13. 12.)
+- Útoky na hlavy států +1 (22): Roman Roun o Donaldu Trumpovi („fanatický válečný štváč“)
+- nová osoba v registru: Marek Vácha
+- změněné soubory: data.js, jine.js, hlavy.js, VERZE.txt
 
 Změny verze 2026-12-28.1:
 - hlavní evidence +11 (591), z toho 2 zpětně: psychiatr Radkin Honzák o Babišovi („největší psychopat české politické scény“); reakce na vánoční projev premiéra – Miroslav Kalousek (šedá zóna), Martin Schmarcz (INFO.CZ), Jiří Štefek (Reflex); Jan Klán (KSČM) o prezidentu Pavlovi a čertovi (šedá zóna), Marek Wollner o Klánovi a KSČM („političtí klauni“), Berenika Peštová o prezidentu Pavlovi (šedá zóna), Jan Jandourek o hnutí ANO („mocenské monstrum“), Petr Duchoslav o Václavu Klausovi; zpětně Jan Jandourek o Lubomíru Zaorálkovi a Zaorálek o prezidentu Pavlovi (šedá zóna; listopad)
