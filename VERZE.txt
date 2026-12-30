@@ -1,12 +1,19 @@
-Agrese v politice – verze 2026-12-29.1
-Datum: 29. 12. 2026
+Agrese v politice – verze 2026-12-30.1
+Datum: 30. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 595 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 48), skup.js (Urážky skupin obyvatel – 18), jine.js (Další urážky – 40),
-eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 22),
+Obsah: index.html (stránka), data.js (hlavní evidence – 607 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 48), skup.js (Urážky skupin obyvatel – 19), jine.js (Další urážky – 40),
+eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 25),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-30.1:
+- hlavní evidence +12 (607), z toho 1 zpětně: Kateřina Konečná o Janu Grolichovi („předseda černoprdelníků“, „varietní klaun“), Danuše Nerudová o Konečné („prachsprostá a zbytečná komunistka“), Tomáš Zdechovský o Konečné (šedá zóna), Nerudová o Jaroslavě Pokorné Jermanové (šedá zóna), Jan Jandourek o Radku Vondráčkovi a ANO a o Jermanové, Jaroslava Obermaierová o Kupkovi a Hřibovi („odporní váleční štváči“), Ivan Gabal o Okamurovi, R. Fialovi a Babišovi, František Ringo Čech o novinářce Pavlíně Horákové, výkřiky na Petra Macinku na protestu před ambasádou USA, Vítězslav Schrek o Babišovi (šedá zóna); zpětně Babiš redaktorce DVTV („Přišla jste si natočit videjko?“, šedá zóna; červenec)
+- Urážky skupin +1 (19): Jaroslava Obermaierová o ženách v čele státu
+- Útoky na hlavy států +3 (25): Martin Schmarcz, Jan Jandourek a Jan Urban o Donaldu Trumpovi
+- nové osoby v registru: Jaroslava Pokorná Jermanová, Vítězslav Schrek, Jaroslava Obermaierová, Ivan Gabal, Jan Urban, František Ringo Čech, Pavlína Horáková
+- změněné soubory: data.js, skup.js, hlavy.js, VERZE.txt
 
 Změny verze 2026-12-29.1:
 - hlavní evidence +4 (595), z toho 2 zpětně: Jan Jandourek o Zuzaně Majerové („žalobníček užalovaný“; šedá zóna), Denis Doksanský o prezidentu Pavlovi („je rudý“, k polité figurce v betlému; šedá zóna); zpětně Jan Zahradil o prezidentu Pavlovi („cvičené opici“; červenec) a kněz Marek Vácha o Babišovi a Macinkovi (20. 12.; šedá zóna)
