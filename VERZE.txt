@@ -1,12 +1,21 @@
-Agrese v politice – verze 2026-12-30.1
-Datum: 30. 12. 2026
+Agrese v politice – verze 2026-12-31.1
+Datum: 31. 12. 2026
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 607 případů, registr osob, aktualizace, verze),
-ngo.js (Neziskovky – 48), skup.js (Urážky skupin obyvatel – 19), jine.js (Další urážky – 40),
-eu.js (Útoky na EU – 19), hlavy.js (Útoky na hlavy států – 25),
+Obsah: index.html (stránka), data.js (hlavní evidence – 622 případů, registr osob, aktualizace, verze),
+ngo.js (Neziskovky – 49), skup.js (Urážky skupin obyvatel – 20), jine.js (Další urážky – 40),
+eu.js (Útoky na EU – 20), hlavy.js (Útoky na hlavy států – 27),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2026-12-31.1:
+- hlavní evidence +15 (622), z toho 6 zpětně: Michal Gulyáš (Stačilo!) o prezidentu Pavlovi („lampasák“, „parodie na prezidenta“), o České televizi a o opozici (šedá zóna), Jindřich Rajchl o médiích („Lžou nám dnes…“; šedá zóna), Petr Hampl o Vítu Rakušanovi („jediný skutečný gauner“), Jan Jandourek o Ondřeji Dostálovi (šedá zóna) a o Miroslavu Kavijovi a KSČM, Pavel Šafr o Babišovi, Klempířovi a vládě, vulgární komentář na Martina Kupku; zpětně Tomáš Zdechovský o Patriku Nacherovi („vlastizrádce“; omluvil se) a Nacher o Zdechovském („zloděj, hlupáku“; 9. 12.), studentský protest o Babišovi (10. 11.), Zdeněk Hřib o hnutí ANO (září; šedá zóna), Marek Benda o vládní koalici (květen; šedá zóna), Radim Fiala o Rakušanovi („hlava politické mafie“; leden)
+- Neziskovky +1 (49): Michal Gulyáš o Milionu chvilek pro demokracii
+- Urážky skupin +1 (20): Daniela Kovářová o „hranatých bojovnicích“ (šedá zóna)
+- Útoky na EU +1 (20): Ondřej Dostál o vedení EU („totální lokajové“)
+- Útoky na hlavy států +2 (27): Jindřich Rajchl o okolí Volodymyra Zelenského, Pavel Šafr o Donaldu Trumpovi
+- nové osoby v registru: Michal Gulyáš, Petr Hampl, Miroslav Kavij, Daniela Kovářová, Marek Benda, účastníci studentského protestu za ČT a ČRo
+- změněné soubory: data.js, ngo.js, skup.js, eu.js, hlavy.js, VERZE.txt
 
 Změny verze 2026-12-30.1:
 - hlavní evidence +12 (607), z toho 1 zpětně: Kateřina Konečná o Janu Grolichovi („předseda černoprdelníků“, „varietní klaun“), Danuše Nerudová o Konečné („prachsprostá a zbytečná komunistka“), Tomáš Zdechovský o Konečné (šedá zóna), Nerudová o Jaroslavě Pokorné Jermanové (šedá zóna), Jan Jandourek o Radku Vondráčkovi a ANO a o Jermanové, Jaroslava Obermaierová o Kupkovi a Hřibovi („odporní váleční štváči“), Ivan Gabal o Okamurovi, R. Fialovi a Babišovi, František Ringo Čech o novinářce Pavlíně Horákové, výkřiky na Petra Macinku na protestu před ambasádou USA, Vítězslav Schrek o Babišovi (šedá zóna); zpětně Babiš redaktorce DVTV („Přišla jste si natočit videjko?“, šedá zóna; červenec)
