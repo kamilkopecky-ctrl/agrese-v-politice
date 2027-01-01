@@ -1,12 +1,18 @@
-Agrese v politice – verze 2026-12-31.1
-Datum: 31. 12. 2026
+Agrese v politice – verze 2027-01-01.1
+Datum: 1. 1. 2027
 Web: https://www.kopeckykamil.cz/agresepolitiku/
 
-Obsah: index.html (stránka), data.js (hlavní evidence – 622 případů, registr osob, aktualizace, verze),
+Obsah: index.html (stránka), data.js (hlavní evidence – 632 případů, registr osob, aktualizace, verze),
 ngo.js (Neziskovky – 49), skup.js (Urážky skupin obyvatel – 20), jine.js (Další urážky – 40),
-eu.js (Útoky na EU – 20), hlavy.js (Útoky na hlavy států – 27),
+eu.js (Útoky na EU – 20), hlavy.js (Útoky na hlavy států – 29),
 x.js (Síť X – 120 případů ze 2 sběrů; záložka zatím skrytá, málo dat), images/ (fotky a loga),
 sber-x/ (surová data sběrů z X a posouzení), nastroje/import-x.js (generuje x.js).
+
+Změny verze 2027-01-01.1:
+- hlavní evidence +10 (632), z toho 5 zpětně: Martin Bartkovský o Babišovi a vládě („Slabiš“, „loutky… či psychopaty“), Jiří Sezemský o Babišovi a Macinkovi („sobecký příživník“), Richard Chlad – vulgární AI video o prezidentu Pavlovi (označené jako satira), Jan Jandourek o Romanu Rounovi a KSČM (šedá zóna), Angelika Bazalová o Seznam Zprávách („lháře ze Seznamu“); zpětně výzvy k násilí v diskusi na webu Pravý prostor (Zdechovský, Nerudová, Gregorová a další), článek téhož webu o Zdechovském („bruselský udavač“), Petr Holec o prezidentu Pavlovi („kolaborant“), Jiří Padevět o Babišovi (šedá zóna), Jiří Nedvěd o Fialově vládě (šedá zóna)
+- Útoky na hlavy států +2 (29): Jan Pirk a Martin Fendrych o Donaldu Trumpovi
+- nové osoby v registru: Jan Pirk, Jiří Nedvěd, Richard Chlad, Angelika Bazalová, TP (Pravý prostor), Luděk Niedermayer
+- změněné soubory: data.js, hlavy.js, VERZE.txt (beze změny: index.html, ngo.js, skup.js, jine.js, eu.js, x.js, images/)
 
 Změny verze 2026-12-31.1:
 - hlavní evidence +15 (622), z toho 6 zpětně: Michal Gulyáš (Stačilo!) o prezidentu Pavlovi („lampasák“, „parodie na prezidenta“), o České televizi a o opozici (šedá zóna), Jindřich Rajchl o médiích („Lžou nám dnes…“; šedá zóna), Petr Hampl o Vítu Rakušanovi („jediný skutečný gauner“), Jan Jandourek o Ondřeji Dostálovi (šedá zóna) a o Miroslavu Kavijovi a KSČM, Pavel Šafr o Babišovi, Klempířovi a vládě, vulgární komentář na Martina Kupku; zpětně Tomáš Zdechovský o Patriku Nacherovi („vlastizrádce“; omluvil se) a Nacher o Zdechovském („zloděj, hlupáku“; 9. 12.), studentský protest o Babišovi (10. 11.), Zdeněk Hřib o hnutí ANO (září; šedá zóna), Marek Benda o vládní koalici (květen; šedá zóna), Radim Fiala o Rakušanovi („hlava politické mafie“; leden)
